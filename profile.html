@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" /><title>New Gen Job Hub — Candidate Profile & Portfolio</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary": "#004ac6", "secondary-container": "#e0dfe4", "tertiary-container": "#bc4800", "on-error": "#ffffff", "surface-container": "#f0edec", "primary-container": "#2563eb", "surface-container-low": "#f6f3f2", "card-bg-light": "rgba(255, 255, 255, 0.72)", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#003ea8", "on-primary-fixed": "#00174b", "on-secondary-fixed-variant": "#46464b", "background": "#fcf9f8", "surface": "#fcf9f8", "on-tertiary-container": "#ffede6", "tertiary-fixed-dim": "#ffb596", "surface-tint": "#0053db", "success": "#16A34A", "surface-dark-bg": "#08090B", "glass-bg-light": "rgba(255, 255, 255, 0.55)", "on-tertiary-fixed-variant": "#7d2d00", "text-muted-light": "#96969C", "on-secondary-fixed": "#1a1b1f", "outline-variant": "#c3c6d7", "surface-light-bg": "#F7F7F8", "on-primary-container": "#eeefff", "tertiary": "#943700", "error": "#DC2626", "on-secondary-container": "#626267", "primary-fixed-dim": "#b4c5ff", "surface-bright": "#fcf9f8", "on-tertiary": "#ffffff", "surface-dim": "#dcd9d9", "inverse-on-surface": "#f3f0ef", "card-bg-dark": "rgba(255, 255, 255, 0.06)", "accent-dark": "#60A5FA", "warning": "#F59E0B", "on-error-container": "#93000a", "on-surface": "#1c1b1b", "secondary-fixed": "#e3e2e7", "glass-bg-dark": "rgba(255, 255, 255, 0.07)", "secondary": "#5e5e63", "surface-variant": "#e5e2e1", "error-container": "#ffdad6", "outline": "#737686", "tertiary-fixed": "#ffdbcd", "text-primary-dark": "#F5F5F7", "on-tertiary-fixed": "#360f00", "accent-hover": "#1D4ED8", "on-secondary": "#ffffff", "text-secondary-light": "#6B6B70", "secondary-fixed-dim": "#c7c6cb", "on-background": "#1c1b1b", "text-secondary-dark": "#A1A1AA", "inverse-surface": "#313030", "border-dark": "rgba(255, 255, 255, 0.10)", "inverse-primary": "#b4c5ff", "primary-fixed": "#dbe1ff", "border-light": "rgba(0, 0, 0, 0.07)", "on-primary": "#ffffff", "surface-container-high": "#ebe7e7", "surface-container-highest": "#e5e2e1", "on-surface-variant": "#434655", "text-primary-light": "#111111" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "space-xs": "0.5rem", "space-3xl": "5rem", "space-2xl": "3rem", "space-sm": "0.75rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-xl": "2rem", "gutter": "1.5rem", "space-md": "1rem", "margin": "2rem" }, "fontFamily": { "section-title-mobile": [ "Inter" ], "mono-metric": [ "Inter" ], "label-md": [ "Inter" ], "body-sm": [ "Inter" ], "headline-md": [ "Inter" ], "hero-display-mobile": [ "Inter" ], "label-sm": [ "Inter" ], "headline-lg": [ "Inter" ], "body-md": [ "Inter" ], "page-title-mobile": [ "Inter" ], "body-lg": [ "Inter" ], "page-title": [ "Inter" ], "section-title": [ "Inter" ], "headline-sm": [ "Inter" ], "hero-display": [ "Inter" ] }, "fontSize": { "section-title-mobile": [ "34px", { "lineHeight": "42px", "fontWeight": "600" } ], "mono-metric": [ "28px", { "lineHeight": "32px", "fontWeight": "700" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "body-sm": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "hero-display-mobile": [ "44px", { "lineHeight": "52px", "fontWeight": "700" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "body-md": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "page-title-mobile": [ "28px", { "lineHeight": "36px", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "page-title": [ "44px", { "lineHeight": "52px", "fontWeight": "600" } ], "section-title": [ "56px", { "lineHeight": "64px", "fontWeight": "600" } ], "headline-sm": [ "18px", { "lineHeight": "26px", "fontWeight": "600" } ], "hero-display": [ "84px", { "lineHeight": "92px", "fontWeight": "700" } ] } } } };</script><link rel="stylesheet" href="css/hireloop-motion.css" />
+</head><body class="bg-surface-light-bg text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 left-0 right-0 z-50 flex justify-center px-gutter-mobile md:px-gutter pt-space-sm pb-space-xs pointer-events-none"><div class="pointer-events-auto w-full max-w-[1040px] h-16 bg-white/70 backdrop-blur-2xl rounded-full px-space-md md:px-space-lg flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.04)] ring-1 ring-black/5"><div class="flex items-center gap-space-sm"><a class="flex items-center gap-space-xs hover:opacity-85 transition-opacity" data-path="landing-page" href="index.html"><img alt="New Gen Job Hub Logo" class="h-8 w-auto object-contain" src="images/newgen-logo.svg"/><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface hidden sm:inline-block">New Gen Job Hub</span></a></div><nav class="hidden md:flex items-center gap-1 bg-surface-container-low/70 p-1 rounded-full" data-active-classes="bg-surface-container text-on-surface font-medium shadow-sm"><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="jobs" href="jobs.html">Jobs</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="resume" href="ai-tuner.html">Resume &amp; AI Tuner</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="roadmap" href="roadmap.html">Roadmap</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="applications" href="applications.html">Applications</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="recruiter" href="recruiter.html">Recruiter</a></nav><div class="flex items-center gap-space-xs md:gap-space-sm"><a class="inline-flex items-center justify-center px-space-md py-2 rounded-full font-label-md text-label-md bg-primary-container text-on-primary font-medium hover:bg-primary transition-all shadow-sm active:scale-95" data-path="jobs" href="jobs.html">Explore Jobs</a><div class="pl-1 border-l border-outline-variant/30 flex items-center"><a class="relative flex items-center justify-center rounded-full hover:ring-2 hover:ring-primary/20 transition-all" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-black/5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcRfmRnkud0TdySliwTQkz7vSw8Pa_wD5ZK9t8lnCByImLp-Ui4s-8A9bOeRZFJ6NdsQ_ylPjrQaskqIo1Tw0O3p7uNcoPEkmuUsVwS_nMUYRelLAye9R2tuAFrO6NiyIo-qwTrGS1EdQhaLDbfwVruQtyS_Y2K0GIac-EBJ3CtI0u9labv1CfhgjyLJAFQ9APT5Pv3EhUKQgnL74NV-WI6lwtorvTmZUNJ9wwEcE"/></a></div></div></div></header><main class="flex-1 w-full max-w-[1240px] mx-auto px-gutter-mobile md:px-gutter pt-16"><div class="flex flex-col w-full pb-space-3xl">
+<!-- Owner Stealth & Visibility Control Deck -->
+<aside aria-label="Profile visibility and stealth controls" class="w-full mb-space-xl mt-space-md">
+<div class="w-full bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-md shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="flex h-2.5 w-2.5 rounded-full bg-success animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary-light">Recruiter Stealth Mode</span>
+</div>
+<div class="h-4 w-px bg-surface-variant hidden sm:block"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Profile Strength 96%</span>
+<div class="w-24 h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="w-[96%] h-full bg-primary-container rounded-full"></div>
+</div>
+</div>
+<div class="h-4 w-px bg-surface-variant hidden md:block"></div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">shield</span>
+<span>Current Employer Blocked: 2 Companies (Stripe, Acme Corp)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-end lg:self-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline">Visible to 1,200+ Verified Recruiters</span>
+<button aria-label="Toggle profile recruiter visibility" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full bg-primary-container p-0.5 transition-colors duration-200 ease-in-out focus:outline-none" id="stealth-toggle" type="button">
+<span class="inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Hero Candidate Identity Deck -->
+<section class="w-full relative rounded-3xl bg-surface-container-lowest/90 backdrop-blur-2xl p-space-lg md:p-space-2xl shadow-sm mb-space-2xl overflow-hidden">
+<div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-primary-fixed/30 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-surface-container-high/60 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-start justify-between gap-space-xl">
+<!-- Identity & Bio Left Column -->
+<div class="flex flex-col sm:flex-row items-start gap-space-lg max-w-3xl">
+<div class="relative group flex-shrink-0">
+<div class="w-28 h-28 md:w-36 md:h-36 rounded-2xl overflow-hidden shadow-md bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="High resolution studio portrait of Alex Chen, an Asian male staff systems engineer in his early thirties with a confident and serene look, wearing a minimalist dark slate crewneck in a modern architectural studio space with soft geometric shadows and warm cinematic rim light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwU4iADqA9BZVmcdukgWq0pBrMboCe83aYYGsI-hb1QBsjNuhcZI9JuJHH9g4cxZ3ioDQ2Drb5mXMgPT24-AtPn3A-0OHzq1oAt_VGP76RPeURLoi0mnqix5yonpHd6OpG8WhadI_mD5nck2lTQcEeKwXwtcDXpeTveG6DdzJxrZTNM-E_spfNFzTv7HQepDbpnLbRaobdf0dAA1qumjclIaFi7OM3rrbaMWXCSg0"/>
+</div>
+<div class="absolute -bottom-2 -right-2 px-2 py-0.5 bg-surface-container-lowest rounded-full shadow-sm flex items-center gap-1 font-label-sm text-label-sm text-success font-semibold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>PRO</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex flex-wrap items-center gap-space-xs">
+<h1 class="font-page-title text-page-title text-on-surface tracking-tight">Alex Chen</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant font-medium">he/him</span>
+<span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+              New Gen Job Hub Dossier
+            </span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface-variant font-medium">Staff Founding Engineer &amp; Systems Architect</p>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-space-md text-on-surface-variant font-body-sm text-body-sm mt-1">
+<span class="inline-flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-text-muted-light">near_me</span>
+              San Francisco, CA (Open to Worldwide Remote)
+            </span>
+<span class="inline-flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-text-muted-light">schedule</span>
+              UTC-7 (PST)
+            </span>
+</div>
+<!-- Availability & Badges Ribbon -->
+<div class="flex flex-wrap items-center gap-space-xs mt-space-sm">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 text-success font-label-md text-label-md font-medium">
+<span class="w-2 h-2 rounded-full bg-success animate-ping"></span>
+              Immediately Open to Roles · Notice Period: 2 Weeks
+            </div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary-container">military_tech</span>
+              Top 1% React &amp; Distributed Systems
+            </div>
+</div>
+</div>
+</div>
+<!-- ATS Score & Radial Metric Panel -->
+<div class="flex lg:flex-col items-center lg:items-end justify-between gap-space-md p-space-md rounded-2xl bg-surface-container-low/70 min-w-[220px]">
+<div class="flex items-center gap-space-md">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<!-- Conic Progress SVG Ring -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-success" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="94, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="absolute flex flex-col items-center justify-center">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-none">94</span>
+<span class="font-label-sm text-label-sm text-text-muted-light text-[10px]">ATS</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-muted-light uppercase tracking-wider font-semibold">ATS Compatibility</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Tier 1 Elite Match</span>
+<span class="font-label-sm text-label-sm text-success">Passes 100% Parsing Norms</span>
+</div>
+</div>
+<div class="hidden lg:block w-full h-px bg-surface-variant/70 my-1"></div>
+<div class="hidden lg:flex flex-col items-end text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Profile Hash</span>
+<span class="font-label-sm text-label-sm text-text-muted-light font-mono">0x4a92…f81c</span>
+</div>
+</div>
+</div>
+<!-- Quick Contact & Interaction Action Bar -->
+<div class="mt-space-xl pt-space-lg border-t border-surface-container flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="inline-flex items-center gap-2 px-space-lg py-2.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md font-semibold hover:bg-primary transition-all shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">outgoing_mail</span>
+          Request Interview
+        </button>
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md font-medium hover:bg-surface-container transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span>
+          Download Verified PDF
+        </button>
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md font-medium hover:bg-surface-container transition-all active:scale-95" id="copy-link-btn" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">link</span>
+<span id="copy-btn-text">newgenjobhub.com/in/alexchen</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<a aria-label="Alex Chen GitHub profile" class="p-2 rounded-full hover:bg-surface-container transition-colors text-on-surface" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+</a>
+<a aria-label="Alex Chen LinkedIn profile" class="p-2 rounded-full hover:bg-surface-container transition-colors text-on-surface" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+<a aria-label="Alex Chen personal website" class="p-2 rounded-full hover:bg-surface-container transition-colors text-on-surface" href="#">
+<span class="material-symbols-outlined text-[20px]">language</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Section 1 — Verified Skills & Architecture Competencies -->
+<section class="w-full mb-space-2xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-md gap-space-xs">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted-light font-semibold">01 / Competency Matrix</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Verified Skills &amp; Architecture Matrix</h2>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Validated through cryptographic commit history &amp; peer benchmarks</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Radar / Visual Telemetry Widget -->
+<div class="lg:col-span-5 bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">Skill Distribution Balance</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-medium">L7 Staff Equivalent</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Multidimensional index weighted by high concurrency, distributed state, and client-side compilation systems.</p>
+</div>
+<!-- Inline SVG Radar Visualization -->
+<div class="my-space-md flex items-center justify-center">
+<svg class="w-64 h-64 overflow-visible" viewbox="0 0 200 200">
+<!-- Background Web Rings -->
+<polygon class="text-surface-container" fill="none" points="100,20 176,55 176,145 100,180 24,145 24,55" stroke="currentColor" stroke-width="1"></polygon>
+<polygon class="text-surface-container" fill="none" points="100,45 152,69 152,131 100,155 48,131 48,69" stroke="currentColor" stroke-width="1"></polygon>
+<polygon class="text-surface-container" fill="none" points="100,70 128,83 128,117 100,130 72,117 72,83" stroke="currentColor" stroke-width="1"></polygon>
+<!-- Axis lines -->
+<line class="text-surface-container" stroke="currentColor" stroke-width="1" x1="100" x2="100" y1="100" y2="20"></line>
+<line class="text-surface-container" stroke="currentColor" stroke-width="1" x1="100" x2="176" y1="100" y2="55"></line>
+<line class="text-surface-container" stroke="currentColor" stroke-width="1" x1="100" x2="176" y1="100" y2="145"></line>
+<line class="text-surface-container" stroke="currentColor" stroke-width="1" x1="100" x2="100" y1="100" y2="180"></line>
+<line class="text-surface-container" stroke="currentColor" stroke-width="1" x1="100" x2="24" y1="100" y2="145"></line>
+<line class="text-surface-container" stroke="currentColor" stroke-width="1" x1="100" x2="24" y1="100" y2="55"></line>
+<!-- Actual Competency Polygon: Concurrency, Client-Infra, Distributed State, API Design, Reliability, DX -->
+<polygon class="text-primary-container" fill="rgba(37, 99, 235, 0.18)" points="100,28 168,60 160,138 100,172 38,136 32,62" stroke="currentColor" stroke-width="2.5"></polygon>
+<!-- Points on the polygon -->
+<circle class="fill-primary-container" cx="100" cy="28" r="3.5"></circle>
+<circle class="fill-primary-container" cx="168" cy="60" r="3.5"></circle>
+<circle class="fill-primary-container" cx="160" cy="138" r="3.5"></circle>
+<circle class="fill-primary-container" cx="100" cy="172" r="3.5"></circle>
+<circle class="fill-primary-container" cx="38" cy="136" r="3.5"></circle>
+<circle class="fill-primary-container" cx="32" cy="62" r="3.5"></circle>
+<!-- Labels -->
+<text class="text-[10px] fill-on-surface font-semibold" text-anchor="middle" x="100" y="12">Systems Perf</text>
+<text class="text-[10px] fill-on-surface font-semibold" text-anchor="start" x="184" y="58">React Core</text>
+<text class="text-[10px] fill-on-surface font-semibold" text-anchor="start" x="184" y="150">Distributed DB</text>
+<text class="text-[10px] fill-on-surface font-semibold" text-anchor="middle" x="100" y="196">Zero Latency</text>
+<text class="text-[10px] fill-on-surface font-semibold" text-anchor="end" x="16" y="150">Reliability</text>
+<text class="text-[10px] fill-on-surface font-semibold" text-anchor="end" x="16" y="58">Rust / WASM</text>
+</svg>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-2">
+<span>Reliability Index: 99.999%</span>
+<span class="font-semibold text-primary">High Concurrency Native</span>
+</div>
+</div>
+<!-- Classified Interactive Chip Arrays -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Category: Core Systems -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary-container">dns</span>
+              Core Systems &amp; Runtime Engines
+            </span>
+<span class="font-label-sm text-label-sm text-text-muted-light">7 Key Technologies</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors cursor-default">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>TypeScript</span>
+<span class="text-text-muted-light font-mono text-[11px]">8 yrs</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors cursor-default">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>React 18 / RSC</span>
+<span class="text-text-muted-light font-mono text-[11px]">Core Contributor</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors cursor-default">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Rust</span>
+<span class="text-text-muted-light font-mono text-[11px]">4 yrs</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors cursor-default">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Node.js Runtimes</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors cursor-default">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>WebSockets &amp; WebRTC</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors cursor-default">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>CRDTs (Yjs, Automerge)</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors cursor-default">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>PostgreSQL &amp; Distributed CockroachDB</span>
+</div>
+</div>
+</div>
+<!-- Category: Architectural Methodologies -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">polyline</span>
+              Architectural Paradigms &amp; Methodologies
+            </span>
+<span class="font-label-sm text-label-sm text-text-muted-light">Production Caliber</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="p-space-sm rounded-xl bg-surface-container-low/60 flex flex-col gap-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Local-First Architecture</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[13px]">Offline sync, client-side SQLite, and non-blocking replication pipelines.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low/60 flex flex-col gap-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Zero-Latency UX</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[13px]">Optimistic state mutators, frame budget adherence (&lt;8ms), and smooth layout springs.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low/60 flex flex-col gap-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface">High-Throughput Ingestion</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[13px]">Buffered write-ahead pipelines capable of handling 200k+ events/sec per node.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2 — Featured Engineering Case Studies & Projects -->
+<section class="w-full mb-space-2xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-xs">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted-light font-semibold">02 / Deep Dives</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Featured Engineering Case Studies</h2>
+</div>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary font-medium hover:underline" href="#">
+        Explore 14 additional open repositories
+        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Project 1: HyperSync -->
+<article class="flex flex-col rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative w-full h-48 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Technical architectural diagram and telemetry UI visualization of a real-time CRDT state synchronization engine, showing sub-millisecond node graphs, glowing electric blue routing vectors, and dark mode interface elements with crisp technical data." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrW8fJFk4Pfqr3991pgYxz5Bdycpwb_-j5Yez95_GfQMx-0o3JbtcLt6DiOQVU5wNVYIQjN2d8sByhRkiILks4zlzK7chFIOWG_DZbm7wut1F0SZkgJCFAiLdc3-_H9uehsGho1Wk9A56iF2V19S0_3LDhtk0tmSSPzx2Aw3eCbdKlJn7A9f59XorX_b6Rz-0RulZdrcFfXVcZFNxAB6kh0b72cPyPUNDuhJNILCQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-white font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+              Live Telemetry: 120 FPS
+            </span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-space-xs mb-1">
+<span class="font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider">Distributed Systems</span>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.399 8.165-7.333-3.856-7.333 3.856 1.399-8.165-5.934-5.784 8.2-1.192zm0 5.702l-2.223 4.505-4.971.722 3.597 3.506-.849 4.95 4.446-2.337 4.446 2.337-.849-4.95 3.597-3.506-4.971-.722z"></path></svg>
+<span>2.4k stars</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug">HyperSync: Real-Time CRDT State Synchronization Engine</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 line-clamp-3">
+              Engineered a deterministic sync engine resolving concurrent mutations across offline edge clients. Zero central master bottlenecks with automated vector clock compaction.
+            </p>
+</div>
+<div class="mt-space-md pt-space-md border-t border-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px]">Rust</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px]">WASM</span>
+</div>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary font-medium hover:underline" href="#">
+              Inspect Case
+              <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Project 2: Prism UI -->
+<article class="flex flex-col rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative w-full h-48 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Modern geometric design system component library layout with refined tactile glass buttons, typography scale charts, token compiling metrics, and clean modernist white and slate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDecVekUtLZ6GLs46v2KfReT6w2NN9tohSj-KD7uni8IY-YEXBxjlUYjCXxi9AqxGuf5u7raRUjaqnHL8yr07L2JAjATeTmOXE6TjrrGV8Fs80Ac_y8vms3kj4CnBeP-G3C9lHVPizIXpRhBV4POa3V9T4Msy70bEGabij87H_hUAVDj4RtI7ZDFpnd2I_XyI5tAdbcvnM1fZ3LLvc4QuGIhwd7VJ_9kctaaVt-qIQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-white font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-accent-dark">tune</span>
+              -40% Bundle Size Impact
+            </span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-space-xs mb-1">
+<span class="font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider">Frontend Tooling</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant font-medium">8 Enterprise Teams</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug">Prism UI: Zero-Runtime Design System &amp; Token Compiler</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 line-clamp-3">
+              Authored a build-time token extractor emitting zero JavaScript overhead for styling. Built-in contrast linting conforming to strict WCAG 2.2 AAA standards.
+            </p>
+</div>
+<div class="mt-space-md pt-space-md border-t border-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px]">TypeScript</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px]">Babel/SWC</span>
+</div>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary font-medium hover:underline" href="#">
+              Inspect Case
+              <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Project 3: Distributed WAL Queue -->
+<article class="flex flex-col rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative w-full h-48 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Data center server visualization depicting global multi-region database replication clusters, glowing fiber optic lines running across a sleek minimalist globe surface with zero-latency telemetry markers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxohtH2YiaZIFbZIINRmbzyibHBct3xolP2FsObazrT8gIkpUsg2QCAAQ7IrdNWxmh3E3PsI07wnm_N2GNWt3db5O4W8HPU3qTDXmMYE74SqyerBD97ZmoTY5PoaDiElruFq_qfCJEEJQWOBta9JBopNDZwFEPZ0t7DwdEznH18UooDhr_4ELTeWeiE4AoQKR9zj53ZS2aacwveDLqLcDJxw4WnOm7BihniV3sCOs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-white font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-warning">speed</span>
+              &lt; 3.8ms Global Consensus
+            </span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-space-xs mb-1">
+<span class="font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider">Cloud Infrastructure</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant font-medium">Patent Pending</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug">Distributed WAL (Write-Ahead-Log) Replicator</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 line-clamp-3">
+              Partition-tolerant log shipping mechanism guaranteeing linearizable consistency across three geographic zones under severe simulated packet drops.
+            </p>
+</div>
+<div class="mt-space-md pt-space-md border-t border-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px]">Go</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px]">Raft</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px]">eBPF</span>
+</div>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary font-medium hover:underline" href="#">
+              Inspect Case
+              <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Section 3 — Career Experience Timeline -->
+<section class="w-full mb-space-2xl">
+<div class="mb-space-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted-light font-semibold">03 / Trajectory</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Verified Engineering Leadership</h2>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Role 1: Vercel -->
+<div class="relative bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-sm mb-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center font-bold text-lg flex-shrink-0">
+              ▲
+            </div>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Lead Systems Engineer</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Current Role</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Vercel · Core Framework &amp; Infrastructure Runtime Team</p>
+</div>
+</div>
+<div class="flex flex-col md:items-end">
+<span class="font-label-md text-label-md font-semibold text-on-surface">2022 — Present</span>
+<span class="font-label-sm text-label-sm text-text-muted-light">San Francisco, CA</span>
+</div>
+</div>
+<ul class="flex flex-col gap-2 text-on-surface-variant font-body-md text-body-md max-w-4xl pl-2 mt-space-sm">
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2.5 flex-shrink-0"></span>
+<span>Architected next-generation edge invalidation heuristics, cutting synthetic cache purge p99 latency from 1.4s down to 38ms across 300+ global edge pops.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2.5 flex-shrink-0"></span>
+<span>Championed concurrent incremental static rendering (ISR) pipeline refactor, increasing streaming rendering throughput by 62% for multi-tenant enterprise traffic.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2.5 flex-shrink-0"></span>
+<span>Mentored 12 staff and senior engineers; formulated company-wide RFC governance for asynchronous client data synchronization standards.</span>
+</li>
+</ul>
+</div>
+<!-- Role 2: Stripe -->
+<div class="relative bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-sm mb-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold text-xl flex-shrink-0">
+              S
+            </div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Senior Full Stack Engineer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Stripe · Checkout Platform &amp; Global Payment Element</p>
+</div>
+</div>
+<div class="flex flex-col md:items-end">
+<span class="font-label-md text-label-md font-semibold text-on-surface">2019 — 2022</span>
+<span class="font-label-sm text-label-sm text-text-muted-light">South Park, San Francisco</span>
+</div>
+</div>
+<ul class="flex flex-col gap-2 text-on-surface-variant font-body-md text-body-md max-w-4xl pl-2 mt-space-sm">
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2.5 flex-shrink-0"></span>
+<span>Maintained strict 99.999% SLA availability across Black Friday and Cyber Monday surges representing &gt;$4.2B in processed transactional volume.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2.5 flex-shrink-0"></span>
+<span>Authored the zero-iframe dynamic fallback payment engine that elevated client-side conversion rates by 2.1% in emerging network markets.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Section 4 — Verified Education, Patents & Open Source Metrics -->
+<section class="w-full">
+<div class="mb-space-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted-light font-semibold">04 / Credentials &amp; Impact</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Verified Education, Patents &amp; Open Source</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Education & Patents -->
+<div class="lg:col-span-6 flex flex-col gap-space-md">
+<!-- Education Card -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[28px]">school</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-text-muted-light uppercase tracking-wider font-semibold">Formal Academics</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">University of California, Berkeley</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">B.S. in Electrical Engineering &amp; Computer Sciences (EECS)</p>
+<p class="font-label-sm text-label-sm text-text-muted-light mt-1">Honors Thesis on Distributed Consensus in High-Jitter Mesh Topologies · GPA 3.92</p>
+</div>
+</div>
+<!-- Patent Filing -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center flex-shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[28px]">workspace_premium</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-text-muted-light uppercase tracking-wider font-semibold">USPTO Granted &amp; Pending</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">US Patent #11,842,910-B2</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Optimistic Speculative State Execution in Offline Mesh Peer-to-Peer Networks</p>
+<p class="font-label-sm text-label-sm text-text-muted-light mt-1">Issued December 2023 · New Gen Job Hub Certified Intellectual Property</p>
+</div>
+</div>
+</div>
+<!-- Open Source Contributions Ribbon Card -->
+<div class="lg:col-span-6 bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-2">
+<svg class="w-5 h-5 fill-current text-on-surface" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">GitHub Verified Telemetry</h3>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success/10 text-success font-label-sm text-label-sm font-semibold">Top 5% Contributor Globally</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Continuous verifiable open source momentum over the past 12 trailing months.</p>
+</div>
+<!-- Metric Sparkbars -->
+<div class="my-space-md p-space-md rounded-xl bg-surface-container-low/50">
+<div class="flex items-baseline justify-between mb-2">
+<span class="font-mono-metric text-mono-metric text-on-surface">1,420</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total commits across 42 repositories in 2024</span>
+</div>
+<!-- Micro Sparkline Grid (Simulated Contribution Grid) -->
+<div class="grid grid-cols-12 gap-1.5 w-full">
+<div class="h-8 rounded bg-primary/20"></div>
+<div class="h-8 rounded bg-primary/40"></div>
+<div class="h-8 rounded bg-primary/60"></div>
+<div class="h-8 rounded bg-primary/80"></div>
+<div class="h-8 rounded bg-primary"></div>
+<div class="h-8 rounded bg-primary/70"></div>
+<div class="h-8 rounded bg-primary/90"></div>
+<div class="h-8 rounded bg-primary"></div>
+<div class="h-8 rounded bg-primary/60"></div>
+<div class="h-8 rounded bg-primary/40"></div>
+<div class="h-8 rounded bg-primary/80"></div>
+<div class="h-8 rounded bg-primary"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] text-text-muted-light mt-1.5">
+<span>Jan</span>
+<span>Apr</span>
+<span>Jul</span>
+<span>Oct</span>
+<span>Dec</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Maintained: <strong>hypersync-rs</strong>, <strong>tokio-crdt</strong></span>
+<span class="font-mono text-primary font-semibold">Active Streak: 94 Days</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Script for Copy Link & Stealth Toggle -->
+<script>
+    (function() {
+      const copyBtn = document.getElementById('copy-link-btn');
+      const copyText = document.getElementById('copy-btn-text');
+      if (copyBtn && copyText) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText('https://newgenjobhub.com/in/alexchen');
+          const original = copyText.textContent;
+          copyText.textContent = 'Link Copied to Clipboard!';
+          setTimeout(() => {
+            copyText.textContent = original;
+          }, 2400);
+        });
+      }
+
+      const stealthToggle = document.getElementById('stealth-toggle');
+      if (stealthToggle) {
+        let active = true;
+        stealthToggle.addEventListener('click', () => {
+          active = !active;
+          const thumb = stealthToggle.querySelector('span');
+          if (active) {
+            stealthToggle.classList.remove('bg-surface-variant');
+            stealthToggle.classList.add('bg-primary-container');
+            thumb.classList.add('translate-x-5');
+            thumb.classList.remove('translate-x-0');
+          } else {
+            stealthToggle.classList.add('bg-surface-variant');
+            stealthToggle.classList.remove('bg-primary-container');
+            thumb.classList.remove('translate-x-5');
+            thumb.classList.add('translate-x-0');
+          }
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-3xl border-t border-outline-variant/30"><div class="max-w-[1240px] mx-auto px-gutter-mobile md:px-gutter py-space-2xl"><div class="grid grid-cols-2 md:grid-cols-5 gap-space-xl"><div class="col-span-2 flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs"><img alt="New Gen Job Hub Logo" class="h-7 w-auto object-contain" src="images/newgen-logo.svg"/><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">New Gen Job Hub</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">The career operating system engineered with precision intelligence, seamless ATS optimization, and ambient discovery.</p><div class="flex items-center gap-space-sm text-on-surface-variant"><span class="font-label-sm text-label-sm">© 2025 New Gen Job Hub</span></div></div><div class="flex flex-col gap-space-sm"><p class="font-label-md text-label-md font-semibold text-on-surface">Product</p><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs" href="jobs.html">Job Discovery</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="resume" href="ai-tuner.html">Resume &amp; AI Tuner</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="roadmap" href="roadmap.html">Career Roadmap</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="applications" href="applications.html">Applications</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="profile" href="settings.html">Profile Settings</a></li></ul></div><div class="flex flex-col gap-space-sm"><p class="font-label-md text-label-md font-semibold text-on-surface">For Recruiters</p><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="recruiter" href="recruiter.html">Talent Suite</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="recruiter" href="post-job.html">Post Opportunities</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="recruiter" href="recruiter.html">Candidate Pipeline</a></li></ul></div><div class="flex flex-col gap-space-sm"><p class="font-label-md text-label-md font-semibold text-on-surface">Company</p><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="landing-page" href="index.html">About New Gen Job Hub</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="landing-page" href="index.html">Manifesto</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="landing-page" href="index.html">Privacy Policy</a></li></ul></div></div><div class="mt-space-xl pt-space-lg border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-space-sm"><p class="font-label-sm text-label-sm text-on-surface-variant">Designed with quiet modernist restraint and tactile glass architecture.</p><div class="flex items-center gap-space-md"><span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-success"></span>All Systems Operational</span></div></div></div></footer><script src="js/hireloop-api.js"></script>
+</body></html>

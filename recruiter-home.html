@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en">
+<head><link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" />
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>New Gen Job Hub Recruit — All Recruiting & ATS Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#004ac6",
+            "secondary-container": "#e0dfe4",
+            "tertiary-container": "#bc4800",
+            "on-error": "#ffffff",
+            "surface-container": "#f0edec",
+            "primary-container": "#2563eb",
+            "surface-container-low": "#f6f3f2",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-primary-fixed": "#00174b",
+            "background": "#fcf9f8",
+            "surface": "#fcf9f8",
+            "surface-tint": "#0053db",
+            "success": "#16A34A",
+            "outline-variant": "#c3c6d7",
+            "surface-light-bg": "#F7F7F8",
+            "on-primary-container": "#eeefff",
+            "tertiary": "#943700",
+            "error": "#DC2626",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-surface": "#1c1b1b",
+            "secondary": "#5e5e63",
+            "outline": "#737686",
+            "accent-hover": "#1D4ED8",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "on-primary": "#ffffff",
+            "surface-container-high": "#ebe7e7",
+            "on-surface-variant": "#434655"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+<link rel="stylesheet" href="css/hireloop-motion.css" />
+</head>
+<body class="bg-surface-light-bg text-on-surface font-sans min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+  <!-- Dedicated Recruiter Floating Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 md:px-6 pt-3 pb-2 pointer-events-none">
+    <div class="pointer-events-auto w-full max-w-[1160px] h-16 bg-white/85 backdrop-blur-2xl rounded-full px-4 md:px-6 flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.05)] ring-1 ring-black/5">
+      <div class="flex items-center gap-3">
+        <a class="flex items-center gap-2 hover:opacity-85 transition-opacity" href="recruiter-home.html">
+          <img alt="New Gen Job Hub Logo" class="h-8 w-auto object-contain" src="images/newgen-logo.svg" />
+          <span class="font-semibold text-base tracking-tight text-on-surface hidden sm:inline-block">New Gen Job Hub</span>
+          <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-semibold uppercase tracking-wider">Recruit ATS</span>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 bg-surface-container-low/80 p-1 rounded-full">
+        <a class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface text-sm font-medium shadow-sm" href="recruiter-home.html">All Tools</a>
+        <a class="px-3 py-1.5 rounded-full text-on-surface-variant text-sm font-medium hover:bg-surface-container hover:text-on-surface transition-all" href="recruiter.html">Pipeline</a>
+        <a class="px-3 py-1.5 rounded-full text-on-surface-variant text-sm font-medium hover:bg-surface-container hover:text-on-surface transition-all" href="sourcing.html">Sourcing</a>
+        <a class="px-3 py-1.5 rounded-full text-on-surface-variant text-sm font-medium hover:bg-surface-container hover:text-on-surface transition-all" href="dossier.html">Dossiers</a>
+        <a class="px-3 py-1.5 rounded-full text-on-surface-variant text-sm font-medium hover:bg-surface-container hover:text-on-surface transition-all" href="post-job.html">Post Role</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a class="hidden lg:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="index.html">
+          <span>Student Portal</span>
+          <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+        </a>
+        <a class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="sign-in" href="auth.html?role=recruiter">Sign In</a>
+        <button id="rh-quick-post-btn" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded-full text-sm bg-primary-container text-on-primary font-medium hover:bg-primary transition-all shadow-sm active:scale-95">Post a Job</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1240px] mx-auto px-4 md:px-6 pt-24 pb-20">
+    <!-- Hero + Two-Column Tools Suite (matching FIND CANDIDATES / RUN HIRING layout) -->
+    <section class="relative pt-6 pb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container/90">
+              <button id="rh-mode-inhouse" type="button" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-white text-on-surface shadow-sm">In-House Team</button>
+              <button id="rh-mode-agency" type="button" class="px-3.5 py-1 rounded-full text-xs font-semibold text-on-surface-variant hover:text-on-surface">Agency Mode</button>
+            </div>
+            <span id="rh-realtime-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold ring-1 ring-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="rh-realtime-label">Real-Time Live · Free Forever</span>
+            </span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-on-surface">
+            Recruiting &amp; ATS Command Suite
+          </h1>
+          <p class="text-base text-secondary mt-2 max-w-2xl">
+            Every sourcing, tracking, scheduling, client portal, and analytics tool in one live full-stack workspace.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="rh-import-open-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-sm font-semibold ring-1 ring-black/10 hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-base text-orange-600">upload_file</span> Import CSV / Resumes
+          </button>
+          <button id="rh-share-shortlist-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-primary-fixed text-on-primary-fixed text-sm font-semibold hover:opacity-90">
+            <span class="material-symbols-outlined text-base">share</span> Share Shortlist
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Recruiting Tools Launcher Card (exact 7-tool grid) -->
+      <div class="rounded-3xl bg-white p-6 md:p-8 shadow-md ring-1 ring-black/5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Column 1: FIND CANDIDATES -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-secondary mb-4">Find Candidates</p>
+            <div class="space-y-2">
+              <button type="button" data-tool-target="tool-search" class="rh-tool-btn w-full text-left flex items-start gap-3.5 p-3 rounded-2xl hover:bg-orange-50/70 transition-all ring-1 ring-transparent hover:ring-orange-200/80">
+                <span class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">person_search</span>
+                </span>
+                <div>
+                  <div class="font-semibold text-sm text-on-surface">Candidate search</div>
+                  <div class="text-xs text-secondary mt-0.5">Keyword search with filters, counts and saved searches</div>
+                </div>
+              </button>
+
+              <button type="button" data-tool-target="tool-sourcing" class="rh-tool-btn w-full text-left flex items-start gap-3.5 p-3 rounded-2xl hover:bg-orange-50/70 transition-all ring-1 ring-transparent hover:ring-orange-200/80">
+                <span class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">manage_search</span>
+                </span>
+                <div>
+                  <div class="font-semibold text-sm text-on-surface">Candidate sourcing</div>
+                  <div class="text-xs text-secondary mt-0.5">Match scores, talent pools and your talent network</div>
+                </div>
+              </button>
+
+              <button type="button" data-tool-target="tool-import" class="rh-tool-btn w-full text-left flex items-start gap-3.5 p-3 rounded-2xl hover:bg-orange-50/70 transition-all ring-1 ring-transparent hover:ring-orange-200/80">
+                <span class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">upload_file</span>
+                </span>
+                <div>
+                  <div class="font-semibold text-sm text-on-surface">Resume parsing &amp; import</div>
+                  <div class="text-xs text-secondary mt-0.5">Bulk resumes and CSV into clean profiles</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Column 2: RUN HIRING -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-secondary mb-4">Run Hiring</p>
+            <div class="space-y-2">
+              <button type="button" data-tool-target="tool-ats" class="rh-tool-btn w-full text-left flex items-start gap-3.5 p-3 rounded-2xl hover:bg-orange-50/70 transition-all ring-1 ring-transparent hover:ring-orange-200/80">
+                <span class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">work_outline</span>
+                </span>
+                <div>
+                  <div class="font-semibold text-sm text-on-surface">Applicant tracking</div>
+                  <div class="text-xs text-secondary mt-0.5">Jobs, stages and every candidate in one pipeline</div>
+                </div>
+              </button>
+
+              <button type="button" data-tool-target="tool-scheduling" class="rh-tool-btn w-full text-left flex items-start gap-3.5 p-3 rounded-2xl hover:bg-orange-50/70 transition-all ring-1 ring-transparent hover:ring-orange-200/80">
+                <span class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">event_available</span>
+                </span>
+                <div>
+                  <div class="font-semibold text-sm text-on-surface">Interview scheduling</div>
+                  <div class="text-xs text-secondary mt-0.5">Slots, self-scheduling and feedback on time</div>
+                </div>
+              </button>
+
+              <button type="button" data-tool-target="tool-client-portal" class="rh-tool-btn w-full text-left flex items-start gap-3.5 p-3 rounded-2xl hover:bg-orange-50/70 transition-all ring-1 ring-transparent hover:ring-orange-200/80">
+                <span class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">handshake</span>
+                </span>
+                <div>
+                  <div class="font-semibold text-sm text-on-surface">Client portal</div>
+                  <div class="text-xs text-secondary mt-0.5">Submit shortlists and collect client feedback</div>
+                </div>
+              </button>
+
+              <button type="button" data-tool-target="tool-analytics" class="rh-tool-btn w-full text-left flex items-start gap-3.5 p-3 rounded-2xl hover:bg-orange-50/70 transition-all ring-1 ring-transparent hover:ring-orange-200/80">
+                <span class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+                </span>
+                <div>
+                  <div class="font-semibold text-sm text-on-surface">Reports &amp; analytics</div>
+                  <div class="text-xs text-secondary mt-0.5">Pipeline, team and source reports</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agency Mode Banner -->
+    <section id="rh-agency-banner" class="hidden mb-8">
+      <div class="p-5 rounded-2xl bg-gradient-to-r from-primary-fixed/80 to-white ring-1 ring-primary/20 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Agency Mode Active · Client: Acme Corp &amp; Linear</span>
+          <h3 class="text-base font-bold text-on-surface mt-0.5">Trackable Client Shortlists &amp; Prior-Submission Guard</h3>
+          <p class="text-xs text-on-surface-variant mt-0.5">Duplicate submissions per client are automatically blocked across all tools.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-3 py-2 rounded-xl bg-white text-center ring-1 ring-black/5">
+            <div id="rh-agency-shortlist-count" class="text-lg font-bold text-primary">--</div>
+            <div class="text-[11px] text-secondary">Shortlisted</div>
+          </div>
+          <button id="rh-copy-digest-btn" type="button" class="px-4 py-2.5 rounded-full bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary">Copy Client Digest</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 1 & TOOL 2: CANDIDATE SEARCH (Saved Searches & Filters) + CANDIDATE SOURCING (Match Scores & Talent Pools) -->
+    <section id="tool-search" class="mb-10">
+      <div id="tool-sourcing" class="rounded-3xl bg-white p-6 md:p-8 shadow-sm ring-1 ring-black/5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-outline-variant/25">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-orange-600">Tools 01 &amp; 02 · Search &amp; Sourcing</span>
+            <h2 class="text-2xl font-bold text-on-surface mt-1">Candidate Search, Saved Searches &amp; Talent Pools</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-secondary absolute left-3 top-1/2 -translate-y-1/2">search</span>
+              <input id="rh-search-input" type="text" placeholder="Keyword (Rust, Java, CRDT, Remote)..." class="pl-9 pr-4 py-2 rounded-full bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 w-64" />
+            </div>
+            <input id="rh-location-input" type="text" placeholder="Location (Remote, SF...)" class="px-3.5 py-2 rounded-full bg-surface-container-low text-sm text-on-surface w-44 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-xs font-medium">
+              <span>Match:</span>
+              <input id="rh-match-range" type="range" min="75" max="98" value="80" class="w-20 accent-[#2563eb]" />
+              <span id="rh-match-val" class="font-bold text-primary">80%+</span>
+            </div>
+            <button id="rh-save-search-btn" type="button" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-orange-50 text-orange-700 text-xs font-semibold hover:bg-orange-100">
+              <span class="material-symbols-outlined text-[15px]">bookmark_add</span> Save Search
+            </button>
+          </div>
+        </div>
+
+        <!-- Saved Searches Bar -->
+        <div class="flex flex-wrap items-center gap-2 py-4 border-b border-outline-variant/15">
+          <span class="text-xs font-semibold text-secondary mr-1">Saved Searches:</span>
+          <div id="rh-saved-searches" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Talent Pools Selector -->
+        <div class="flex flex-wrap items-center justify-between gap-3 py-4">
+          <div class="flex flex-wrap items-center gap-2" id="rh-pool-pills">
+            <span class="text-xs font-semibold text-secondary mr-1">Talent Pools:</span>
+            <button type="button" data-pool="ALL" class="rh-pool-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-primary-container text-on-primary">All Network</button>
+            <button type="button" data-pool="Founding Staff" class="rh-pool-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container-low text-on-surface-variant hover:bg-surface-container">Founding Staff</button>
+            <button type="button" data-pool="Backend & Distributed" class="rh-pool-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container-low text-on-surface-variant hover:bg-surface-container">Backend &amp; Distributed</button>
+            <button type="button" data-pool="Frontend & Sync" class="rh-pool-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container-low text-on-surface-variant hover:bg-surface-container">Frontend &amp; Sync</button>
+            <button type="button" data-pool="ML & AI" class="rh-pool-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container-low text-on-surface-variant hover:bg-surface-container">ML &amp; AI</button>
+            <button type="button" data-pool="Parsed Resumes" class="rh-pool-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container-low text-on-surface-variant hover:bg-surface-container">Parsed Resumes</button>
+          </div>
+          <span id="rh-results-count" class="text-xs font-bold text-primary">Showing 0 candidates</span>
+        </div>
+
+        <!-- Live KPI Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="p-4 rounded-2xl bg-surface-container-low">
+            <div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Open Requisitions</div>
+            <div id="rh-kpi-jobs" class="text-3xl font-bold text-on-surface mt-1">--</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-surface-container-low">
+            <div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Talent Network</div>
+            <div id="rh-kpi-cands" class="text-3xl font-bold text-on-surface mt-1">--</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-surface-container-low">
+            <div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Shortlisted</div>
+            <div id="rh-kpi-shortlisted" class="text-3xl font-bold text-on-surface mt-1">--</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-surface-container-low">
+            <div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Scheduled Slots</div>
+            <div id="rh-kpi-interviews" class="text-3xl font-bold text-on-surface mt-1">--</div>
+          </div>
+        </div>
+
+        <!-- Candidates & Open Requisitions Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 space-y-3">
+            <div id="rh-candidate-list" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+          <div class="lg:col-span-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold uppercase tracking-wider text-on-surface-variant">Active Jobs</h3>
+              <button id="rh-jobs-new-btn" type="button" class="text-xs font-semibold text-primary hover:underline">+ AI JD Writer</button>
+            </div>
+            <div id="rh-jobs-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 4: APPLICANT TRACKING (Jobs, stages & pipeline) -->
+    <section id="tool-ats" class="mb-10">
+      <div class="rounded-3xl bg-white p-6 md:p-8 shadow-sm ring-1 ring-black/5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-orange-600">Tool 04 · Applicant Tracking</span>
+            <h2 class="text-2xl font-bold text-on-surface mt-1">Jobs, Stages &amp; Every Candidate in One Pipeline</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <select id="rh-funnel-job-filter" class="px-3.5 py-2 rounded-full bg-surface-container-low text-xs font-semibold text-on-surface">
+              <option value="ALL">All Jobs</option>
+            </select>
+            <a href="recruiter.html" class="text-xs font-semibold text-primary hover:underline">Full Pipeline View →</a>
+          </div>
+        </div>
+        <div id="rh-funnel-board" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TOOL 5 & TOOL 6: INTERVIEW SCHEDULING + CLIENT PORTAL -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+      <!-- TOOL 5: INTERVIEW SCHEDULING -->
+      <div id="tool-scheduling" class="lg:col-span-6 rounded-3xl bg-white p-6 md:p-7 shadow-sm ring-1 ring-black/5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-orange-600">Tool 05 · Interview Scheduling</span>
+              <h2 class="text-xl font-bold text-on-surface mt-1">Slots, Self-Scheduling &amp; Timely Feedback</h2>
+            </div>
+            <button id="rh-copy-selfsched-btn" type="button" class="px-3 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold hover:opacity-90">Copy Self-Schedule Link</button>
+          </div>
+          <div id="rh-interviews-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- TOOL 6: CLIENT PORTAL -->
+      <div id="tool-client-portal" class="lg:col-span-6 rounded-3xl bg-white p-6 md:p-7 shadow-sm ring-1 ring-black/5 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-orange-600">Tool 06 · Client Portal</span>
+              <h2 class="text-xl font-bold text-on-surface mt-1">Submit Shortlists &amp; Collect Client Feedback</h2>
+            </div>
+            <button id="rh-submit-shortlist-client-btn" type="button" class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary">Submit Shortlisted to Client</button>
+          </div>
+          <div id="rh-client-portal-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 7: REPORTS & ANALYTICS -->
+    <section id="tool-analytics" class="mb-10">
+      <div class="rounded-3xl bg-white p-6 md:p-8 shadow-sm ring-1 ring-black/5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-orange-600">Tool 07 · Reports &amp; Analytics</span>
+            <h2 class="text-2xl font-bold text-on-surface mt-1">Pipeline, Team &amp; Source Reports</h2>
+          </div>
+          <button id="rh-export-report-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-xs font-semibold text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[16px]">download</span> Export Analytics CSV
+          </button>
+        </div>
+        <div id="rh-analytics-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 1. Quick Schedule Interview Modal -->
+  <div id="rh-schedule-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+        <h3 class="text-lg font-bold text-on-surface">Schedule Interview Slot</h3>
+        <button id="rh-sched-close" type="button" class="p-1 rounded-full hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="rh-schedule-form" class="space-y-4 mt-4">
+        <input type="hidden" id="rh-sched-slug" />
+        <div>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Candidate</label>
+          <input id="rh-sched-name" type="text" readonly class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm font-medium text-on-surface" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Role</label>
+          <input id="rh-sched-role" type="text" value="Staff Founding Engineer" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface" required />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Date</label>
+            <input id="rh-sched-date" type="date" value="2026-12-02" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Slot Time</label>
+            <select id="rh-sched-time" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface">
+              <option>09:30 AM PT</option>
+              <option selected>11:00 AM PT</option>
+              <option>02:00 PM PT</option>
+              <option>04:30 PM PT</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="rh-sched-cancel" type="button" class="px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low hover:bg-surface-container">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-sm font-semibold bg-primary-container text-on-primary hover:bg-primary">Confirm Slot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. AI Job Description Writer & Launch Modal -->
+  <div id="rh-post-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+        <h3 class="text-lg font-bold text-on-surface">AI Job Description Writer &amp; Launch</h3>
+        <button id="rh-post-close" type="button" class="p-1 rounded-full hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="rh-post-form" class="space-y-3 mt-4">
+        <div>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Job Title</label>
+          <input id="rh-job-title" type="text" placeholder="e.g. Senior Spring Boot Engineer" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface" required />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Company</label>
+            <input id="rh-job-company" type="text" value="Acme Corp" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Salary Range</label>
+            <input id="rh-job-salary" type="text" value="$190k - $245k" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface" required />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Core Skills</label>
+          <input id="rh-job-skills" type="text" value="Java 21, Spring Boot, PostgreSQL, TypeScript" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold text-on-surface-variant">Job Description</label>
+            <button id="rh-ai-jd-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-semibold hover:opacity-90">
+              <span class="material-symbols-outlined text-[13px]">auto_awesome</span> Generate with AI
+            </button>
+          </div>
+          <textarea id="rh-job-desc" rows="3" placeholder="Click 'Generate with AI' or write role summary..." class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="rh-post-cancel" type="button" class="px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low hover:bg-surface-container">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-sm font-semibold bg-primary-container text-on-primary hover:bg-primary">Publish Role</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. TOOL 3: Resume Parsing & Bulk CSV Import Modal -->
+  <div id="rh-import-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+        <h3 class="text-lg font-bold text-on-surface">Tool 03 · Resume Parsing &amp; Bulk CSV Import</h3>
+        <button id="rh-import-close" type="button" class="p-1 rounded-full hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button id="rh-tab-csv" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary-container text-on-primary">Bulk CSV Import</button>
+        <button id="rh-tab-resume" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface-container-low text-on-surface-variant">Parse Raw Resumes</button>
+        <label class="ml-auto cursor-pointer px-3 py-1.5 rounded-full bg-orange-50 text-orange-700 text-xs font-semibold hover:bg-orange-100">
+          Upload .CSV / .TXT
+          <input id="rh-file-upload" type="file" accept=".csv,.txt" class="hidden" />
+        </label>
+      </div>
+
+      <form id="rh-import-form" class="space-y-3 mt-3">
+        <p id="rh-import-help" class="text-xs text-secondary">Paste CSV lines (<code>Name, Email, Title, Location, Skills</code>). Duplicate emails are automatically skipped.</p>
+        <textarea id="rh-import-csv" rows="6" class="w-full px-3 py-2 rounded-xl bg-surface-container-low font-mono text-xs text-on-surface">Elena Rostova, elena@hireloop.dev, Principal Java Architect, Berlin (Remote), Java 21|Spring Boot|Kafka
+Alex Chen, alex@hireloop.dev, Staff Systems Engineer, San Francisco, Rust|CRDTs</textarea>
+        <div id="rh-import-result" class="hidden p-3 rounded-xl bg-surface-container-low text-xs"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="rh-import-cancel" type="button" class="px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low hover:bg-surface-container">Close</button>
+          <button id="rh-import-submit-btn" type="submit" class="px-5 py-2 rounded-full text-sm font-semibold bg-primary-container text-on-primary hover:bg-primary">Parse &amp; Import Profiles</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Structured Evaluation Scorecard Modal -->
+  <div id="rh-scorecard-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+        <h3 class="text-lg font-bold text-on-surface">Evaluation Scorecard</h3>
+        <button id="rh-sc-close" type="button" class="p-1 rounded-full hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="rh-scorecard-form" class="space-y-3 mt-4">
+        <input type="hidden" id="rh-sc-slug" />
+        <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low">
+          <span id="rh-sc-name" class="font-semibold text-sm text-on-surface">Candidate</span>
+          <span id="rh-sc-existing" class="text-xs text-primary font-medium">0 previous scorecards</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">Technical (1-5)</label>
+            <input id="rh-sc-tech" type="number" min="1" max="5" value="5" class="w-full px-3 py-1.5 rounded-xl bg-surface-container-low text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">Design (1-5)</label>
+            <input id="rh-sc-design" type="number" min="1" max="5" value="5" class="w-full px-3 py-1.5 rounded-xl bg-surface-container-low text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">Comms (1-5)</label>
+            <input id="rh-sc-comm" type="number" min="1" max="5" value="4" class="w-full px-3 py-1.5 rounded-xl bg-surface-container-low text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Recommendation</label>
+          <select id="rh-sc-rec" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface">
+            <option value="STRONG_HIRE">Strong Hire</option>
+            <option value="HIRE">Hire</option>
+            <option value="HOLD">Hold</option>
+            <option value="NO_HIRE">No Hire</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Summary Notes</label>
+          <textarea id="rh-sc-summary" rows="2" placeholder="Architecture depth, coding speed, culture fit..." class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface" required></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="rh-sc-cancel" type="button" class="px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low hover:bg-surface-container">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-sm font-semibold bg-primary-container text-on-primary hover:bg-primary">Save Scorecard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Book a Demo Modal -->
+  <div id="rh-demo-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+        <h3 class="text-lg font-bold text-on-surface">Book a Live Product Demo</h3>
+        <button id="rh-demo-close" type="button" class="p-1 rounded-full hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="rh-demo-form" class="space-y-3 mt-4">
+        <div>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Your Name</label>
+          <input id="rh-demo-name" type="text" placeholder="Jordan Vance" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface" required />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Work Email</label>
+          <input id="rh-demo-email" type="email" placeholder="jordan@company.com" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface" required />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Preferred Date</label>
+            <input id="rh-demo-date" type="date" value="2026-12-03" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Team Type</label>
+            <select id="rh-demo-team" class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface">
+              <option>In-House Hiring Team</option>
+              <option>Staffing Agency</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="rh-demo-cancel" type="button" class="px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low hover:bg-surface-container">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-sm font-semibold bg-primary-container text-on-primary hover:bg-primary">Confirm Demo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dark 3-Column Footer (Product / Solutions / New Gen Job Hub) -->
+  <footer class="w-full bg-[#1a1025] text-slate-300 mt-10">
+    <div class="max-w-[1140px] mx-auto px-6 md:px-10 py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-10">
+        <!-- Column 1: Product -->
+        <div>
+          <p class="text-sm font-semibold text-white mb-4">Product</p>
+          <ul class="space-y-3 text-sm text-slate-300/85">
+            <li><a class="hover:text-white transition-colors" href="#tool-ats">Applicant tracking</a></li>
+            <li><a class="hover:text-white transition-colors" href="#tool-search">Candidate search</a></li>
+            <li><a class="hover:text-white transition-colors" href="#tool-sourcing">Candidate sourcing</a></li>
+            <li><button id="rh-footer-import-btn" type="button" class="hover:text-white transition-colors text-left">Resume parsing &amp; import</button></li>
+            <li><a class="hover:text-white transition-colors" href="#tool-scheduling">Interview scheduling</a></li>
+            <li><a class="hover:text-white transition-colors" href="#tool-client-portal">Client portal</a></li>
+            <li><a class="hover:text-white transition-colors" href="#tool-analytics">Reports &amp; analytics</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Solutions -->
+        <div>
+          <p class="text-sm font-semibold text-white mb-4">Solutions</p>
+          <ul class="space-y-3 text-sm text-slate-300/85">
+            <li><button id="rh-footer-companies-btn" type="button" class="hover:text-white transition-colors text-left">For companies</button></li>
+            <li><button id="rh-footer-agencies-btn" type="button" class="hover:text-white transition-colors text-left">For agencies</button></li>
+            <li><a class="hover:text-white transition-colors" href="settings.html">Security</a></li>
+            <li><a class="hover:text-white transition-colors" href="sitemap.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: New Gen Job Hub -->
+        <div>
+          <p class="text-sm font-semibold text-white mb-4">New Gen Job Hub</p>
+          <ul class="space-y-3 text-sm text-slate-300/85">
+            <li><a class="hover:text-white transition-colors" href="index.html">For job seekers</a></li>
+            <li><a class="hover:text-white transition-colors" href="profile.html">Get found by recruiters</a></li>
+            <li><a class="hover:text-white transition-colors" href="resume-builder.html">AI resume builder</a></li>
+            <li><button id="rh-footer-demo-btn" type="button" class="hover:text-white transition-colors text-left">Book a demo</button></li>
+            <li><a class="hover:text-white transition-colors" href="auth.html?role=recruiter">Sign in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <span>© 2026 New Gen Job Hub Recruit ATS · All Systems Operational</span>
+        <a class="hover:text-white transition-colors" href="sitemap.html">All Pages Directory</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/hireloop-api.js"></script>
+</body>
+</html>

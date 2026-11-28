@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="New Gen Job Hub Logo">
+  <defs>
+    <linearGradient id="ngTile" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#003ea8"/>
+    </linearGradient>
+    <linearGradient id="ngMark" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 3D Cobalt Tile -->
+  <rect x="4" y="5" width="56" height="56" rx="16" fill="#002b7a"/>
+  <rect x="4" y="2" width="56" height="56" rx="16" fill="url(#ngTile)"/>
+  <rect x="5" y="3" width="54" height="24" rx="15" fill="#ffffff" fill-opacity="0.24"/>
+
+  <!-- Connected Bold Geometric 'N' + Upward Career Arrowhead -->
+  <path d="M17 44V20l22 24V21" fill="none" stroke="url(#ngMark)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 24l7-8 7 8" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,25 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/pages"
+  to = "/sitemap.html"
+  status = 200
+
+[[redirects]]
+  from = "/recruiters"
+  to = "/recruiter-home.html"
+  status = 200
+
+# When deploying Spring Boot backend separately (e.g., Railway/Render/Fly/AWS),
+# replace https://YOUR-BACKEND-HOST.example.com and uncomment to proxy /api/*:
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://YOUR-BACKEND-HOST.example.com/api/:splat"
+#   status = 200
+#   force = true
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" /><title>New Gen Job Hub — Candidate Dossier</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "card-bg-dark": "rgba(255, 255, 255, 0.06)",
+        "warning": "#F59E0B",
+        "surface-tint": "#0053db",
+        "on-primary-fixed-variant": "#003ea8",
+        "on-primary-container": "#eeefff",
+        "primary": "#004ac6",
+        "inverse-on-surface": "#f3f0ef",
+        "surface-container-low": "#f6f3f2",
+        "text-muted-light": "#96969C",
+        "error": "#DC2626",
+        "outline-variant": "#c3c6d7",
+        "accent-dark": "#60A5FA",
+        "accent-hover": "#1D4ED8",
+        "on-secondary-fixed-variant": "#46464b",
+        "border-light": "rgba(0, 0, 0, 0.07)",
+        "surface-light-bg": "#F7F7F8",
+        "surface-container-lowest": "#ffffff",
+        "on-tertiary-fixed": "#360f00",
+        "surface-bright": "#fcf9f8",
+        "secondary-fixed": "#e3e2e7",
+        "on-primary": "#ffffff",
+        "card-bg-light": "rgba(255, 255, 255, 0.72)",
+        "tertiary-fixed": "#ffdbcd",
+        "on-tertiary-fixed-variant": "#7d2d00",
+        "on-secondary-fixed": "#1a1b1f",
+        "primary-fixed": "#dbe1ff",
+        "on-tertiary": "#ffffff",
+        "tertiary-fixed-dim": "#ffb596",
+        "surface-container": "#f0edec",
+        "surface": "#fcf9f8",
+        "inverse-surface": "#313030",
+        "text-secondary-dark": "#A1A1AA",
+        "primary-fixed-dim": "#b4c5ff",
+        "on-error-container": "#93000a",
+        "glass-bg-light": "rgba(255, 255, 255, 0.55)",
+        "surface-dark-bg": "#08090B",
+        "secondary-container": "#e0dfe4",
+        "border-dark": "rgba(255, 255, 255, 0.10)",
+        "inverse-primary": "#b4c5ff",
+        "on-secondary-container": "#626267",
+        "text-primary-light": "#111111",
+        "success": "#16A34A",
+        "primary-container": "#2563eb",
+        "on-background": "#1c1b1b",
+        "surface-variant": "#e5e2e1",
+        "on-secondary": "#ffffff",
+        "secondary": "#5e5e63",
+        "surface-container-high": "#ebe7e7",
+        "tertiary": "#943700",
+        "outline": "#737686",
+        "surface-dim": "#dcd9d9",
+        "surface-container-highest": "#e5e2e1",
+        "error-container": "#ffdad6",
+        "tertiary-container": "#bc4800",
+        "glass-bg-dark": "rgba(255, 255, 255, 0.07)",
+        "text-secondary-light": "#6B6B70",
+        "on-primary-fixed": "#00174b",
+        "text-primary-dark": "#F5F5F7",
+        "background": "#fcf9f8",
+        "on-surface": "#1c1b1b",
+        "on-surface-variant": "#434655",
+        "secondary-fixed-dim": "#c7c6cb",
+        "on-tertiary-container": "#ffede6",
+        "on-error": "#ffffff"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+      "spacing": {
+        "gutter": "1.5rem",
+        "margin": "2rem",
+        "space-lg": "1.5rem",
+        "space-3xl": "5rem",
+        "space-xl": "2rem",
+        "gutter-mobile": "1rem",
+        "margin-mobile": "1rem",
+        "space-sm": "0.75rem",
+        "space-2xl": "3rem",
+        "space-xs": "0.5rem",
+        "space-md": "1rem"
+      },
+      "fontFamily": {
+        "page-title-mobile": ["Inter"],
+        "section-title-mobile": ["Inter"],
+        "label-md": ["Inter"],
+        "mono-metric": ["Inter"],
+        "body-lg": ["Inter"],
+        "page-title": ["Inter"],
+        "headline-md": ["Inter"],
+        "hero-display": ["Inter"],
+        "body-md": ["Inter"],
+        "headline-lg": ["Inter"],
+        "label-sm": ["Inter"],
+        "body-sm": ["Inter"],
+        "hero-display-mobile": ["Inter"],
+        "section-title": ["Inter"],
+        "headline-sm": ["Inter"]
+      },
+      "fontSize": {
+        "page-title-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+        "section-title-mobile": ["34px", {"lineHeight": "42px", "fontWeight": "600"}],
+        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+        "mono-metric": ["28px", {"lineHeight": "32px", "fontWeight": "700"}],
+        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+        "page-title": ["44px", {"lineHeight": "52px", "fontWeight": "600"}],
+        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+        "hero-display": ["84px", {"lineHeight": "92px", "fontWeight": "700"}],
+        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+        "hero-display-mobile": ["44px", {"lineHeight": "52px", "fontWeight": "700"}],
+        "section-title": ["56px", {"lineHeight": "64px", "fontWeight": "600"}],
+        "headline-sm": ["18px", {"lineHeight": "26px", "fontWeight": "600"}]
+      }
+    }
+  }
+}</script><link rel="stylesheet" href="css/hireloop-motion.css" />
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-center pt-space-xs px-margin-mobile md:px-margin pointer-events-none"><div class="pointer-events-auto h-16 w-full max-w-[960px] rounded-full bg-glass-bg-light backdrop-blur-xl shadow-[0_12px_32px_-4px_rgba(0,0,0,0.04)] px-space-md flex items-center justify-between transition-all"><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm select-none"><span class="material-symbols-outlined text-[20px]">all_inclusive</span></div><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">New Gen Job Hub</span></div><nav class="hidden md:flex items-center gap-space-xs bg-surface-container-low/70 rounded-full p-1" data-active-classes="bg-primary-container text-on-primary font-label-md text-label-md rounded-full shadow-sm"><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs" href="jobs.html">Jobs</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="resume-&-ai-tuner" href="ai-tuner.html">Resume & AI Tuner</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="roadmap" href="roadmap.html">Roadmap</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="applications" href="applications.html">Applications</a><a aria-current="page" class="px-space-md py-space-xs transition-colors bg-primary-container text-on-primary font-label-md text-label-md rounded-full shadow-sm" data-path="recruiter" href="recruiter.html">Recruiter</a></nav><div class="flex items-center gap-space-sm pr-space-xs"><a class="hidden sm:inline-flex items-center justify-center px-space-md py-space-xs rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-accent-hover transition-colors shadow-sm" data-path="jobs" href="jobs.html">Explore Jobs</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin pt-16 bg-surface min-h-[calc(100vh-16rem)]"><div class="flex flex-col w-full">
+<!-- Top Ambient Halo -->
+<div class="relative w-full overflow-hidden pointer-events-none -mb-32">
+<div class="w-96 h-96 rounded-full bg-primary-fixed/20 blur-3xl absolute -top-20 -left-12"></div>
+<div class="w-80 h-80 rounded-full bg-surface-tint/10 blur-3xl absolute top-0 right-1/4"></div>
+</div>
+<!-- Breadcrumb Navigation -->
+<nav aria-label="Breadcrumb" class="relative z-10 flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm pt-space-xs pb-space-sm">
+<a class="hover:text-primary transition-colors flex items-center gap-1" data-path="recruiter" href="sourcing.html">
+<span class="material-symbols-outlined text-[16px]">group_search</span>
+      Candidate Sourcing
+    </a>
+<span class="text-outline-variant font-body-sm">/</span>
+<span class="font-mono text-xs text-on-surface-variant bg-surface-container-high px-space-xs py-0.5 rounded-full">Alex Chen (0x4a92..f81c)</span>
+<span class="text-outline-variant font-body-sm">/</span>
+<span class="text-on-surface font-label-md text-label-md">Deep Technical Dossier</span>
+<span class="ml-auto inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[11px] font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+      LIVE SYNCHRONIZATION
+    </span>
+</nav>
+<!-- Candidate Identity Hero Banner (Frosted Layer) -->
+<section class="relative z-10 w-full rounded-xl bg-card-bg-light backdrop-blur-xl shadow-sm p-space-lg mb-space-lg">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<!-- Profile Header Block -->
+<div class="flex items-start gap-space-md">
+<div class="relative">
+<img class="w-20 h-20 rounded-xl object-cover shadow-sm bg-surface-container-high" data-alt="Portrait of an experienced male systems software engineer in mid thirties with focused expression, clean modern minimal office background, soft cinematic lighting, neutral tones with faint indigo accent" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkkw4jsIA95MUCPVr_HF3rJ-nG1KtZUJ7oddSoNctKK4l2jq-okwHc3pZZXzO1aZhcjxbAs6BoC3F-z6YjHXRAncqgxfJEdl1YKGsL84wy2YalMB3742mjCmeiXGp2GNjzHEIgio8rIEWTII_09TzGOiAi01oSx9Izv3iLKqAYR-GEnI0i4sA6ZcEv88ED4dZ3UmWynmmgY9PBPgt--kCzLZfWy98NQaebA93oMYg"/>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm" title="Cryptographically Verified Candidate Profile">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Alex Chen</h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-xs py-0.5 rounded-full">he/him</span>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed px-space-xs py-0.5 rounded-full font-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">shield_lock</span>
+              Verified Dossier #9412
+            </span>
+<span class="font-label-sm text-label-sm bg-success/10 text-success px-space-xs py-0.5 rounded-full flex items-center gap-1 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+              94% Calibrated Fit
+            </span>
+</div>
+<div class="flex flex-wrap items-center gap-space-md mt-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">work</span>
+              Lead Systems Engineer @ <strong>Vercel</strong>
+</span>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<span class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container">target</span>
+              Targeting: <strong>Staff Founding Engineer @ Linear</strong>
+</span>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+              Interview Requested (Pending Response)
+            </span>
+</div>
+</div>
+</div>
+<!-- Action Button Group -->
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-space-xs shrink-0">
+<button class="inline-flex items-center justify-center gap-1.5 px-space-md py-space-xs rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-accent-hover transition-all active:scale-[0.985] shadow-sm" id="btn-screen">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+          Schedule Technical Screen
+        </button>
+<button class="inline-flex items-center justify-center gap-1 px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-md text-label-md transition-colors" id="btn-share">
+<span class="material-symbols-outlined text-[18px]">share</span>
+          Share Dossier
+        </button>
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors" id="btn-export" title="Export Evaluation PDF">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 60 / 40 Main Workspace Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg w-full mb-space-3xl">
+<!-- LEFT COLUMN (60% / 7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- 1. AI Match Calibration Matrix -->
+<div class="rounded-xl bg-card-bg-light backdrop-blur-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[16px]">radar</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">AI Match Calibration Matrix</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Candidate Verified Benchmarks vs. Linear Staff Requisition benchmark</p>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-mono">
+            Δ +14% vs. avg Staff band
+          </span>
+</div>
+<!-- Radar & Bar Visualization Row -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-center pt-space-xs">
+<!-- Inline SVG Calibration Radar Chart -->
+<div class="md:col-span-5 flex flex-col items-center justify-center p-space-xs rounded-lg bg-surface-container-low/70">
+<svg aria-label="Candidate Competency Radar Chart" class="w-48 h-48 drop-shadow-sm" viewbox="0 0 200 200">
+<!-- Concentric Polygons -->
+<polygon class="text-outline-variant/30" fill="none" points="100,20 180,100 100,180 20,100" stroke="currentColor" stroke-width="1"></polygon>
+<polygon class="text-outline-variant/20" fill="none" points="100,45 155,100 100,155 45,100" stroke="currentColor" stroke-width="1"></polygon>
+<polygon class="text-outline-variant/20" fill="none" points="100,70 130,100 100,130 70,100" stroke="currentColor" stroke-width="1"></polygon>
+<!-- Axis lines -->
+<line class="text-outline-variant/30" stroke="currentColor" stroke-dasharray="2,2" x1="100" x2="100" y1="20" y2="180"></line>
+<line class="text-outline-variant/30" stroke="currentColor" stroke-dasharray="2,2" x1="20" x2="180" y1="100" y2="100"></line>
+<!-- Benchmark Overlay (Linear Requirement) -->
+<polygon fill="none" opacity="0.6" points="100,35 162,100 100,165 38,100" stroke="#943700" stroke-dasharray="3,3" stroke-width="1.5"></polygon>
+<!-- Candidate Footprint (Alex Chen) -->
+<polygon fill="#004ac6" fill-opacity="0.22" points="100,22 176,100 100,173 28,100" stroke="#004ac6" stroke-width="2.2"></polygon>
+<!-- Points with Halo -->
+<circle cx="100" cy="22" fill="#004ac6" r="3.5"></circle>
+<circle cx="176" cy="100" fill="#004ac6" r="3.5"></circle>
+<circle cx="100" cy="173" fill="#004ac6" r="3.5"></circle>
+<circle cx="28" cy="100" fill="#004ac6" r="3.5"></circle>
+<!-- Dynamic Labels -->
+<text class="text-[9px] fill-current text-on-surface-variant font-label-sm" text-anchor="middle" x="100" y="14">Architecture</text>
+<text class="text-[9px] fill-current text-on-surface-variant font-label-sm" text-anchor="start" x="188" y="103">Concurrency</text>
+<text class="text-[9px] fill-current text-on-surface-variant font-label-sm" text-anchor="middle" x="100" y="196">Velocity</text>
+<text class="text-[9px] fill-current text-on-surface-variant font-label-sm" text-anchor="end" x="12" y="103">Product Sense</text>
+</svg>
+<div class="flex items-center gap-space-md text-[11px] text-on-surface-variant pt-space-xs">
+<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2 rounded bg-primary"></span> Candidate</span>
+<span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-tertiary"></span> Linear Bar</span>
+</div>
+</div>
+<!-- Quantitative Progress Metrics -->
+<div class="md:col-span-7 flex flex-col gap-space-sm pl-0 md:pl-space-xs">
+<div>
+<div class="flex justify-between items-center text-on-surface font-label-md text-label-md mb-1">
+<span class="flex items-center gap-1.5">
+                  Distributed Architecture & State
+                  <span class="material-symbols-outlined text-[14px] text-success">verified</span>
+</span>
+<span class="font-mono font-bold text-primary">98%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 98%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center text-on-surface font-label-md text-label-md mb-1">
+<span>Code Concurrency & Memory Safe (Rust/C++)</span>
+<span class="font-mono font-bold text-primary">95%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 95%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center text-on-surface font-label-md text-label-md mb-1">
+<span>Execution Velocity (Deploy-to-Prod)</span>
+<span class="font-mono font-bold text-success">92%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-success" style="width: 92%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center text-on-surface font-label-md text-label-md mb-1">
+<span>Product Sense & Developer Ergonomics</span>
+<span class="font-mono font-bold text-primary">88%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 88%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Automated GitHub & Code Telemetry -->
+<div class="rounded-xl bg-card-bg-light backdrop-blur-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">code</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Automated GitHub & Code Telemetry</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live audit of cryptographic commit trees across 42 indexed repositories</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-success bg-success/10 px-space-xs py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">terminal</span> Verified Git Tree
+          </span>
+</div>
+<!-- Telemetry Stats Bento -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs">
+<div class="rounded-lg bg-surface-container-low p-space-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total Commits</span>
+<span class="font-mono-metric text-mono-metric text-on-surface mt-1">1,420</span>
+<span class="text-[11px] text-on-surface-variant">Past 12 months</span>
+</div>
+<div class="rounded-lg bg-surface-container-low p-space-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Race Conditions</span>
+<span class="font-mono-metric text-mono-metric text-success mt-1">0.01%</span>
+<span class="text-[11px] text-success">Elite test harness</span>
+</div>
+<div class="rounded-lg bg-surface-container-low p-space-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Production Crash</span>
+<span class="font-mono-metric text-mono-metric text-success mt-1"><0.002%</span>
+<span class="text-[11px] text-on-surface-variant">Sentry telemetry</span>
+</div>
+<div class="rounded-lg bg-surface-container-low p-space-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Starred Work</span>
+<span class="font-mono-metric text-mono-metric text-primary mt-1">2.4k★</span>
+<span class="text-[11px] text-on-surface-variant">Open-source pull</span>
+</div>
+</div>
+<!-- Inspected Anchor Repo Card -->
+<div class="rounded-xl bg-surface-container p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">folder_data</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">hypersync / core</span>
+<span class="font-label-sm text-label-sm bg-surface-container-high px-space-xs py-0.5 rounded-full text-on-surface-variant">Rust</span>
+<span class="font-label-sm text-label-sm bg-surface-container-high px-space-xs py-0.5 rounded-full text-on-surface-variant">Wasm</span>
+</div>
+<a class="text-primary hover:text-accent-hover text-label-sm font-label-md flex items-center gap-0.5" href="ai-tuner.html">
+              Inspect AST Diff
+              <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Deterministic state synchronization engine using State-based Conflict-Free Replicated Data Types (CvRDT). Features thread-safe zero-copy deserialization with zero memory allocation spikes under 50k op/s stress tests.
+          </p>
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs text-[12px] text-on-surface-variant font-mono">
+<span>Branch: main (HEAD: 9d83a1)</span>
+<span>•</span>
+<span>Test coverage: 96.8%</span>
+<span>•</span>
+<span class="text-success font-medium">Fuzzing: 48h zero-invariant failure</span>
+</div>
+</div>
+</div>
+<!-- 3. System Architecture Case Study Breakdown -->
+<div class="rounded-xl bg-card-bg-light backdrop-blur-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">account_tree</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">System Architecture Case Study</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Distributed WAL Write-Ahead Log Engine for Local-First Persistence</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed">Deep Dive</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="rounded-lg bg-surface-container-low p-space-sm flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">architecture</span>
+              Pipelined Flush
+            </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Decoupled disk sync IO from incoming client writes via ring-buffers. Sustained 180,000 IOPS on NVMe drives.
+            </p>
+</div>
+<div class="rounded-lg bg-surface-container-low p-space-sm flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-warning">balance</span>
+              Evaluated Trade-off
+            </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Sacrificed immediate fsync lock in exchange for sub-millisecond tail latency, mitigating with battery-backed DRAM assumptions.
+            </p>
+</div>
+<div class="rounded-lg bg-surface-container-low p-space-sm flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-success">recommend</span>
+              Peer Consensus
+            </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Peer-reviewed by 4 principal architects at Datadog & Cloudflare; cited in ACM distributed systems bulletin.
+            </p>
+</div>
+</div>
+<!-- Code Snippet Mini-Inspection Preview -->
+<div class="rounded-lg bg-surface-dark-bg text-text-primary-dark p-space-md font-mono text-[12px] overflow-x-auto shadow-inner">
+<div class="flex items-center justify-between pb-2 mb-2 text-text-secondary-dark border-b border-border-dark">
+<span class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-error inline-block"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-warning inline-block"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-success inline-block"></span>
+<span class="ml-2 text-on-surface-variant">src/wal/segment_writer.rs</span>
+</span>
+<span class="text-accent-dark">Zero-Copy Atomic Buffer</span>
+</div>
+<pre class="leading-relaxed"><code><span class="text-accent-dark">pub unsafe fn</span> <span class="text-warning">commit_tail_entry</span>(&<span class="text-primary-fixed-dim">mut self</span>, payload: &[u8]) -> <span class="text-primary-fixed-dim">Result</span><LogSequenceNumber, WalError> {
+    <span class="text-text-secondary-dark">// Memory fence ensures ordering without full mutex contention</span>
+    <span class="text-accent-dark">let</span> lsn = <span class="text-primary-fixed-dim">self</span>.cursor.fetch_add(payload.len(), Ordering::Release);
+    std::ptr::copy_nonoverlapping(payload.as_ptr(), <span class="text-primary-fixed-dim">self</span>.mmap_ptr.add(lsn), payload.len());
+    <span class="text-accent-dark">Ok</span>(lsn)
+}</code></pre>
+</div>
+</div>
+<!-- 4. Reference & Peer Validations -->
+<div class="rounded-xl bg-card-bg-light backdrop-blur-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Reference & Peer Validations</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3 cryptographic endorsements from verified Staff+ colleagues</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-success flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+            All 3 Cryptographically Signed
+          </span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Endorsement 1 -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
+                  DK
+                </div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface font-semibold">David K.</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Principal Engineer @ Stripe (Direct Manager, 2021-2023)</span>
+</div>
+</div>
+<span class="font-mono text-[11px] bg-surface-container-high text-on-surface-variant px-space-xs py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-success">key</span> sig: 0xf17a..9b3c
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic pl-9">
+              "Alex rewritten Stripe's webhook dispatch partitioner, lowering global p99 latencies by 38ms. He works with absolute precision, has zero ego, and understands distributed invariants better than anyone on the team."
+            </p>
+</div>
+<!-- Endorsement 2 -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface flex items-center justify-center font-bold text-xs">
+                  ML
+                </div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface font-semibold">Marta Lindqvist</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">VP of Infrastructure @ Vercel (Current Colleague)</span>
+</div>
+</div>
+<span class="font-mono text-[11px] bg-surface-container-high text-on-surface-variant px-space-xs py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-success">key</span> sig: 0x48bb..12aa
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic pl-9">
+              "When edge runtimes hit memory leak regression spikes, Alex diagnosed the v8 isolate isolate pool within three hours. A rare founding-grade engineer who can both author protocol specs and ship production crates."
+            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (40% / 5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- 1. Team Assessment Scorecard -->
+<div class="rounded-xl bg-card-bg-light backdrop-blur-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">fact_check</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Team Assessment Scorecard</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Linear Engineering Calibration Bar</p>
+</div>
+</div>
+<span class="font-mono font-bold text-headline-sm text-primary">4.8 / 5.0</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Systems Design</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Evaluated by CTO</span>
+</div>
+<div class="flex items-center gap-1 text-warning">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-mono text-on-surface font-bold text-label-md ml-1">5.0</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Craft & Code Cleanliness</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Telemetry & AST Analysis</span>
+</div>
+<div class="flex items-center gap-1 text-warning">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+<span class="font-mono text-on-surface font-bold text-label-md ml-1">4.9</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Culture & Ownership</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Autonomous execution index</span>
+</div>
+<div class="flex items-center gap-1 text-warning">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="font-mono text-on-surface font-bold text-label-md ml-1">4.5</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Compensation & Timing Calibration -->
+<div class="rounded-xl bg-card-bg-light backdrop-blur-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Compensation & Timing</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Budget & Onboarding Feasibility</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-success/15 text-success px-space-xs py-0.5 rounded-full flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">check</span> In Budget
+          </span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Target Base Compensation</span>
+<span class="font-mono text-[18px] font-bold text-on-surface mt-1">$230k - $260k</span>
+<span class="text-[11px] text-on-surface-variant">Linear Staff Cap: $275k</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Equity Target</span>
+<span class="font-mono text-[18px] font-bold text-on-surface mt-1">0.15%</span>
+<span class="text-[11px] text-on-surface-variant">4-year standard vesting</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Notice Period</span>
+<span class="font-mono text-headline-sm text-on-surface mt-1">2 weeks</span>
+<span class="text-[11px] text-success">Immediate availability</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Target Start Date</span>
+<span class="font-mono text-headline-sm text-on-surface mt-1">Nov 1, 2025</span>
+<span class="text-[11px] text-on-surface-variant">Aligned with Q4 roadmap</span>
+</div>
+</div>
+</div>
+<!-- 3. Internal Recruiter & Team Discussion -->
+<div class="rounded-xl bg-card-bg-light backdrop-blur-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">forum</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Hiring Team Notes</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Private evaluation trail & sync</p>
+</div>
+</div>
+<span class="font-mono text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-success"></span> Slack #eng-hiring
+          </span>
+</div>
+<!-- Note Stream -->
+<div class="flex flex-col gap-space-sm" id="notes-container">
+<!-- Karri note -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Small round corporate avatar of a male executive product designer with glasses and dark crewneck sweater, clean studio portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMpWMLnrasLs95m-5YU4WUSPgsqIeuHjXbIjYEIDcXk18kLSc4xNsIpbyul7mu1sQe7072YlbBXA1Nehk-2Y7FOD7p8VtjT95xlodETOKvFIdPmQBc7YxY6Y62zXBsGgPFqEEuRgLU5NB2n6U6WnRl6USZsq2OOfuGwVgQYQonSd06-byrG6RrQ8fz6y1ah_8hXzeH6f3_m8RAh5-m5jwmkTHOMDuCS_8RV8l05tg"/>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Karri Saarinen</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Co-Founder</span>
+</div>
+<span class="text-[11px] text-on-surface-variant font-mono">2h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface pl-8">
+              "Alex's CRDT paper matches exactly our next-gen sync layer priorities. Let's fast-track to final round."
+            </p>
+</div>
+<!-- Systems Lead note -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Small round avatar portrait of a female software infrastructure engineer smiling gently, wearing grey minimalist shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPzTUgETMChHzhznYYaRLeg9PHqTTy-o9zSssTIELYSrhZxqrHw8uEq5RSTH0-3j-XsjH-cGR-iCI4IDTe43AGLjUECZW4yCmhjMQwi2Fh9mRJ-ShTb-q_lP9K96upm5LZksEsZv-aH-afEkw_Qrvyqijc4EUIqHu0bqcV0fUvA90OxtvRUGGgj-RtNKDM9pUGSVXt6uJfK2vokWDmip4FjOtATIoePRMzVbqLRUo"/>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Elena Rostova</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Systems Lead</span>
+</div>
+<span class="text-[11px] text-on-surface-variant font-mono">4h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface pl-8">
+              "Verified his commit history on local-first SQLite; exceptionally strong. Zero boilerplate, idiomatic memory handling."
+            </p>
+</div>
+</div>
+<!-- Quick Note Editor -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="relative">
+<textarea class="w-full rounded-lg bg-surface-container-low/70 focus:bg-surface-container-lowest text-on-surface p-space-sm text-body-sm font-body-sm placeholder:text-on-surface-variant/60 focus:outline-none transition-all resize-none" id="note-input" placeholder="Add internal evaluation note... (Markdown supported, @mention teammates)" rows="3"></textarea>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-on-surface" title="Mention teammate">alternate_email</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-on-surface" title="Attach file">attach_file</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-on-surface" title="Markdown Help">format_bold</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-space-md py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-accent-hover transition-all active:scale-[0.985]" id="btn-post-note">
+<span class="material-symbols-outlined text-[16px]">send</span>
+              Post Note
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Slide-in Schedule Modal (Hidden by Default) -->
+<div class="fixed inset-0 z-50 bg-on-surface/20 backdrop-blur-sm hidden flex items-center justify-center p-space-md transition-opacity duration-300 opacity-0 pointer-events-none" id="schedule-modal">
+<div class="w-full max-w-lg rounded-xl bg-surface-container-lowest shadow-2xl p-space-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">calendar_add_on</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Schedule Technical Screen</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors" id="modal-close">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        This will coordinate calendar availability between Alex Chen and the Linear systems hiring loop (CTO + Systems Lead) via Google Calendar API.
+      </p>
+<div class="flex flex-col gap-space-xs font-body-sm">
+<label class="font-label-sm text-label-sm text-on-surface font-medium">Session Focus</label>
+<div class="p-space-sm rounded-lg bg-surface-container text-on-surface">
+          Distributed Consensus & CRDT Engine Architecture (60m)
+        </div>
+</div>
+<div class="flex flex-col gap-space-xs font-body-sm">
+<label class="font-label-sm text-label-sm text-on-surface font-medium">Proposed Slots</label>
+<div class="space-y-1.5">
+<label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="text-primary accent-primary" name="slot" type="radio"/>
+<span class="text-body-sm text-on-surface">Thursday, Oct 24 • 10:00 AM - 11:00 AM PST</span>
+</label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="text-primary accent-primary" name="slot" type="radio"/>
+<span class="text-body-sm text-on-surface">Friday, Oct 25 • 2:00 PM - 3:00 PM PST</span>
+</label>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-xs pt-space-xs">
+<button class="px-space-md py-space-xs rounded-full bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors" id="modal-cancel">
+          Cancel
+        </button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-space-xs rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-accent-hover transition-colors" id="modal-confirm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+          Send Calendar Invitation
+        </button>
+</div>
+</div>
+</div>
+<!-- Inline Micro-Interaction Logic -->
+<script>
+    (function () {
+      const scheduleBtn = document.getElementById('btn-screen');
+      const shareBtn = document.getElementById('btn-share');
+      const exportBtn = document.getElementById('btn-export');
+      const modal = document.getElementById('schedule-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalCancel = document.getElementById('modal-cancel');
+      const modalConfirm = document.getElementById('modal-confirm');
+      const noteInput = document.getElementById('note-input');
+      const postNoteBtn = document.getElementById('btn-post-note');
+      const notesContainer = document.getElementById('notes-container');
+
+      function showModal() {
+        modal.classList.remove('hidden');
+        modal.classList.remove('pointer-events-none');
+        setTimeout(() => {
+          modal.classList.remove('opacity-0');
+        }, 10);
+      }
+
+      function hideModal() {
+        modal.classList.add('opacity-0');
+        modal.classList.add('pointer-events-none');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+        }, 300);
+      }
+
+      scheduleBtn?.addEventListener('click', showModal);
+      modalClose?.addEventListener('click', hideModal);
+      modalCancel?.addEventListener('click', hideModal);
+      modalConfirm?.addEventListener('click', () => {
+        modalConfirm.innerHTML = '<span class="material-symbols-outlined text-[16px]">done</span> Sent to Google Cal';
+        setTimeout(() => {
+          hideModal();
+          modalConfirm.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span> Send Calendar Invitation';
+        }, 1000);
+      });
+
+      shareBtn?.addEventListener('click', () => {
+        const originalText = shareBtn.innerHTML;
+        shareBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span> Copied Link!';
+        setTimeout(() => {
+          shareBtn.innerHTML = originalText;
+        }, 2000);
+      });
+
+      exportBtn?.addEventListener('click', () => {
+        exportBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span>';
+        setTimeout(() => {
+          exportBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">download</span>';
+        }, 2000);
+      });
+
+      postNoteBtn?.addEventListener('click', () => {
+        const text = noteInput.value.trim();
+        if (!text) return;
+
+        const newNote = document.createElement('div');
+        newNote.className = 'p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1 animate-fadeIn';
+        newNote.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-space-xs">
+              <div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-[10px]">
+                YOU
+              </div>
+              <span class="font-label-md text-label-md text-on-surface font-semibold">Recruiting Lead</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant font-mono">now</span>
+            </div>
+            <span class="text-[11px] text-success font-mono flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Slack Synced
+            </span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface pl-8">
+            ${text.replace(/</g, "<").replace(/>/g, ">")}
+          </p>
+        `;
+
+        notesContainer.appendChild(newNote);
+        noteInput.value = '';
+      });
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-low mt-space-3xl py-space-2xl"><div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin"><div class="grid grid-cols-2 md:grid-cols-4 gap-space-xl pb-space-xl"><div class="col-span-2 md:col-span-1 flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs"><div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[16px]">all_inclusive</span></div><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">New Gen Job Hub</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-[240px]">The precision career operating system empowering intelligent mobility and hiring.</p><div class="flex items-center gap-space-xs mt-space-xs"><span class="w-2 h-2 rounded-full bg-success animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Systems Operational</span></div></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-space-xs">Product</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs" href="jobs.html">Job Search</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="resume-&-ai-tuner" href="ai-tuner.html">ATS Resume Tuner</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="applications" href="applications.html">Application Pipeline</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="roadmap" href="roadmap.html">Career Radar</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-space-xs">Recruiters</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="recruiter" href="recruiter.html">Hire Talent</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="recruiter" href="sourcing.html">Talent Pool Search</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="jobs.html">Verified Benchmarks</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="ai-tuner.html">ATS Integration</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-space-xs">Company</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="sitemap.html">About Us</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="settings.html">Privacy Framework</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="settings.html">Security & Compliance</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="sitemap.html">Support Terminal</a></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">© 2025 New Gen Job Hub All rights reserved.</span><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant">v3.4.1 Production</span><span class="font-label-sm text-label-sm text-on-surface-variant">API Latency 14ms</span></div></div></div></footer><script src="js/hireloop-api.js"></script>
+</body></html>

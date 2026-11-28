@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" /><title>New Gen Job Hub — Post a Role & JD Optimizer</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "card-bg-dark": "rgba(255, 255, 255, 0.06)",
+        "warning": "#F59E0B",
+        "surface-tint": "#0053db",
+        "on-primary-fixed-variant": "#003ea8",
+        "on-primary-container": "#eeefff",
+        "primary": "#004ac6",
+        "inverse-on-surface": "#f3f0ef",
+        "surface-container-low": "#f6f3f2",
+        "text-muted-light": "#96969C",
+        "error": "#DC2626",
+        "outline-variant": "#c3c6d7",
+        "accent-dark": "#60A5FA",
+        "accent-hover": "#1D4ED8",
+        "on-secondary-fixed-variant": "#46464b",
+        "border-light": "rgba(0, 0, 0, 0.07)",
+        "surface-light-bg": "#F7F7F8",
+        "surface-container-lowest": "#ffffff",
+        "on-tertiary-fixed": "#360f00",
+        "surface-bright": "#fcf9f8",
+        "secondary-fixed": "#e3e2e7",
+        "on-primary": "#ffffff",
+        "card-bg-light": "rgba(255, 255, 255, 0.72)",
+        "tertiary-fixed": "#ffdbcd",
+        "on-tertiary-fixed-variant": "#7d2d00",
+        "on-secondary-fixed": "#1a1b1f",
+        "primary-fixed": "#dbe1ff",
+        "on-tertiary": "#ffffff",
+        "tertiary-fixed-dim": "#ffb596",
+        "surface-container": "#f0edec",
+        "surface": "#fcf9f8",
+        "inverse-surface": "#313030",
+        "text-secondary-dark": "#A1A1AA",
+        "primary-fixed-dim": "#b4c5ff",
+        "on-error-container": "#93000a",
+        "glass-bg-light": "rgba(255, 255, 255, 0.55)",
+        "surface-dark-bg": "#08090B",
+        "secondary-container": "#e0dfe4",
+        "border-dark": "rgba(255, 255, 255, 0.10)",
+        "inverse-primary": "#b4c5ff",
+        "on-secondary-container": "#626267",
+        "text-primary-light": "#111111",
+        "success": "#16A34A",
+        "primary-container": "#2563eb",
+        "on-background": "#1c1b1b",
+        "surface-variant": "#e5e2e1",
+        "on-secondary": "#ffffff",
+        "secondary": "#5e5e63",
+        "surface-container-high": "#ebe7e7",
+        "tertiary": "#943700",
+        "outline": "#737686",
+        "surface-dim": "#dcd9d9",
+        "surface-container-highest": "#e5e2e1",
+        "error-container": "#ffdad6",
+        "tertiary-container": "#bc4800",
+        "glass-bg-dark": "rgba(255, 255, 255, 0.07)",
+        "text-secondary-light": "#6B6B70",
+        "on-primary-fixed": "#00174b",
+        "text-primary-dark": "#F5F5F7",
+        "background": "#fcf9f8",
+        "on-surface": "#1c1b1b",
+        "on-surface-variant": "#434655",
+        "secondary-fixed-dim": "#c7c6cb",
+        "on-tertiary-container": "#ffede6",
+        "on-error": "#ffffff"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+      "spacing": {
+        "gutter": "1.5rem",
+        "margin": "2rem",
+        "space-lg": "1.5rem",
+        "space-3xl": "5rem",
+        "space-xl": "2rem",
+        "gutter-mobile": "1rem",
+        "margin-mobile": "1rem",
+        "space-sm": "0.75rem",
+        "space-2xl": "3rem",
+        "space-xs": "0.5rem",
+        "space-md": "1rem"
+      },
+      "fontFamily": {
+        "page-title-mobile": ["Inter"],
+        "section-title-mobile": ["Inter"],
+        "label-md": ["Inter"],
+        "mono-metric": ["Inter"],
+        "body-lg": ["Inter"],
+        "page-title": ["Inter"],
+        "headline-md": ["Inter"],
+        "hero-display": ["Inter"],
+        "body-md": ["Inter"],
+        "headline-lg": ["Inter"],
+        "label-sm": ["Inter"],
+        "body-sm": ["Inter"],
+        "hero-display-mobile": ["Inter"],
+        "section-title": ["Inter"],
+        "headline-sm": ["Inter"]
+      },
+      "fontSize": {
+        "page-title-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+        "section-title-mobile": ["34px", {"lineHeight": "42px", "fontWeight": "600"}],
+        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+        "mono-metric": ["28px", {"lineHeight": "32px", "fontWeight": "700"}],
+        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+        "page-title": ["44px", {"lineHeight": "52px", "fontWeight": "600"}],
+        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+        "hero-display": ["84px", {"lineHeight": "92px", "fontWeight": "700"}],
+        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+        "hero-display-mobile": ["44px", {"lineHeight": "52px", "fontWeight": "700"}],
+        "section-title": ["56px", {"lineHeight": "64px", "fontWeight": "600"}],
+        "headline-sm": ["18px", {"lineHeight": "26px", "fontWeight": "600"}]
+      }
+    }
+  }
+}</script><link rel="stylesheet" href="css/hireloop-motion.css" />
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-center pt-space-xs px-margin-mobile md:px-margin pointer-events-none"><div class="pointer-events-auto h-16 w-full max-w-[960px] rounded-full bg-glass-bg-light backdrop-blur-xl shadow-[0_12px_32px_-4px_rgba(0,0,0,0.04)] px-space-md flex items-center justify-between transition-all"><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm select-none"><span class="material-symbols-outlined text-[20px]">all_inclusive</span></div><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">New Gen Job Hub</span></div><nav class="hidden md:flex items-center gap-space-xs bg-surface-container-low/70 rounded-full p-1" data-active-classes="bg-primary-container text-on-primary font-label-md text-label-md rounded-full shadow-sm"><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs" href="jobs.html">Jobs</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="resume-&-ai-tuner" href="ai-tuner.html">Resume & AI Tuner</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="roadmap" href="roadmap.html">Roadmap</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="applications" href="applications.html">Applications</a><a aria-current="page" class="px-space-md py-space-xs transition-colors bg-primary-container text-on-primary font-label-md text-label-md rounded-full shadow-sm" data-path="recruiter" href="recruiter.html">Recruiter</a></nav><div class="flex items-center gap-space-sm pr-space-xs"><a class="hidden sm:inline-flex items-center justify-center px-space-md py-space-xs rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-accent-hover transition-colors shadow-sm" data-path="jobs" href="jobs.html">Explore Jobs</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin pt-16 bg-surface min-h-[calc(100vh-16rem)]"><div class="flex flex-col w-full">
+<!-- Subtle Ambient Glow Canvas Backdrop (Contained) -->
+<div class="relative w-full pb-space-3xl">
+<div class="absolute -top-12 -left-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/3 -right-24 w-[32rem] h-[32rem] bg-accent-dark/5 rounded-full blur-3xl pointer-events-none"></div>
+<!-- 1. Breadcrumb & Status Pill -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pt-space-md mb-space-md">
+<nav class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-primary transition-colors" href="recruiter.html">Recruiter Workspace</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="post-job.html">Requisitions</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-headline-sm text-headline-sm">Create New Requisition</span>
+</nav>
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container-high/60 backdrop-blur-md self-start sm:self-auto">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">AI Live Calibrator Active</span>
+<span class="text-on-surface-variant text-label-sm">·</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sync: 180ms</span>
+</div>
+</div>
+<!-- 2. Header & Quick Controls -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg mb-space-xl">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm mb-space-xs">
+<span class="material-symbols-outlined text-[14px]">neurology</span>
+<span>Adaptive Talent Intelligence Engine v4.8</span>
+</div>
+<h1 class="font-page-title text-page-title tracking-tight text-on-surface">
+          Post a New Opportunity & AI Requisition Optimizer
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs">
+          Draft, benchmark compensation, and calibrate requirements against top 1% tech candidate profiles automatically.
+        </p>
+</div>
+<!-- Action Cluster -->
+<div class="flex items-center gap-space-xs self-stretch sm:self-auto shrink-0">
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all active:scale-95 shadow-sm inline-flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+          Save Draft
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all active:scale-95 shadow-sm inline-flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+          Preview Public View
+        </button>
+<button class="px-space-lg py-space-xs rounded-full bg-primary-container hover:bg-accent-hover text-on-primary font-label-md text-label-md transition-all active:scale-95 shadow-md inline-flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Publish Role (Free Forever)</span>
+</button>
+</div>
+</div>
+<!-- 3. Split-Screen Workspace (50% / 50% Desktop Layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT PANEL: Requisition Editor (6 Columns) -->
+<div class="lg:col-span-6 flex flex-col gap-space-lg">
+<!-- Requisition Metadata Card -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+              Role Parameters
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">REQ-8942-SFE</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Job Title -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Job Title</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low px-space-md py-space-xs rounded-xl font-headline-sm text-headline-sm text-on-surface placeholder:text-text-muted-light focus:outline-none focus:bg-surface-container focus:ring-1 focus:ring-primary transition-all" id="job-title-input" type="text" value="Staff Founding Engineer"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-success/10 text-success font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">verified</span> 99% Market Clarity
+                </span>
+</div>
+</div>
+<!-- Department & Level -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Department</label>
+<div class="bg-surface-container-low px-space-md py-2.5 rounded-xl font-body-md text-body-md text-on-surface flex items-center justify-between">
+<span>Core Architecture</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Career Band & Level</label>
+<div class="bg-surface-container-low px-space-md py-2.5 rounded-xl font-body-md text-body-md text-on-surface flex items-center justify-between">
+<span>L7 · Staff / Founding</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">workspace_premium</span>
+</div>
+</div>
+</div>
+<!-- Employment & Location Badges -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Arrangement & Location</label>
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-md py-1.5 rounded-full bg-primary/10 text-primary font-label-md text-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Full Time
+                </span>
+<span class="px-space-md py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">public</span> Remote (Worldwide)
+                </span>
+<span class="px-space-md py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">apartment</span> Hybrid Hub in San Francisco, CA
+                </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Compensation Benchmark Estimator -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">analytics</span>
+</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Compensation Benchmark Estimator</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Calibrated across 4,210 verified tech offers (Q2 2025)</p>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-success/15 text-success font-label-sm text-label-sm font-semibold">Tier-1 Market Fit</span>
+</div>
+<!-- Base Salary Range & Equity Inputs -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md mt-space-md pt-space-xs">
+<div class="p-space-md bg-surface-container-low rounded-xl">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant mb-1">
+<span>Base Salary (USD)</span>
+<span class="text-primary font-medium">Competitive Band</span>
+</div>
+<div class="flex items-baseline gap-2 font-mono-metric text-mono-metric text-on-surface">
+<span>$210k</span>
+<span class="text-on-surface-variant font-normal text-headline-sm">–</span>
+<span>$275k</span>
+</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm mt-1">Annual Cash Compensation</div>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-xl">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant mb-1">
+<span>Founding Equity Grant</span>
+<span class="text-success font-medium">Top 5% Grant</span>
+</div>
+<div class="flex items-baseline gap-2 font-mono-metric text-mono-metric text-on-surface">
+<span>0.10%</span>
+<span class="text-on-surface-variant font-normal text-headline-sm">–</span>
+<span>0.20%</span>
+</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm mt-1">4-Year Standard Vest with 1-Year Cliff</div>
+</div>
+</div>
+<!-- Benchmark Visual Gauge -->
+<div class="mt-space-md p-space-md rounded-xl bg-surface-container-low/70">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface font-medium flex items-center gap-1.5">
+<span class="material-symbols-outlined text-success text-[16px]">check_circle</span>
+                Tier-1 Market Competitive (88th Percentile in SF/Remote)
+              </span>
+<span class="font-mono-metric text-label-md text-primary font-bold">P88</span>
+</div>
+<!-- Gradient Horizontal Range Track -->
+<div class="relative w-full h-3 rounded-full bg-surface-variant overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-warning w-1/4 opacity-40"></div>
+<div class="absolute inset-y-0 left-1/4 bg-primary w-2/4 opacity-60"></div>
+<div class="absolute inset-y-0 right-0 bg-success w-1/4"></div>
+<!-- Pin Marker at 88% -->
+<div class="absolute top-0 bottom-0 w-1.5 bg-on-primary rounded-full shadow-md" style="left: 88%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mt-2">
+<span>P25 ($175k)</span>
+<span>P50 Median ($215k)</span>
+<span>P75 ($245k)</span>
+<span class="text-on-surface font-medium">Your Target ($275k)</span>
+</div>
+</div>
+</div>
+<!-- Job Description Structured Editor -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-xs mb-space-md">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Requisition Description & Schema</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live markdown canvas paired with New Gen Job Hub syntax parser</p>
+</div>
+<!-- Format Bar -->
+<div class="hidden sm:flex items-center gap-1 bg-surface-container-low p-1 rounded-lg">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-variant"><span class="material-symbols-outlined text-[16px]">format_bold</span></button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-variant"><span class="material-symbols-outlined text-[16px]">format_italic</span></button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-variant"><span class="material-symbols-outlined text-[16px]">format_list_bulleted</span></button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-variant"><span class="material-symbols-outlined text-[16px]">code</span></button>
+</div>
+</div>
+<!-- Editor Block Stack -->
+<div class="flex flex-col gap-space-md font-body-md text-body-md text-on-surface">
+<!-- Section 1: About the Role -->
+<div class="p-space-md bg-surface-container-low/70 rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">01 · About the Role</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">lock_open</span>
+</div>
+<textarea class="w-full bg-transparent resize-none focus:outline-none font-body-sm text-body-sm text-on-surface leading-relaxed" rows="3">We are building the next generation of asynchronous collaboration primitives. As our Staff Founding Engineer, you will define and execute the core synchronization kernel, architecting distributed real-time sync with local-first determinism.</textarea>
+</div>
+<!-- Section 2: Core Responsibilities -->
+<div class="p-space-md bg-surface-container-low/70 rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">02 · Core Responsibilities</span>
+<span class="text-success font-label-sm text-label-sm">3 High-Impact Items</span>
+</div>
+<ul class="space-y-2 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Own end-to-end design of our client-side storage engine using SQLite compiled to WebAssembly with sub-10ms query latency.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Implement state-based Conflict-free Replicated Data Types (CRDTs) for arbitrary nested JSON trees and document canvas nodes.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Mentor early-career engineers, author architecture decision records (ADRs), and shape foundational engineering hiring loops.</span>
+</li>
+</ul>
+</div>
+<!-- Section 3: Must-Have Mastery -->
+<div class="p-space-md bg-surface-container-low/70 rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">03 · Must-Have Mastery</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-sm text-label-sm">High Specificity</span>
+</div>
+<div class="space-y-1.5 font-body-sm text-body-sm text-on-surface">
+<p>• 7+ years building resilient web services or client kernels in systems programming environments.</p>
+<p>• Demonstrated mastery of Rust, Modern TypeScript (v5.3+), Web Workers, and multi-threaded WebAssembly memory models.</p>
+<p>• Deep expertise in offline-first SQLite architectures, vector clocks, and causal consistency protocols.</p>
+</div>
+</div>
+<!-- Section 4: Artisan Perks & Culture -->
+<div class="p-space-md bg-surface-container-low/70 rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">04 · Artisan Perks & Culture</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Top-Tier Benefits</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Full comprehensive health, dental, and vision with 100% premium coverage. $10,000 annual home-office hardware stipend, unmetered PTO policy with 4-week mandatory minimum, and biannual team summits in Kyoto and San Francisco.
+              </p>
+</div>
+</div>
+<!-- Editor Footer Counter -->
+<div class="flex items-center justify-between pt-space-md mt-space-md text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-space-md">
+<span>Words: <strong>412</strong></span>
+<span>Reading time: <strong>1.8 min</strong></span>
+<span>Clarity Index: <strong>9.4 / 10</strong></span>
+</div>
+<button class="text-primary hover:underline flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">auto_fix_high</span>
+              Re-run Linter
+            </button>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: New Gen Job Hub Ambient AI Requisition Diagnostic (6 Columns) -->
+<div class="lg:col-span-6 flex flex-col gap-space-lg sticky top-20">
+<!-- Main AI Health Score Tile -->
+<div class="bg-surface-container-lowest/90 backdrop-blur-2xl rounded-2xl p-space-lg shadow-md relative overflow-hidden">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
+                  New Gen Job Hub Ambient Diagnostic
+                </span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Requisition Quality Score</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Optimal Candidate Inbound Predicted for Week 1</p>
+</div>
+<!-- SVG Score Dial 94/100 -->
+<div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-success" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="15" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-mono-metric text-mono-metric leading-none text-on-surface">94</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">/ 100</span>
+</div>
+</div>
+</div>
+<!-- Micro Metre Breakdowns -->
+<div class="grid grid-cols-3 gap-space-xs mt-space-lg pt-space-md">
+<div class="p-space-xs bg-surface-container-low rounded-xl text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Search Velocity</span>
+<span class="font-mono-metric text-headline-sm text-primary font-bold">98%</span>
+</div>
+<div class="p-space-xs bg-surface-container-low rounded-xl text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Talent Parity</span>
+<span class="font-mono-metric text-headline-sm text-success font-bold">92%</span>
+</div>
+<div class="p-space-xs bg-surface-container-low rounded-xl text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Offer Competitiveness</span>
+<span class="font-mono-metric text-headline-sm text-on-surface font-bold">P88</span>
+</div>
+</div>
+</div>
+<!-- ATS & Candidate Attraction Analysis -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">filter_vintage</span>
+            ATS & Candidate Attraction Analysis
+          </h3>
+<div class="flex flex-col gap-space-sm">
+<!-- Jargon Check -->
+<div class="flex items-start gap-space-sm p-space-sm rounded-xl bg-success/5">
+<span class="material-symbols-outlined text-success text-[20px] mt-0.5">check_circle</span>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">Cliché & Jargon Detector</span>
+<span class="font-label-sm text-label-sm text-success font-medium">Clean</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                  0 generic buzzwords found (e.g. no "rockstar", "ninja", or "wear many hats"). Strong technical specificity.
+                </p>
+</div>
+</div>
+<!-- Skill Clarity Check -->
+<div class="flex items-start gap-space-sm p-space-sm rounded-xl bg-primary/5">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">psychology</span>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">Skill Requirement Clarity</span>
+<span class="font-label-sm text-label-sm text-primary font-medium">High Impact</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                  Identified 7 core verified technical attributes:
+                </p>
+<div class="flex flex-wrap gap-1.5 mt-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-medium">Rust</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-medium">TypeScript</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-medium">CRDTs</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-medium">Concurrency</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-medium">Wasm</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-medium">SQLite</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-medium">ADR Authoring</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Predicted Candidate Reach & Match Pool -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">hub</span>
+              Predicted Candidate Reach
+            </h3>
+<span class="font-label-sm text-label-sm text-primary font-medium">Live Indexed</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="p-space-md bg-surface-container-low rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Qualified Inbound Fit</span>
+<div class="flex items-baseline gap-1 mt-1 font-mono-metric text-mono-metric text-primary">
+<span>38</span>
+<span class="text-body-sm font-normal text-on-surface-variant">candidates</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+                Verified engineers on New Gen Job Hub currently exceed 90% fit for this JD.
+              </p>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Velocity Forecast</span>
+<div class="flex items-baseline gap-1 mt-1 font-mono-metric text-mono-metric text-success">
+<span>3.4</span>
+<span class="text-body-sm font-normal text-on-surface-variant">Days</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+                Estimated time to 1st qualified technical interview pipeline screen.
+              </p>
+</div>
+</div>
+<!-- Mini Reach Graph Visualizer -->
+<div class="mt-space-md p-space-md bg-surface-container-low/60 rounded-xl">
+<div class="flex justify-between items-center text-label-sm font-label-sm mb-1.5 text-on-surface-variant">
+<span>Candidate Sourcing Funnel Projection</span>
+<span class="text-on-surface font-semibold">142 Views → 24 Apps → 6 Screens</span>
+</div>
+<div class="w-full flex h-2 rounded-full overflow-hidden bg-surface-variant">
+<div class="bg-primary/40 w-[60%]"></div>
+<div class="bg-primary w-[25%]"></div>
+<div class="bg-success w-[15%]"></div>
+</div>
+</div>
+</div>
+<!-- AI Suggested Improvements -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-warning text-[20px]">lightbulb</span>
+              AI Suggested Improvements
+            </h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1 Pending Optimization</span>
+</div>
+<div class="space-y-space-sm">
+<!-- Applied Suggestion -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-success text-[18px] mt-0.5">task_alt</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-medium">Specific SQLite mentions incorporated</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                    Added specific mention of offline-first SQLite to attract local-first engineers (+14% qualified inbound).
+                  </p>
+</div>
+</div>
+<span class="px-space-xs py-1 rounded bg-success/10 text-success font-label-sm text-label-sm shrink-0">Applied ✓</span>
+</div>
+<!-- Actionable Suggestion -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-warning text-[18px] mt-0.5">notification_important</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-medium">Clarify On-Call Rotation Expectations</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                    Staff-level engineers convert 22% higher when rotation cadence (e.g. '1 week every 8 weeks') is explicitly outlined.
+                  </p>
+</div>
+</div>
+<button class="px-space-md py-1 rounded-full bg-primary hover:bg-accent-hover text-on-primary font-label-sm text-label-sm font-medium shrink-0 transition-all shadow-sm">
+                Apply Fix
+              </button>
+</div>
+</div>
+</div>
+<!-- 1-Click Match Pre-check: Candidate Mini Previews -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-2xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">groups</span>
+                1-Click Match Pre-Check
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Top matching profiles currently open to conversations</p>
+</div>
+<span class="font-label-sm text-label-sm text-success font-medium">3 Immediate Hits</span>
+</div>
+<div class="flex flex-col gap-space-xs mt-space-sm">
+<!-- Candidate 1 -->
+<div class="p-space-sm bg-surface-container-low hover:bg-surface-container rounded-xl flex items-center justify-between gap-space-sm transition-all">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="Editorial portrait of a female software architect in minimalist studio lighting with neutral tones and soft blue accents, professional modern tech style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC72vmIP5jpngt6fWp_w9yAzgAgNPMtejN-lyjF0-wuskZEpwLwrqNeKdzeDBzhGKmDhE2qa8HWLahTu-XyUVCKvBnYMNA8HCrvlPWBHbgDMEbgpJk4rzGfYacPLRffLYnpfLtEWI0aiGmk167ALtC8xWLZ1KyrpeULDA-BjhlohPEe0X41EhskCJmGIbnfRLA-1JQ0SwhxeFVs7B7OThHlem5zNIHicq1pqVB7aYY"/>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-label-md text-on-surface">Eleni V.</span>
+<span class="text-on-surface-variant text-label-sm">· ex-Figma Kernel</span>
+</div>
+<div class="font-body-sm text-label-sm text-on-surface-variant">Rust · Local-First · CRDTs (8 yrs)</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="px-2 py-0.5 rounded-full bg-success/10 text-success font-label-sm text-label-sm font-bold">96% Fit</div>
+<button class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[16px]">forward_to_inbox</span>
+</button>
+</div>
+</div>
+<!-- Candidate 2 -->
+<div class="p-space-sm bg-surface-container-low hover:bg-surface-container rounded-xl flex items-center justify-between gap-space-sm transition-all">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="Modern candid headshot of a male systems engineer with glasses, natural daylight, confident expression, slate gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8Lua1Zy35crUDlzi-p69LsBYBBLGpJjRMX4K3NFE4GWtRarc8VJEp2Xs0Q4h4k9FVauHuTiaqnlKkJzhMusTfcyieLA8n1ScnHVJW21h30CxKuKK0RqLRWSKVUI1DkfENxago_ZAWd3dG-HPYHd-T6TNkjosLdCoBoVXFGgfL7gvnqjE6kow_vml57FUYlBbNfRDDiTUUd7M9U6DZLCcrm4MTzb0jvFGoVZLUBOE"/>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-label-md text-on-surface">Marcus T.</span>
+<span class="text-on-surface-variant text-label-sm">· ex-Linear Core</span>
+</div>
+<div class="font-body-sm text-label-sm text-on-surface-variant">TypeScript · SQLite · Sync Engines (9 yrs)</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="px-2 py-0.5 rounded-full bg-success/10 text-success font-label-sm text-label-sm font-bold">93% Fit</div>
+<button class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[16px]">forward_to_inbox</span>
+</button>
+</div>
+</div>
+<!-- Candidate 3 -->
+<div class="p-space-sm bg-surface-container-low hover:bg-surface-container rounded-xl flex items-center justify-between gap-space-sm transition-all">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="Clean corporate portrait of an East Asian senior tech lead in a dark crewneck, minimalist architectural office background with cinematic shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKK6CevnHeQEBMOFCp9MCHBDhZe-Xux95j1psif6VUP0m7E-VZnu1ejhf7dlGe_QiZD5C4m1xViNNgI_vyq9fmzcbXHr2hSoC7ENiq83EOql1EpebR3kcxrtXbhMRnWPpoXtsqkRTDeHHClk6CxA7LOPfz7_QQmHuS90ck1Y_zOVUPHsxueFFQCI64uR_II7yXJOgZIrMq2vWHa5h3fbKLVy7nnzfoEjvn-2IHWQU"/>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-label-md text-on-surface">Jun S.</span>
+<span class="text-on-surface-variant text-label-sm">· ex-Cloudflare Workers</span>
+</div>
+<div class="font-body-sm text-label-sm text-on-surface-variant">Wasm · Distributed Edge · Rust (7 yrs)</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">91% Fit</div>
+<button class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[16px]">forward_to_inbox</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-space-sm text-center">
+<button class="font-label-sm text-label-sm text-primary hover:underline font-medium inline-flex items-center gap-1">
+<span>View remaining 35 matched candidates in network</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-low mt-space-3xl py-space-2xl"><div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin"><div class="grid grid-cols-2 md:grid-cols-4 gap-space-xl pb-space-xl"><div class="col-span-2 md:col-span-1 flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs"><div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[16px]">all_inclusive</span></div><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">New Gen Job Hub</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-[240px]">The precision career operating system empowering intelligent mobility and hiring.</p><div class="flex items-center gap-space-xs mt-space-xs"><span class="w-2 h-2 rounded-full bg-success animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Systems Operational</span></div></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-space-xs">Product</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs" href="jobs.html">Job Search</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="resume-&-ai-tuner" href="ai-tuner.html">ATS Resume Tuner</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="applications" href="applications.html">Application Pipeline</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="roadmap" href="roadmap.html">Career Radar</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-space-xs">Recruiters</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="recruiter" href="recruiter.html">Hire Talent</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="recruiter" href="sourcing.html">Talent Pool Search</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="jobs.html">Verified Benchmarks</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="ai-tuner.html">ATS Integration</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-space-xs">Company</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="sitemap.html">About Us</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="settings.html">Privacy Framework</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="settings.html">Security & Compliance</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="sitemap.html">Support Terminal</a></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">© 2025 New Gen Job Hub All rights reserved.</span><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant">v3.4.1 Production</span><span class="font-label-sm text-label-sm text-on-surface-variant">API Latency 14ms</span></div></div></div></footer><script src="js/hireloop-api.js"></script>
+</body></html>
