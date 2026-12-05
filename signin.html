@@ -192,18 +192,6 @@
 </div>
 </div>
 </div>
-<!-- Candidate / Recruiter Intent Goal (Sign Up Exclusive) -->
-<div class="hidden flex-col gap-1.5" id="fieldRoleIntent">
-<label class="font-label-sm text-label-sm font-semibold text-on-surface" id="roleIntentLabel">Primary Objective</label>
-<div class="relative">
-<select class="w-full pl-3 pr-8 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all appearance-none cursor-pointer" id="roleIntentSelect">
-<option value="roles">Actively exploring mid-to-senior technical roles</option>
-<option value="ats">Benchmarking &amp; optimizing my resume for ATS</option>
-<option value="passive">Passive match notifications &amp; wage alerts</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
-</div>
-</div>
 <!-- Checkbox: Remember Device (Sign In) vs Terms (Sign Up) -->
 <div class="pt-1">
 <label class="flex items-start gap-2.5 cursor-pointer" id="checkboxContainer">
@@ -252,8 +240,6 @@
         
         fieldFullName.classList.remove('hidden');
         fieldFullName.classList.add('flex');
-        fieldRoleIntent.classList.remove('hidden');
-        fieldRoleIntent.classList.add('flex');
         passwordStrengthBox.classList.remove('hidden');
         passwordStrengthBox.classList.add('flex');
         forgotPasswordLink.classList.add('hidden');
@@ -266,8 +252,6 @@
         
         fieldFullName.classList.add('hidden');
         fieldFullName.classList.remove('flex');
-        fieldRoleIntent.classList.add('hidden');
-        fieldRoleIntent.classList.remove('flex');
         passwordStrengthBox.classList.add('hidden');
         passwordStrengthBox.classList.remove('flex');
         forgotPasswordLink.classList.remove('hidden');
@@ -285,8 +269,6 @@
       const emailLabel = document.getElementById('emailLabel');
       const emailBadge = document.getElementById('emailBadge');
       const emailInput = document.getElementById('emailInput');
-      const roleIntentLabel = document.getElementById('roleIntentLabel');
-      const roleIntentSelect = document.getElementById('roleIntentSelect');
 
       if (role === 'recruiter') {
         roleRecBtn.className = "flex items-center gap-space-xs p-2.5 rounded-xl bg-surface-container text-left transition-all ring-1 ring-primary-container/20";
@@ -295,12 +277,6 @@
         emailLabel.innerText = "Work Corporate Email";
         emailBadge.classList.remove('hidden');
         emailInput.placeholder = "alex@enterprise.com";
-        roleIntentLabel.innerText = "Hiring Objective";
-        roleIntentSelect.innerHTML = `
-          <option value="swe">Hiring Staff &amp; Principal Engineers</option>
-          <option value="pipeline">Building high-volume talent pipelines</option>
-          <option value="ats_sync">Direct ATS integration (Greenhouse/Lever)</option>
-        `;
       } else {
         roleCandBtn.className = "flex items-center gap-space-xs p-2.5 rounded-xl bg-surface-container text-left transition-all ring-1 ring-primary-container/20";
         roleRecBtn.className = "flex items-center gap-space-xs p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-left transition-all";
@@ -308,12 +284,6 @@
         emailLabel.innerText = "Email Address";
         emailBadge.classList.add('hidden');
         emailInput.placeholder = "you@example.com";
-        roleIntentLabel.innerText = "Primary Objective";
-        roleIntentSelect.innerHTML = `
-          <option value="roles">Actively exploring mid-to-senior technical roles</option>
-          <option value="ats">Benchmarking &amp; optimizing my resume for ATS</option>
-          <option value="passive">Passive match notifications &amp; wage alerts</option>
-        `;
       }
 
       if (currentAuthMode === 'signup') {

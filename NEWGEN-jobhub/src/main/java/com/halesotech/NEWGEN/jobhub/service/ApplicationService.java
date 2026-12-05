@@ -20,6 +20,7 @@ public class ApplicationService {
     private final JobApplicationRepository applicationRepository;
     private final JobRepository jobRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     private User getCurrentUser() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
@@ -42,10 +43,21 @@ public class ApplicationService {
         JobApplication application = JobApplication.builder()
                 .job(job)
                 .student(student)
-                .coverLetter(request.getCoverLetter())
+                .coverLetter(request != null ? request.getCoverLetter() : "")
                 .build();
 
-        return applicationRepository.save(application);
+        JobApplication saved = applicationRepository.save(application);
+        job.setApplicantCount((job.getApplicantCount() != null ? job.getApplicantCount() : 0) + 1);
+        jobRepository.save(job);
+
+        notificationService.notifyUser(
+                student,
+                "Application Submitted",
+                "You applied for " + job.getTitle() + " at " + (job.getCompanyName() != null ? job.getCompanyName() : "Employer") + ".",
+                "APPLICATION",
+                "/applications.html"
+        );
+        return saved;
     }
 
     public List<JobApplication> getMyApplications() {
@@ -84,6 +96,14 @@ public class ApplicationService {
             throw new RuntimeException("Invalid status. Must be APPLIED, SHORTLISTED, or REJECTED.");
         }
 
-        return applicationRepository.save(application);
+        JobApplication updated = applicationRepository.save(application);
+        notificationService.notifyUser(
+                application.getStudent(),
+                "Application Update: " + updated.getStatus().name(),
+                "Your application for " + application.getJob().getTitle() + " is now " + updated.getStatus().name() + ".",
+                "APPLICATION",
+                "/applications.html"
+        );
+        return updated;
     }
 }

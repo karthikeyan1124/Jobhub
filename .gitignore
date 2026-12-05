@@ -1,9 +1,26 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+build/
 target/
-data/
-*.mv.db
-*.trace.db
-*.log
+NEWGEN-jobhub/target/
+frontend/node_modules/
+frontend/dist/
+
+# Environment & Local Configs
+.env
+.env.local
+.env.*.local
+application-local.properties
+**/application-local.properties
+
+# IDE & Editor
+.idea/
 .vscode/
+*.iml
+*.swp
+
+# OS & Logs
 .DS_Store
 Thumbs.db
-!.github/
+*.log

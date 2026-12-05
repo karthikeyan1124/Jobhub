@@ -1,768 +1,164 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" />
+  <title>New Gen Job Hub — Student Dashboard, Saved &amp; Applied Jobs</title>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/hireloop-motion.css" />
+</head>
+<body class="bg-[#f6f9ff] text-[#0f172a] min-h-screen flex flex-col antialiased">
+  <header></header>
 
-<html class="h-full" lang="en"><head><link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" /><title>New Gen Job Hub — Application Tracker</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary": "#004ac6", "secondary-container": "#e0dfe4", "tertiary-container": "#bc4800", "on-error": "#ffffff", "surface-container": "#f0edec", "primary-container": "#2563eb", "surface-container-low": "#f6f3f2", "card-bg-light": "rgba(255, 255, 255, 0.72)", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#003ea8", "on-primary-fixed": "#00174b", "on-secondary-fixed-variant": "#46464b", "background": "#fcf9f8", "surface": "#fcf9f8", "on-tertiary-container": "#ffede6", "tertiary-fixed-dim": "#ffb596", "surface-tint": "#0053db", "success": "#16A34A", "surface-dark-bg": "#08090B", "glass-bg-light": "rgba(255, 255, 255, 0.55)", "on-tertiary-fixed-variant": "#7d2d00", "text-muted-light": "#96969C", "on-secondary-fixed": "#1a1b1f", "outline-variant": "#c3c6d7", "surface-light-bg": "#F7F7F8", "on-primary-container": "#eeefff", "tertiary": "#943700", "error": "#DC2626", "on-secondary-container": "#626267", "primary-fixed-dim": "#b4c5ff", "surface-bright": "#fcf9f8", "on-tertiary": "#ffffff", "surface-dim": "#dcd9d9", "inverse-on-surface": "#f3f0ef", "card-bg-dark": "rgba(255, 255, 255, 0.06)", "accent-dark": "#60A5FA", "warning": "#F59E0B", "on-error-container": "#93000a", "on-surface": "#1c1b1b", "secondary-fixed": "#e3e2e7", "glass-bg-dark": "rgba(255, 255, 255, 0.07)", "secondary": "#5e5e63", "surface-variant": "#e5e2e1", "error-container": "#ffdad6", "outline": "#737686", "tertiary-fixed": "#ffdbcd", "text-primary-dark": "#F5F5F7", "on-tertiary-fixed": "#360f00", "accent-hover": "#1D4ED8", "on-secondary": "#ffffff", "text-secondary-light": "#6B6B70", "secondary-fixed-dim": "#c7c6cb", "on-background": "#1c1b1b", "text-secondary-dark": "#A1A1AA", "inverse-surface": "#313030", "border-dark": "rgba(255, 255, 255, 0.10)", "inverse-primary": "#b4c5ff", "primary-fixed": "#dbe1ff", "border-light": "rgba(0, 0, 0, 0.07)", "on-primary": "#ffffff", "surface-container-high": "#ebe7e7", "surface-container-highest": "#e5e2e1", "on-surface-variant": "#434655", "text-primary-light": "#111111" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "space-xs": "0.5rem", "space-3xl": "5rem", "space-2xl": "3rem", "space-sm": "0.75rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-xl": "2rem", "gutter": "1.5rem", "space-md": "1rem", "margin": "2rem" }, "fontFamily": { "section-title-mobile": [ "Inter" ], "mono-metric": [ "Inter" ], "label-md": [ "Inter" ], "body-sm": [ "Inter" ], "headline-md": [ "Inter" ], "hero-display-mobile": [ "Inter" ], "label-sm": [ "Inter" ], "headline-lg": [ "Inter" ], "body-md": [ "Inter" ], "page-title-mobile": [ "Inter" ], "body-lg": [ "Inter" ], "page-title": [ "Inter" ], "section-title": [ "Inter" ], "headline-sm": [ "Inter" ], "hero-display": [ "Inter" ] }, "fontSize": { "section-title-mobile": [ "34px", { "lineHeight": "42px", "fontWeight": "600" } ], "mono-metric": [ "28px", { "lineHeight": "32px", "fontWeight": "700" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "body-sm": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "hero-display-mobile": [ "44px", { "lineHeight": "52px", "fontWeight": "700" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "body-md": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "page-title-mobile": [ "28px", { "lineHeight": "36px", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "page-title": [ "44px", { "lineHeight": "52px", "fontWeight": "600" } ], "section-title": [ "56px", { "lineHeight": "64px", "fontWeight": "600" } ], "headline-sm": [ "18px", { "lineHeight": "26px", "fontWeight": "600" } ], "hero-display": [ "84px", { "lineHeight": "92px", "fontWeight": "700" } ] } } } };</script><link rel="stylesheet" href="css/hireloop-motion.css" />
-</head><body class="bg-surface-light-bg text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 left-0 right-0 z-50 flex justify-center px-gutter-mobile md:px-gutter pt-space-sm pb-space-xs pointer-events-none"><div class="pointer-events-auto w-full max-w-[960px] h-16 bg-white/70 backdrop-blur-2xl rounded-full px-space-md md:px-space-lg flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.04)] ring-1 ring-black/5"><div class="flex items-center gap-space-sm"><a class="flex items-center gap-space-xs hover:opacity-85 transition-opacity" data-path="landing-page" href="index.html"><img alt="New Gen Job Hub Logo" class="h-8 w-auto object-contain" src="images/newgen-logo.svg"/><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface hidden sm:inline-block">New Gen Job Hub</span></a></div><nav class="hidden md:flex items-center gap-1 bg-surface-container-low/70 p-1 rounded-full" data-active-classes="bg-surface-container text-on-surface font-medium shadow-sm"><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="job-discovery" href="jobs.html">Jobs</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="ai-resume-builder" href="resume-builder.html">Resume</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="career-roadmap" href="roadmap.html">Roadmap</a><a aria-current="page" class="px-space-sm py-1.5 rounded-full transition-all bg-surface-container text-on-surface font-medium shadow-sm" data-path="application-tracker" href="applications.html">Applications</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="companies" href="recruiter.html">Companies</a></nav><div class="flex items-center gap-space-xs md:gap-space-sm"><a class="hidden sm:inline-flex items-center px-space-sm py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="sign-in" href="auth.html">Sign In</a><a class="inline-flex items-center justify-center px-space-md py-2 rounded-full font-label-md text-label-md bg-primary-container text-on-primary font-medium hover:bg-primary transition-all shadow-sm active:scale-95" data-path="get-started" href="auth.html">Get Started</a><div class="pl-1 border-l border-outline-variant/30 flex items-center"><a class="relative flex items-center justify-center rounded-full hover:ring-2 hover:ring-primary/20 transition-all" data-path="profile-settings" href="profile.html"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-black/5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcRfmRnkud0TdySliwTQkz7vSw8Pa_wD5ZK9t8lnCByImLp-Ui4s-8A9bOeRZFJ6NdsQ_ylPjrQaskqIo1Tw0O3p7uNcoPEkmuUsVwS_nMUYRelLAye9R2tuAFrO6NiyIo-qwTrGS1EdQhaLDbfwVruQtyS_Y2K0GIac-EBJ3CtI0u9labv1CfhgjyLJAFQ9APT5Pv3EhUKQgnL74NV-WI6lwtorvTmZUNJ9wwEcE"/></a></div></div></div></header><main class="flex-1 w-full max-w-[1240px] mx-auto px-gutter-mobile md:px-gutter pt-16"><div class="flex flex-col w-full">
-<!-- Subtle decorative ambient backlight blur behind metrics -->
-<div class="relative w-full">
-<div class="absolute -top-12 left-1/4 w-96 h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
-<div class="absolute top-1/3 right-10 w-80 h-64 bg-accent-dark/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-<!-- Header Section: Quiet Authority, Typographic Texture -->
-<section class="pt-space-md pb-space-lg flex flex-col md:flex-row md:items-end justify-between gap-space-md">
-<div class="flex flex-col gap-space-xs max-w-2xl">
-<div class="flex items-center gap-2">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wide">
-<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
-            PIPELINE CONSOLE · AUTONOMOUS SYNC
-          </span>
-</div>
-<h1 class="font-page-title text-page-title tracking-tight text-on-surface">Application Tracker</h1>
-<p class="font-body-md text-body-md text-on-surface-variant">
-          Track your active opportunities, interview schedules, and recruiter communications in real time.
-        </p>
-</div>
-<!-- Action Button & Sync Status -->
-<div class="flex items-center gap-space-sm flex-wrap self-start md:self-auto">
-<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all shadow-sm active:scale-95" id="addAppBtn">
-<span class="material-symbols-outlined text-[18px]">add</span>
-<span>Track Application</span>
-</button>
-<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all">
-<span class="material-symbols-outlined text-[18px] text-on-surface-variant">sync</span>
-<span class="hidden sm:inline">Sync ATS Inbox</span>
-</button>
-</div>
-</section>
-<!-- Top Key Metrics Cards (Bento Quad) -->
-<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md pb-space-xl">
-<!-- Metric 1: Applied -->
-<div class="bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-<div class="flex items-start justify-between">
-<span class="font-label-md text-label-md text-on-surface-variant">Total Applied</span>
-<span class="p-2 rounded-lg bg-surface-container text-primary-container">
-<span class="material-symbols-outlined text-[20px]">send</span>
-</span>
-</div>
-<div class="mt-space-sm">
-<div class="flex items-baseline gap-2">
-<span class="font-mono-metric text-mono-metric text-on-surface">24</span>
-<span class="inline-flex items-center text-success font-label-sm text-label-sm font-semibold">
-<span class="material-symbols-outlined text-[14px]">arrow_upward</span> 4 this week
-            </span>
-</div>
-<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
-<div class="bg-primary-container h-full rounded-full" style="width: 78%"></div>
-</div>
-</div>
-</div>
-<!-- Metric 2: Under Review -->
-<div class="bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-<div class="flex items-start justify-between">
-<span class="font-label-md text-label-md text-on-surface-variant">Under Review</span>
-<span class="p-2 rounded-lg bg-surface-container text-tertiary">
-<span class="material-symbols-outlined text-[20px]">hourglass_top</span>
-</span>
-</div>
-<div class="mt-space-sm">
-<div class="flex items-baseline gap-2">
-<span class="font-mono-metric text-mono-metric text-on-surface">12</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Avg. 3 days turnaround</span>
-</div>
-<p class="font-label-sm text-label-sm text-text-secondary-light mt-3 truncate">
-            4 moving to technical screen soon
-          </p>
-</div>
-</div>
-<!-- Metric 3: Interviews -->
-<div class="bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-<div class="flex items-start justify-between">
-<span class="font-label-md text-label-md text-on-surface-variant">Interviews</span>
-<span class="p-2 rounded-lg bg-primary-fixed text-primary">
-<span class="material-symbols-outlined text-[20px]">calendar_month</span>
-</span>
-</div>
-<div class="mt-space-sm">
-<div class="flex items-baseline gap-2">
-<span class="font-mono-metric text-mono-metric text-on-surface">5</span>
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-medium">
-<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Tomorrow 2:00 PM
-            </span>
-</div>
-<p class="font-label-sm text-label-sm text-on-surface font-medium mt-3 flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[15px] text-primary">videocam</span> Stripe · Systems Tech
-          </p>
-</div>
-</div>
-<!-- Metric 4: Offers -->
-<div class="bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
-<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-success/10 rounded-full blur-xl pointer-events-none"></div>
-<div class="flex items-start justify-between">
-<span class="font-label-md text-label-md text-on-surface-variant">Offers Extended</span>
-<span class="p-2 rounded-lg bg-surface-container text-success">
-<span class="material-symbols-outlined text-[20px]">military_tech</span>
-</span>
-</div>
-<div class="mt-space-sm">
-<div class="flex items-baseline gap-2">
-<span class="font-mono-metric text-mono-metric text-on-surface">1</span>
-<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm font-semibold text-success">
-              Razorpay · ₹28 LPA
-            </span>
-</div>
-<p class="font-label-sm text-label-sm text-warning font-medium mt-3 flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px]">timer</span> Expires in 5 days
-          </p>
-</div>
-</div>
-</section>
-<!-- Main Layout Grid: 8 Columns Applications + 4 Columns Sidebar Widgets -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
-<!-- Primary Applications Area (8 Cols) -->
-<main class="lg:col-span-8 flex flex-col gap-space-md">
-<!-- Controls bar: Tabs and View Switcher -->
-<div class="bg-card-bg-light backdrop-blur-xl rounded-xl p-2 sm:p-3 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm">
-<!-- Filter Tabs -->
-<div class="flex items-center gap-1 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0" id="filterTabs">
-<button class="filter-tab active px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface font-semibold shadow-xs" data-filter="all">
-              All Applications <span class="ml-1 opacity-70">24</span>
-</button>
-<button class="filter-tab px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all" data-filter="interviews">
-              Interviews <span class="ml-1 opacity-70">5</span>
-</button>
-<button class="filter-tab px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all" data-filter="review">
-              Under Review <span class="ml-1 opacity-70">12</span>
-</button>
-<button class="filter-tab px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all" data-filter="archived">
-              Archived <span class="ml-1 opacity-70">6</span>
-</button>
-</div>
-<!-- View Switcher & Search Trigger -->
-<div class="flex items-center gap-2 self-end sm:self-auto">
-<div class="relative hidden md:block">
-<span class="material-symbols-outlined absolute left-2.5 top-2 text-[18px] text-outline">search</span>
-<input class="pl-8 pr-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus:bg-surface-container w-44 transition-all" placeholder="Filter company or role..." type="text"/>
-</div>
-<div class="flex items-center bg-surface-container-low p-1 rounded-full">
-<button class="p-1.5 rounded-full bg-surface-container-lowest text-on-surface shadow-xs transition-all" id="viewListBtn" title="List View">
-<span class="material-symbols-outlined text-[18px]">view_list</span>
-</button>
-<button class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" id="viewKanbanBtn" title="Kanban Board">
-<span class="material-symbols-outlined text-[18px]">view_kanban</span>
-</button>
-</div>
-</div>
-</div>
-<!-- LIST VIEW CONTAINER -->
-<div class="flex flex-col gap-space-sm" id="applicationListContainer">
-<!-- Card 1: Google (Under Review, High Match) -->
-<div class="app-card group bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md" data-category="review">
-<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center font-headline-md text-headline-md font-bold text-primary shrink-0 overflow-hidden shadow-xs">
-<span class="material-symbols-outlined text-[28px] text-primary">terminal</span>
-</div>
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-2 flex-wrap">
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Senior Software Engineer</h3>
-<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
-                      Google
-                    </span>
-</div>
-<div class="flex items-center gap-3 mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">location_on</span> Mountain View, CA (Hybrid)</span>
-<span>·</span>
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">schedule</span> Applied 2 days ago</span>
-</div>
-</div>
-</div>
-<!-- Status Badge & Match Radial -->
-<div class="flex items-center gap-space-md self-end sm:self-start">
-<div class="flex flex-col items-end">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-tertiary-container font-label-sm text-label-sm font-semibold">
-<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
-                    Under Review
-                  </span>
-<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Recruiter screen in queue</span>
-</div>
-<!-- Inline Match Score Ring -->
-<div class="relative w-11 h-11 shrink-0 flex items-center justify-center" title="94% Resume Compatibility">
-<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
-<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
-<path class="text-success" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="94, 100" stroke-linecap="round" stroke-width="3"></path>
-</svg>
-<span class="absolute font-label-sm text-label-sm font-bold text-on-surface">94%</span>
-</div>
-</div>
-</div>
-<!-- Visual Progress Timeline -->
-<div class="pt-space-xs">
-<div class="grid grid-cols-4 gap-2 relative">
-<!-- Step 1: Applied -->
-<div class="flex flex-col gap-1.5">
-<div class="h-1.5 rounded-full bg-success"></div>
-<span class="font-label-sm text-label-sm font-semibold text-success flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">check_circle</span> Applied
-                  </span>
-</div>
-<!-- Step 2: Screen -->
-<div class="flex flex-col gap-1.5">
-<div class="h-1.5 rounded-full bg-tertiary-container"></div>
-<span class="font-label-sm text-label-sm font-semibold text-tertiary-container flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">hourglass_top</span> Screen ⏳
-                  </span>
-</div>
-<!-- Step 3: Tech Rounds -->
-<div class="flex flex-col gap-1.5">
-<div class="h-1.5 rounded-full bg-surface-container-high"></div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Tech Rounds</span>
-</div>
-<!-- Step 4: Offer -->
-<div class="flex flex-col gap-1.5">
-<div class="h-1.5 rounded-full bg-surface-container-high"></div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Offer</span>
-</div>
-</div>
-</div>
-<!-- Footer Details & Actions -->
-<div class="pt-space-xs flex items-center justify-between flex-wrap gap-space-sm">
-<div class="flex items-center gap-2">
-<span class="px-2.5 py-1 rounded-md bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant">Go / C++ / Kubernetes</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Referral submitted by Alex R.</span>
-</div>
-<div class="flex items-center gap-2">
-<button class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">visibility</span> View Dossier
-                </button>
-</div>
-</div>
-</div>
-<!-- Card 2: Stripe (Technical Interview, Active) -->
-<div class="app-card group bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md" data-category="interviews">
-<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center font-headline-md text-headline-md font-bold text-primary-container shrink-0 overflow-hidden shadow-xs">
-<span class="material-symbols-outlined text-[28px] text-primary-container">currency_exchange</span>
-</div>
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-2 flex-wrap">
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Frontend Systems Architect</h3>
-<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
-                      Stripe
-                    </span>
-</div>
-<div class="flex items-center gap-3 mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">location_on</span> Remote, US / Global</span>
-<span>·</span>
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">schedule</span> Applied 1 week ago</span>
-</div>
-</div>
-</div>
-<!-- Status Badge -->
-<div class="flex items-center gap-space-md self-end sm:self-start">
-<div class="flex flex-col items-end">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold">
-<span class="material-symbols-outlined text-[14px]">videocam</span>
-                    Technical Interview
-                  </span>
-<span class="font-label-sm text-label-sm font-semibold text-primary mt-1">Oct 24 · 2:00 PM EST</span>
-</div>
-<div class="relative w-11 h-11 shrink-0 flex items-center justify-center" title="97% ATS &amp; Skill Fit">
-<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
-<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
-<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="97, 100" stroke-linecap="round" stroke-width="3"></path>
-</svg>
-<span class="absolute font-label-sm text-label-sm font-bold text-on-surface">97%</span>
-</div>
-</div>
-</div>
-<!-- Stage indicator callout -->
-<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-<div class="flex items-center gap-3">
-<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold">3/4</span>
-<div>
-<p class="font-label-md text-label-md font-semibold text-on-surface">System Design &amp; Web Performance Deep Dive</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Interviewer: Maya Lin (Principal Eng) · 60 mins Google Meet</p>
-</div>
-</div>
-<div class="flex items-center gap-2">
-<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all shadow-xs flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px]">video_call</span> Join Room
-                </button>
-<button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all">
-                  Prep Notes
-                </button>
-</div>
-</div>
-</div>
-<!-- Card 3: Razorpay (Offer Extended 🎉) -->
-<div class="app-card group bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md ring-1 ring-success/20" data-category="all">
-<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-success/10 flex items-center justify-center font-headline-md text-headline-md font-bold text-success shrink-0 overflow-hidden shadow-xs">
-<span class="material-symbols-outlined text-[28px] text-success">celebration</span>
-</div>
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-2 flex-wrap">
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Backend Platform Engineer</h3>
-<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
-                      Razorpay
-                    </span>
-<span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-bold">
-                      🎉 ₹28 LPA
-                    </span>
-</div>
-<div class="flex items-center gap-3 mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">location_on</span> Bengaluru, India</span>
-<span>·</span>
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">schedule</span> Applied 3 weeks ago</span>
-</div>
-</div>
-</div>
-<!-- Offer Status Badge -->
-<div class="flex items-center gap-space-md self-end sm:self-start">
-<div class="flex flex-col items-end">
-<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success text-on-primary font-label-sm text-label-sm font-semibold shadow-xs">
-                    Offer Extended
-                  </span>
-<span class="font-label-sm text-label-sm text-warning font-semibold mt-1">5 days left to respond</span>
-</div>
-<div class="relative w-11 h-11 shrink-0 flex items-center justify-center" title="100% Final Clearance">
-<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
-<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
-<path class="text-success" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-linecap="round" stroke-width="3"></path>
-</svg>
-<span class="material-symbols-outlined text-success text-[18px]">verified</span>
-</div>
-</div>
-</div>
-<!-- Action Callout for Offer Review -->
-<div class="bg-surface-container rounded-xl p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-semibold text-on-surface">Base: ₹24 LPA · Variable: ₹4 LPA · ESOP Grant: $18,000 USD</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Includes Comprehensive Health Cover + Remote Allowance</span>
-</div>
-<button class="px-space-md py-2.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all shadow-sm font-medium whitespace-nowrap self-start sm:self-auto">
-                Review Offer &amp; Benefits
-              </button>
-</div>
-</div>
-<!-- Card 4: Atlassian (Screening Completed) -->
-<div class="app-card group bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md" data-category="review">
-<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center font-headline-md text-headline-md font-bold text-on-surface shrink-0 overflow-hidden shadow-xs">
-<span class="material-symbols-outlined text-[28px] text-primary">dynamic_feed</span>
-</div>
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-2 flex-wrap">
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Full Stack Engineer</h3>
-<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
-                      Atlassian
-                    </span>
-</div>
-<div class="flex items-center gap-3 mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">location_on</span> Sydney / Remote (APAC)</span>
-<span>·</span>
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">schedule</span> Applied 5 days ago</span>
-</div>
-</div>
-</div>
-<!-- Status Badge -->
-<div class="flex items-center gap-space-md self-end sm:self-start">
-<div class="flex flex-col items-end">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">
-<span class="material-symbols-outlined text-[14px]">done_all</span>
-                    Screening Completed
-                  </span>
-<span class="font-label-sm text-label-sm text-success font-medium mt-1">Assessment Score: 92%</span>
-</div>
-<div class="relative w-11 h-11 shrink-0 flex items-center justify-center" title="92% Score">
-<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
-<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
-<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="92, 100" stroke-linecap="round" stroke-width="3"></path>
-</svg>
-<span class="absolute font-label-sm text-label-sm font-bold text-on-surface">92%</span>
-</div>
-</div>
-</div>
-<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm pt-space-xs border-none">
-<span>Next step: Behavioral &amp; Team Topology Round scheduling</span>
-<button class="text-primary font-label-md text-label-md hover:underline inline-flex items-center gap-1">
-                View Feedback Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
-</button>
-</div>
-</div>
-<!-- Card 5: Uber (Under Review) -->
-<div class="app-card group bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md" data-category="review">
-<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center font-headline-md text-headline-md font-bold text-on-surface shrink-0 overflow-hidden shadow-xs">
-<span class="material-symbols-outlined text-[28px] text-on-surface">alt_route</span>
-</div>
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-2 flex-wrap">
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Distributed Systems Engineer</h3>
-<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
-                      Uber
-                    </span>
-</div>
-<div class="flex items-center gap-3 mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">location_on</span> Seattle, WA</span>
-<span>·</span>
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">schedule</span> Applied 10 days ago</span>
-</div>
-</div>
-</div>
-<!-- Status Badge -->
-<div class="flex items-center gap-space-md self-end sm:self-start">
-<div class="flex flex-col items-end">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">
-<span class="w-2 h-2 rounded-full bg-secondary"></span>
-                    Under Review
-                  </span>
-<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Application forwarded to HM</span>
-</div>
-<div class="relative w-11 h-11 shrink-0 flex items-center justify-center" title="89% Compatibility">
-<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
-<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
-<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="89, 100" stroke-linecap="round" stroke-width="3"></path>
-</svg>
-<span class="absolute font-label-sm text-label-sm font-bold text-on-surface">89%</span>
-</div>
-</div>
-</div>
-<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm pt-space-xs">
-<span class="text-text-secondary-light">Kafka / Golang / High Throughput Tier 1</span>
-<button class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all">
-                Send Follow-up Ping
-              </button>
-</div>
-</div>
-</div>
-<!-- KANBAN BOARD CONTAINER (Hidden by default, toggled via JS) -->
-<div class="hidden grid-cols-1 md:grid-cols-3 gap-space-md pb-space-lg" id="kanbanBoardContainer">
-<!-- Column 1: Review -->
-<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm min-h-[400px]">
-<div class="flex items-center justify-between pb-2 border-b-0">
-<span class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-tertiary"></span> Under Review (12)
-              </span>
-<span class="material-symbols-outlined text-[18px] text-outline">more_horiz</span>
-</div>
-<div class="p-3 bg-surface-container-lowest rounded-lg shadow-xs flex flex-col gap-2">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Google</span>
-<span class="text-success font-label-sm text-label-sm font-bold">94%</span>
-</div>
-<p class="font-label-md text-label-md font-medium text-on-surface">Senior Software Engineer</p>
-<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mt-1">
-<span>Applied 2d ago</span>
-<span class="px-2 py-0.5 rounded bg-surface-container">Screen</span>
-</div>
-</div>
-<div class="p-3 bg-surface-container-lowest rounded-lg shadow-xs flex flex-col gap-2">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Uber</span>
-<span class="text-primary font-label-sm text-label-sm font-bold">89%</span>
-</div>
-<p class="font-label-md text-label-md font-medium text-on-surface">Distributed Systems Eng</p>
-<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mt-1">
-<span>Applied 10d ago</span>
-<span class="px-2 py-0.5 rounded bg-surface-container">HM Review</span>
-</div>
-</div>
-</div>
-<!-- Column 2: Interviews -->
-<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm min-h-[400px]">
-<div class="flex items-center justify-between pb-2 border-b-0">
-<span class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-primary-container"></span> Technical Screen (5)
-              </span>
-<span class="material-symbols-outlined text-[18px] text-outline">more_horiz</span>
-</div>
-<div class="p-3 bg-surface-container-lowest rounded-lg shadow-xs flex flex-col gap-2 ring-1 ring-primary/20">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Stripe</span>
-<span class="text-primary-container font-label-sm text-label-sm font-bold">97%</span>
-</div>
-<p class="font-label-md text-label-md font-medium text-on-surface">Frontend Systems Architect</p>
-<span class="text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">event</span> Tomorrow 2:00 PM
-              </span>
-</div>
-<div class="p-3 bg-surface-container-lowest rounded-lg shadow-xs flex flex-col gap-2">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Atlassian</span>
-<span class="text-success font-label-sm text-label-sm font-bold">92%</span>
-</div>
-<p class="font-label-md text-label-md font-medium text-on-surface">Full Stack Engineer</p>
-<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mt-1">
-<span>Screen Completed</span>
-<span class="px-2 py-0.5 rounded bg-surface-container">Topology</span>
-</div>
-</div>
-</div>
-<!-- Column 3: Offers -->
-<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm min-h-[400px]">
-<div class="flex items-center justify-between pb-2 border-b-0">
-<span class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-success"></span> Extended Offers (1)
-              </span>
-<span class="material-symbols-outlined text-[18px] text-outline">more_horiz</span>
-</div>
-<div class="p-3 bg-surface-container-lowest rounded-lg shadow-xs flex flex-col gap-2 ring-1 ring-success/30">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Razorpay</span>
-<span class="text-success font-label-sm text-label-sm font-bold">₹28 LPA</span>
-</div>
-<p class="font-label-md text-label-md font-medium text-on-surface">Backend Platform Engineer</p>
-<div class="flex items-center justify-between text-warning font-label-sm text-label-sm font-medium mt-1">
-<span>Expires in 5 days</span>
-<span class="px-2 py-0.5 rounded bg-success/10 text-success font-semibold">Ready</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Ambient Bottom Insights banner -->
-<div class="bg-surface-container rounded-xl p-space-md flex items-center justify-between gap-space-md">
-<div class="flex items-center gap-space-sm">
-<span class="p-2 rounded-lg bg-surface-container-lowest text-primary">
-<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
-</span>
-<div>
-<p class="font-label-md text-label-md font-semibold text-on-surface">Smart Velocity Forecast</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Based on 24 active applications, you are projected to receive 2 additional offers within 14 days.</p>
-</div>
-</div>
-<button class="hidden sm:inline-flex px-3 py-1.5 rounded-full bg-surface-container-lowest font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-all">
-            View Analytics
-          </button>
-</div>
-</main>
-<!-- Sidebar Widgets (4 Cols): Profile Strength & Recruiter Visibility -->
-<aside class="lg:col-span-4 flex flex-col gap-space-md">
-<!-- Recruiter Visibility & Discovery Card -->
-<div class="bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">Ambient Discovery</span>
-<span class="flex h-2.5 w-2.5 relative">
-<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
-<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-success"></span>
-</span>
-</div>
-<!-- Active Toggle -->
-<div class="flex items-center justify-between bg-surface-container p-space-sm rounded-xl">
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-semibold text-on-surface">Recruiter Visibility</span>
-<span class="font-label-sm text-label-sm text-success font-medium">Active &amp; Discoverable</span>
-</div>
-<!-- Custom interactive toggle switch -->
-<button aria-checked="true" class="w-12 h-6 rounded-full bg-success p-0.5 transition-colors duration-200 ease-in-out focus:outline-none" id="visibilityToggle" role="switch">
-<div class="w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-6 transition-transform duration-200 ease-in-out" id="toggleKnob"></div>
-</button>
-</div>
-<!-- Profile Views Metric -->
-<div class="pt-space-xs flex flex-col gap-2">
-<div class="flex items-baseline justify-between">
-<span class="font-headline-lg text-headline-lg font-bold text-on-surface">18</span>
-<span class="font-label-sm text-label-sm text-success font-semibold flex items-center">
-<span class="material-symbols-outlined text-[14px]">trending_up</span> +38% this week
-              </span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-              recruiter profile views in the past 7 days.
-            </p>
-</div>
-<!-- Companies Viewing Profile Avatar Stack -->
-<div class="bg-surface-container-low rounded-xl p-3 flex flex-col gap-2">
-<span class="font-label-sm text-label-sm font-medium text-on-surface-variant">Top Inquiring Organizations</span>
-<div class="flex items-center justify-between">
-<div class="flex items-center -space-x-2 overflow-hidden">
-<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container ring-2 ring-surface-container-lowest font-label-sm text-label-sm font-bold text-primary">G</span>
-<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container ring-2 ring-surface-container-lowest font-label-sm text-label-sm font-bold text-tertiary">A</span>
-<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container ring-2 ring-surface-container-lowest font-label-sm text-label-sm font-bold text-primary-container">S</span>
-<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high ring-2 ring-surface-container-lowest font-label-sm text-label-sm font-bold text-on-surface">+15</span>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Google, Amazon, Stripe</span>
-</div>
-</div>
-</div>
-<!-- Profile Strength & ATS Readiness Widget -->
-<div class="bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">Readiness Matrix</span>
-<span class="px-2 py-0.5 rounded-full bg-success/15 font-label-sm text-label-sm text-success font-semibold">Strong Profile</span>
-</div>
-<div class="flex items-center gap-space-md">
-<!-- Radial ATS Gauge -->
-<div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
-<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
-<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
-<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="87, 100" stroke-linecap="round" stroke-width="3"></path>
-</svg>
-<span class="absolute font-headline-sm text-headline-sm font-bold text-on-surface">87%</span>
-</div>
-<div class="flex flex-col min-w-0">
-<h4 class="font-headline-sm text-headline-sm text-on-surface">Profile Strength</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Top 6% against software architecture applicant baselines.</p>
-</div>
-</div>
-<!-- Sub-breakdowns -->
-<div class="flex flex-col gap-space-xs pt-space-xs">
-<div class="flex flex-col gap-1">
-<div class="flex justify-between font-label-sm text-label-sm">
-<span class="text-on-surface-variant">Keyword Match (ATS)</span>
-<span class="font-semibold text-on-surface">94%</span>
-</div>
-<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
-<div class="bg-success h-full rounded-full" style="width: 94%"></div>
-</div>
-</div>
-<div class="flex flex-col gap-1">
-<div class="flex justify-between font-label-sm text-label-sm">
-<span class="text-on-surface-variant">Skills Verification</span>
-<span class="font-semibold text-on-surface">88%</span>
-</div>
-<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
-<div class="bg-primary-container h-full rounded-full" style="width: 88%"></div>
-</div>
-</div>
-<div class="flex flex-col gap-1">
-<div class="flex justify-between font-label-sm text-label-sm">
-<span class="text-on-surface-variant">Formatting &amp; Schema</span>
-<span class="font-semibold text-on-surface">100%</span>
-</div>
-<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
-<div class="bg-primary h-full rounded-full" style="width: 100%"></div>
-</div>
-</div>
-</div>
-<!-- Optimization Recommendation -->
-<div class="p-3 rounded-lg bg-surface-container-low flex items-start gap-2.5">
-<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">tips_and_updates</span>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm font-semibold text-on-surface">Boost to 95%+</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Add measurable impact metrics to your Distributed Systems bullet points.</p>
-</div>
-</div>
-</div>
-<!-- Upcoming Schedule Calendar Snippet -->
-<div class="bg-card-bg-light backdrop-blur-xl rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-sm">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">Next 48 Hours</span>
-<span class="material-symbols-outlined text-[18px] text-outline">calendar_today</span>
-</div>
-<div class="flex flex-col gap-space-xs mt-1">
-<div class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container-lowest">
-<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-primary-fixed text-primary font-bold text-label-sm">
-<span>OCT</span>
-<span class="text-[14px] -mt-1">24</span>
-</div>
-<div class="flex flex-col min-w-0">
-<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Stripe · Systems Tech</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">2:00 PM – 3:00 PM EST</span>
-</div>
-</div>
-<div class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container-lowest">
-<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant font-bold text-label-sm">
-<span>OCT</span>
-<span class="text-[14px] -mt-1">26</span>
-</div>
-<div class="flex flex-col min-w-0">
-<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Atlassian · Team Topology</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">10:30 AM – 11:15 AM EST</span>
-</div>
-</div>
-</div>
-</div>
-</aside>
-</div>
-</div>
-<!-- Interactive Client Behavior Scripts -->
-<script>
-    (function initApplicationTracker() {
-      // 1. Filter tabs logic
-      const filterTabs = document.querySelectorAll('.filter-tab');
-      const appCards = document.querySelectorAll('.app-card');
+  <main id="ng-applications-workspace" class="flex-1 w-full max-w-[1260px] mx-auto px-4 md:px-6 pt-24 pb-16 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">Student Career Dashboard</h1>
+        <p class="text-sm text-slate-600">Track applied vacancies, saved roles, CareerFit recommendations, and learning progress in MySQL.</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="profile.html" class="px-4 py-2 rounded-full bg-white ring-1 ring-blue-200 text-xs font-bold text-blue-700 hover:bg-blue-50">Edit Profile &amp; Resume</a>
+        <a href="jobs.html" class="hl-cta-3d px-4 py-2 rounded-full text-xs font-bold">Browse More Jobs</a>
+      </div>
+    </div>
 
-      filterTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          filterTabs.forEach(t => {
-            t.classList.remove('bg-surface-container', 'text-on-surface', 'font-semibold', 'shadow-xs');
-            t.classList.add('text-on-surface-variant');
-          });
+    <div id="sd-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
 
-          tab.classList.add('bg-surface-container', 'text-on-surface', 'font-semibold', 'shadow-xs');
-          tab.classList.remove('text-on-surface-variant');
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Applied Jobs -->
+      <section class="lg:col-span-6 rounded-3xl bg-white ring-1 ring-blue-100 p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-lg text-[#0f172a]">Applied Jobs</h2>
+          <span class="text-xs text-slate-500">Live Status</span>
+        </div>
+        <div id="sd-applied-list" class="space-y-2.5 text-sm"></div>
+      </section>
 
-          const filter = tab.getAttribute('data-filter');
-          appCards.forEach(card => {
-            const category = card.getAttribute('data-category');
-            if (filter === 'all' || category === filter) {
-              card.style.display = 'flex';
-            } else {
-              card.style.display = 'none';
-            }
-          });
-        });
-      });
+      <!-- Saved Jobs -->
+      <section class="lg:col-span-6 rounded-3xl bg-white ring-1 ring-blue-100 p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-lg text-[#0f172a]">Saved Jobs</h2>
+          <a href="jobs.html" class="text-xs font-semibold text-blue-600 hover:underline">+ Find jobs</a>
+        </div>
+        <div id="sd-saved-list" class="space-y-2.5 text-sm"></div>
+      </section>
+    </div>
 
-      // 2. View Switcher (List vs Kanban)
-      const listBtn = document.getElementById('viewListBtn');
-      const kanbanBtn = document.getElementById('viewKanbanBtn');
-      const listContainer = document.getElementById('applicationListContainer');
-      const kanbanContainer = document.getElementById('kanbanBoardContainer');
+    <!-- Recommended Jobs & Learning Progress -->
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-7 rounded-3xl bg-white ring-1 ring-blue-100 p-5 shadow-sm space-y-3">
+        <h2 class="font-bold text-lg text-[#0f172a]">CareerFit AI Top Recommendations</h2>
+        <div id="sd-recs-list" class="grid sm:grid-cols-2 gap-3 text-xs"></div>
+      </section>
 
-      if (listBtn && kanbanBtn) {
-        listBtn.addEventListener('click', () => {
-          listContainer.classList.remove('hidden');
-          kanbanContainer.classList.add('hidden');
-          kanbanContainer.classList.remove('grid');
+      <section class="lg:col-span-5 rounded-3xl bg-white ring-1 ring-blue-100 p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-lg text-[#0f172a]">Learning Progress</h2>
+          <a href="learn.html" class="text-xs font-semibold text-blue-600 hover:underline">Learning Centre →</a>
+        </div>
+        <div id="sd-learn-list" class="space-y-2 text-xs"></div>
+      </section>
+    </div>
+  </main>
 
-          listBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-xs');
-          listBtn.classList.remove('text-on-surface-variant');
+  <footer></footer>
+  <script src="js/hireloop-api.js"></script>
+  <script>
+    (function () {
+      const { apiFetch, getToken, showToast, escapeHtml } = window.NewGenApi;
 
-          kanbanBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-xs');
-          kanbanBtn.classList.add('text-on-surface-variant');
-        });
+      async function loadDashboard() {
+        const appliedEl = document.getElementById('sd-applied-list');
+        const savedEl = document.getElementById('sd-saved-list');
+        const recsEl = document.getElementById('sd-recs-list');
+        const learnEl = document.getElementById('sd-learn-list');
+        const kpiEl = document.getElementById('sd-kpis');
 
-        kanbanBtn.addEventListener('click', () => {
-          listContainer.classList.add('hidden');
-          kanbanContainer.classList.remove('hidden');
-          kanbanContainer.classList.add('grid');
+        try {
+          const recs = await apiFetch('/api/careerfit/recommendations?limit=4');
+          recsEl.innerHTML = (recs || []).map(r => `
+            <div class="p-3.5 rounded-2xl bg-[#f6f9ff] ring-1 ring-blue-100 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between"><span class="font-bold text-blue-700">${r.overallScore}% Fit</span><span class="text-[11px] text-slate-500">${escapeHtml(r.fitLabel)}</span></div>
+                <div class="font-bold text-sm text-[#0f172a] mt-1">${escapeHtml(r.jobTitle)}</div>
+                <div class="text-slate-600">${escapeHtml(r.companyName)}</div>
+              </div>
+              <a href="jobs.html" class="mt-2 text-xs font-bold text-blue-600 hover:underline">View Role →</a>
+            </div>`).join('') || '<p class="text-slate-500">Complete your profile skills for targeted CareerFit recommendations.</p>';
+        } catch {}
 
-          kanbanBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-xs');
-          kanbanBtn.classList.remove('text-on-surface-variant');
+        if (!getToken()) {
+          kpiEl.innerHTML = '<div class="col-span-full p-4 rounded-2xl bg-blue-50 ring-1 ring-blue-200 text-sm">Sign in as a <b>Student</b> on <a href="auth.html" class="font-bold underline">Sign In</a> to load your personal applications, saved jobs, and learning history.</div>';
+          appliedEl.innerHTML = '<p class="text-xs text-slate-500">Login required.</p>';
+          savedEl.innerHTML = '<p class="text-xs text-slate-500">Login required.</p>';
+          learnEl.innerHTML = '<p class="text-xs text-slate-500">Login required.</p>';
+          return;
+        }
 
-          listBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-xs');
-          listBtn.classList.add('text-on-surface-variant');
-        });
+        try {
+          const [apps, saved, progress] = await Promise.all([
+            apiFetch('/api/applications/my-applications').catch(() => []),
+            apiFetch('/api/saved-jobs').catch(() => []),
+            apiFetch('/api/learning/progress').catch(() => [])
+          ]);
+
+          kpiEl.innerHTML = [
+            ['Applied Jobs', apps.length],
+            ['Shortlisted', apps.filter(a => a.status === 'SHORTLISTED').length],
+            ['Saved Roles', saved.length],
+            ['Completed Lessons', progress.filter(p => p.completed).length]
+          ].map(([k, v]) => `<div class="p-4 rounded-2xl bg-white ring-1 ring-blue-100"><div class="text-xs text-slate-500">${k}</div><div class="text-2xl font-extrabold text-[#0f172a] mt-1">${v}</div></div>`).join('');
+
+          appliedEl.innerHTML = apps.length === 0
+            ? '<p class="text-xs text-slate-500">No applications submitted yet.</p>'
+            : apps.map(a => `
+              <div class="p-3.5 rounded-2xl bg-[#f6f9ff] ring-1 ring-blue-100 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-[#0f172a]">${escapeHtml(a.job?.title || 'Role')}</div>
+                  <div class="text-xs text-slate-600">${escapeHtml(a.job?.companyName || '')} · ${escapeHtml(a.job?.location || '')}</div>
+                </div>
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold ${a.status === 'SHORTLISTED' ? 'bg-emerald-100 text-emerald-800' : (a.status === 'REJECTED' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-800')}">${escapeHtml(a.status)}</span>
+              </div>`).join('');
+
+          savedEl.innerHTML = saved.length === 0
+            ? '<p class="text-xs text-slate-500">No saved jobs yet. Click the heart icon on any job card!</p>'
+            : saved.map(s => `
+              <div class="p-3.5 rounded-2xl bg-[#f6f9ff] ring-1 ring-blue-100 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-[#0f172a]">${escapeHtml(s.job?.title || 'Saved Role')}</div>
+                  <div class="text-xs text-slate-600">${escapeHtml(s.job?.companyName || '')} · ${escapeHtml(s.job?.salary || '')}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button data-apply-saved="${s.job?.id}" class="px-3 py-1.5 rounded-full bg-blue-600 text-white text-xs font-bold">Apply</button>
+                  <button data-del-saved="${s.id}" class="px-2.5 py-1.5 rounded-full bg-white ring-1 ring-slate-200 text-xs text-red-600 font-semibold">Remove</button>
+                </div>
+              </div>`).join('');
+
+          savedEl.querySelectorAll('[data-apply-saved]').forEach(b => b.addEventListener('click', async () => {
+            try {
+              await apiFetch('/api/applications/job/' + b.dataset.applySaved, { method: 'POST', body: JSON.stringify({ coverLetter: 'Applied from Saved Jobs' }) });
+              showToast('Applied successfully!', 'success'); loadDashboard();
+            } catch (err) { showToast(err.message, 'error'); }
+          }));
+          savedEl.querySelectorAll('[data-del-saved]').forEach(b => b.addEventListener('click', async () => {
+            await apiFetch('/api/saved-jobs/' + b.dataset.delSaved, { method: 'DELETE' });
+            showToast('Removed from Saved Jobs', 'info'); loadDashboard();
+          }));
+
+          learnEl.innerHTML = progress.length === 0
+            ? '<p class="text-slate-500">Watch a tutorial in Learn Before You Apply and mark it completed!</p>'
+            : progress.map(p => `
+              <div class="p-3 rounded-xl bg-[#f6f9ff] flex items-center justify-between gap-2">
+                <div><b>${escapeHtml(p.skillName)}</b>: ${escapeHtml(p.videoTitle)}</div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Done</span>
+              </div>`).join('');
+        } catch (err) { showToast(err.message, 'error'); }
       }
 
-      // 3. Recruiter Visibility Toggle Switch
-      const toggle = document.getElementById('visibilityToggle');
-      const knob = document.getElementById('toggleKnob');
-      let isDiscoverable = true;
-
-      if (toggle && knob) {
-        toggle.addEventListener('click', () => {
-          isDiscoverable = !isDiscoverable;
-          if (isDiscoverable) {
-            toggle.classList.remove('bg-surface-container-high');
-            toggle.classList.add('bg-success');
-            knob.classList.add('translate-x-6');
-            knob.classList.remove('translate-x-0');
-            toggle.setAttribute('aria-checked', 'true');
-          } else {
-            toggle.classList.remove('bg-success');
-            toggle.classList.add('bg-surface-container-high');
-            knob.classList.remove('translate-x-6');
-            knob.classList.add('translate-x-0');
-            toggle.setAttribute('aria-checked', 'false');
-          }
-        });
-      }
+      document.addEventListener('DOMContentLoaded', loadDashboard);
     })();
   </script>
-</div></main><footer class="w-full bg-surface-container-lowest mt-space-3xl border-t border-outline-variant/30"><div class="max-w-[1240px] mx-auto px-gutter-mobile md:px-gutter py-space-2xl"><div class="grid grid-cols-2 md:grid-cols-5 gap-space-xl"><div class="col-span-2 flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs"><img alt="New Gen Job Hub Logo" class="h-7 w-auto object-contain" src="images/newgen-logo.svg"/><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">New Gen Job Hub</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">The career operating system engineered with precision intelligence, seamless ATS optimization, and ambient discovery.</p><div class="flex items-center gap-space-sm text-on-surface-variant"><span class="font-label-sm text-label-sm">© 2025 New Gen Job Hub</span></div></div><div class="flex flex-col gap-space-sm"><p class="font-label-md text-label-md font-semibold text-on-surface">Product</p><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="job-discovery" href="jobs.html">Job Discovery</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ai-resume-builder" href="resume-builder.html">ATS Resume Builder</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="career-roadmap" href="roadmap.html">Career Roadmap</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="application-tracker" href="applications.html">Application Tracker</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="salary-insights" href="jobs.html">Salary Benchmark</a></li></ul></div><div class="flex flex-col gap-space-sm"><p class="font-label-md text-label-md font-semibold text-on-surface">For Recruiters</p><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="talent-search" href="sourcing.html">Talent Engine</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="post-a-job" href="post-job.html">Post Opportunities</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ats-integration" href="ai-tuner.html">ATS Sync</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="hiring-analytics" href="recruiter.html">Talent Analytics</a></li></ul></div><div class="flex flex-col gap-space-sm"><p class="font-label-md text-label-md font-semibold text-on-surface">Company</p><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="about-us" href="sitemap.html">About</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="manifesto" href="sitemap.html">Manifesto</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy" href="settings.html">Privacy Policy</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="terms" href="sitemap.html">Terms of Service</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="sitemap.html">Contact Support</a></li></ul></div></div><div class="mt-space-xl pt-space-lg border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-space-sm"><p class="font-label-sm text-label-sm text-on-surface-variant">Designed with quiet modernist restraint and tactile glass architecture.</p><div class="flex items-center gap-space-md"><span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-success"></span>All Systems Operational</span></div></div></div></footer><script src="js/hireloop-api.js"></script>
-</body></html>
+</body>
+</html>

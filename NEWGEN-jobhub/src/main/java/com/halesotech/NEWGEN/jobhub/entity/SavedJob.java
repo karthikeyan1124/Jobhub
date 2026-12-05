@@ -29,6 +29,7 @@ public class SavedJob {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "student_id", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "password", "authorities"})
     private User student;
 
     @Column(name = "saved_at", updatable = false)

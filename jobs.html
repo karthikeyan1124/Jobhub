@@ -1,657 +1,586 @@
 <!DOCTYPE html>
-
-<html class="h-full" lang="en"><head><link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" /><title>New Gen Job Hub — Live Job Search & Match</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary": "#004ac6", "secondary-container": "#e0dfe4", "tertiary-container": "#bc4800", "on-error": "#ffffff", "surface-container": "#f0edec", "primary-container": "#2563eb", "surface-container-low": "#f6f3f2", "card-bg-light": "rgba(255, 255, 255, 0.72)", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#003ea8", "on-primary-fixed": "#00174b", "on-secondary-fixed-variant": "#46464b", "background": "#fcf9f8", "surface": "#fcf9f8", "on-tertiary-container": "#ffede6", "tertiary-fixed-dim": "#ffb596", "surface-tint": "#0053db", "success": "#16A34A", "surface-dark-bg": "#08090B", "glass-bg-light": "rgba(255, 255, 255, 0.55)", "on-tertiary-fixed-variant": "#7d2d00", "text-muted-light": "#96969C", "on-secondary-fixed": "#1a1b1f", "outline-variant": "#c3c6d7", "surface-light-bg": "#F7F7F8", "on-primary-container": "#eeefff", "tertiary": "#943700", "error": "#DC2626", "on-secondary-container": "#626267", "primary-fixed-dim": "#b4c5ff", "surface-bright": "#fcf9f8", "on-tertiary": "#ffffff", "surface-dim": "#dcd9d9", "inverse-on-surface": "#f3f0ef", "card-bg-dark": "rgba(255, 255, 255, 0.06)", "accent-dark": "#60A5FA", "warning": "#F59E0B", "on-error-container": "#93000a", "on-surface": "#1c1b1b", "secondary-fixed": "#e3e2e7", "glass-bg-dark": "rgba(255, 255, 255, 0.07)", "secondary": "#5e5e63", "surface-variant": "#e5e2e1", "error-container": "#ffdad6", "outline": "#737686", "tertiary-fixed": "#ffdbcd", "text-primary-dark": "#F5F5F7", "on-tertiary-fixed": "#360f00", "accent-hover": "#1D4ED8", "on-secondary": "#ffffff", "text-secondary-light": "#6B6B70", "secondary-fixed-dim": "#c7c6cb", "on-background": "#1c1b1b", "text-secondary-dark": "#A1A1AA", "inverse-surface": "#313030", "border-dark": "rgba(255, 255, 255, 0.10)", "inverse-primary": "#b4c5ff", "primary-fixed": "#dbe1ff", "border-light": "rgba(0, 0, 0, 0.07)", "on-primary": "#ffffff", "surface-container-high": "#ebe7e7", "surface-container-highest": "#e5e2e1", "on-surface-variant": "#434655", "text-primary-light": "#111111" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "space-xs": "0.5rem", "space-3xl": "5rem", "space-2xl": "3rem", "space-sm": "0.75rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-xl": "2rem", "gutter": "1.5rem", "space-md": "1rem", "margin": "2rem" }, "fontFamily": { "section-title-mobile": [ "Inter" ], "mono-metric": [ "Inter" ], "label-md": [ "Inter" ], "body-sm": [ "Inter" ], "headline-md": [ "Inter" ], "hero-display-mobile": [ "Inter" ], "label-sm": [ "Inter" ], "headline-lg": [ "Inter" ], "body-md": [ "Inter" ], "page-title-mobile": [ "Inter" ], "body-lg": [ "Inter" ], "page-title": [ "Inter" ], "section-title": [ "Inter" ], "headline-sm": [ "Inter" ], "hero-display": [ "Inter" ] }, "fontSize": { "section-title-mobile": [ "34px", { "lineHeight": "42px", "fontWeight": "600" } ], "mono-metric": [ "28px", { "lineHeight": "32px", "fontWeight": "700" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "body-sm": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "hero-display-mobile": [ "44px", { "lineHeight": "52px", "fontWeight": "700" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "body-md": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "page-title-mobile": [ "28px", { "lineHeight": "36px", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "page-title": [ "44px", { "lineHeight": "52px", "fontWeight": "600" } ], "section-title": [ "56px", { "lineHeight": "64px", "fontWeight": "600" } ], "headline-sm": [ "18px", { "lineHeight": "26px", "fontWeight": "600" } ], "hero-display": [ "84px", { "lineHeight": "92px", "fontWeight": "700" } ] } } } };</script><link rel="stylesheet" href="css/hireloop-motion.css" />
-</head><body class="bg-surface-light-bg text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 left-0 right-0 z-50 flex justify-center px-gutter-mobile md:px-gutter pt-space-sm pb-space-xs pointer-events-none"><div class="pointer-events-auto w-full max-w-[1040px] h-16 bg-white/70 backdrop-blur-2xl rounded-full px-space-md md:px-space-lg flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.04)] ring-1 ring-black/5"><div class="flex items-center gap-space-sm"><a class="flex items-center gap-space-xs hover:opacity-85 transition-opacity" data-path="landing-page" href="index.html"><img alt="New Gen Job Hub Logo" class="h-8 w-auto object-contain" src="images/newgen-logo.svg"/><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface hidden sm:inline-block">New Gen Job Hub</span></a></div><nav class="hidden md:flex items-center gap-1 bg-surface-container-low/70 p-1 rounded-full" data-active-classes="bg-surface-container text-on-surface font-medium shadow-sm"><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="jobs" href="jobs.html">Jobs</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="resume" href="ai-tuner.html">Resume &amp; AI Tuner</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="roadmap" href="roadmap.html">Roadmap</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="applications" href="applications.html">Applications</a><a class="px-space-sm py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="recruiter" href="recruiter.html">Recruiter</a></nav><div class="flex items-center gap-space-xs md:gap-space-sm"><a class="inline-flex items-center justify-center px-space-md py-2 rounded-full font-label-md text-label-md bg-primary-container text-on-primary font-medium hover:bg-primary transition-all shadow-sm active:scale-95" data-path="jobs" href="jobs.html">Explore Jobs</a><div class="pl-1 border-l border-outline-variant/30 flex items-center"><a class="relative flex items-center justify-center rounded-full hover:ring-2 hover:ring-primary/20 transition-all" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-black/5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcRfmRnkud0TdySliwTQkz7vSw8Pa_wD5ZK9t8lnCByImLp-Ui4s-8A9bOeRZFJ6NdsQ_ylPjrQaskqIo1Tw0O3p7uNcoPEkmuUsVwS_nMUYRelLAye9R2tuAFrO6NiyIo-qwTrGS1EdQhaLDbfwVruQtyS_Y2K0GIac-EBJ3CtI0u9labv1CfhgjyLJAFQ9APT5Pv3EhUKQgnL74NV-WI6lwtorvTmZUNJ9wwEcE"/></a></div></div></div></header><main class="flex-1 w-full max-w-[1240px] mx-auto px-gutter-mobile md:px-gutter pt-16"><div class="flex flex-col w-full">
-<!-- Subtle Ambient Glow Orbs behind hero canvas -->
-<div class="relative w-full">
-<div class="absolute -top-16 left-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-<div class="absolute top-48 right-10 w-80 h-80 bg-success/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
-<!-- Breadcrumb & Top Bar -->
-<div class="w-full flex items-center justify-between pb-space-lg pt-space-xs">
-<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors group" data-path="jobs" href="jobs.html">
-<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
-<span>Back to all opportunities</span>
-</a>
-<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant">
-<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
-          Actively Interviewing
-        </span>
-<span class="hidden sm:inline text-outline-variant">•</span>
-<span class="hidden sm:inline">Role ID: LIN-8842</span>
-</div>
-</div>
-<!-- Dual Column Architecture: Main Spec (68%) & AI Diagnostic Bar (32%) -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
-<!-- LEFT COLUMN: Main Spec & Company Depth (~68%) -->
-<div class="lg:col-span-8 flex flex-col gap-space-xl">
-<!-- Job Header Glass Card -->
-<div class="bg-card-bg-light backdrop-blur-xl rounded-xl p-space-xl shadow-sm relative overflow-hidden flex flex-col gap-space-lg">
-<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<!-- Linear Monogram Badge -->
-<div class="w-14 h-14 rounded-xl bg-inverse-surface flex items-center justify-center text-on-primary shadow-md shrink-0">
-<svg class="w-8 h-8 fill-current" viewbox="0 0 100 100">
-<path d="M12.5 87.5h75v-12.5h-75zM12.5 56.25h50v-12.5h-50zM12.5 25h25v-12.5h-25z" transform="rotate(-45 50 50)"></path>
-</svg>
-</div>
-<div class="flex flex-col gap-1">
-<div class="flex items-center gap-space-xs">
-<span class="font-headline-sm text-headline-sm text-on-surface">Linear</span>
-<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="text-outline-variant text-[14px]">/</span>
-<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">Core Systems</span>
-</div>
-<h1 class="font-page-title text-page-title tracking-tight text-on-surface mt-1">Staff Founding Engineer</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">Full Stack, Real-time Sync &amp; Local Replicas</p>
-</div>
-</div>
-<!-- Match Quick Pill on mobile / desktop auxiliary -->
-<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-primary font-label-md text-label-md font-semibold self-start">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
-<span>94% Match</span>
-</div>
-</div>
-<!-- Metadata Ribbon -->
-<div class="flex flex-wrap items-center gap-y-space-xs gap-x-space-lg pt-space-xs text-on-surface-variant font-body-sm text-body-sm">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[18px] text-on-surface-variant">public</span>
-<span>Remote (Global) / San Francisco, CA</span>
-</div>
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[18px] text-on-surface-variant">schedule</span>
-<span>Posted 2 days ago</span>
-</div>
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[18px] text-on-surface-variant">work</span>
-<span>Full-time Employee</span>
-</div>
-<div class="flex items-center gap-1.5 text-on-surface font-medium">
-<span class="material-symbols-outlined text-[18px] text-primary">payments</span>
-<span>$210,000 — $275,000 + 0.15% Equity</span>
-</div>
-</div>
-<!-- Primary Actions Bar -->
-<div class="flex flex-wrap items-center gap-space-sm pt-space-sm border-t border-black/[0.04]">
-<button class="inline-flex items-center justify-center gap-2 px-space-xl py-3 rounded-full bg-primary-container text-on-primary font-label-md text-label-md font-medium hover:bg-primary transition-all shadow-md active:scale-98" onclick="document.getElementById('easy-apply-sheet').classList.remove('translate-x-full')">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
-<span>Easy Apply with New Gen Job Hub</span>
-</button>
-<button class="inline-flex items-center justify-center gap-2 px-space-md py-3 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all active:scale-98">
-<span class="material-symbols-outlined text-[20px]">bookmark</span>
-<span>Save Role</span>
-</button>
-<button class="inline-flex items-center justify-center p-3 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface transition-all active:scale-98" title="Share opportunity">
-<span class="material-symbols-outlined text-[20px]">share</span>
-</button>
-<button class="ml-auto inline-flex items-center gap-1.5 px-space-md py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm text-label-sm transition-all" id="refresh-match-btn" onclick="triggerMatchRecalculation()">
-<span class="material-symbols-outlined text-[16px] text-primary" id="refresh-icon">sync</span>
-<span id="refresh-text">1-Click Match Refresh</span>
-</button>
-</div>
-</div>
-<!-- Sticky In-Page Navigation Tabs -->
-<div class="sticky top-20 z-20 bg-white/80 backdrop-blur-md rounded-full p-1.5 shadow-sm flex items-center justify-start gap-1 overflow-x-auto">
-<button class="job-tab-btn active px-space-md py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface font-semibold shadow-xs transition-all whitespace-nowrap" onclick="switchJobTab(this, 'tab-overview')">Overview &amp; Scope</button>
-<button class="job-tab-btn px-space-md py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50 transition-all whitespace-nowrap" onclick="switchJobTab(this, 'tab-stack')">Technical Stack</button>
-<button class="job-tab-btn px-space-md py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50 transition-all whitespace-nowrap" onclick="switchJobTab(this, 'tab-team')">Team &amp; Culture</button>
-<button class="job-tab-btn px-space-md py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50 transition-all whitespace-nowrap" onclick="switchJobTab(this, 'tab-process')">Hiring Process (4 Steps)</button>
-</div>
-<!-- TAB CONTENT: Overview & Scope -->
-<div class="job-tab-pane flex flex-col gap-space-xl" id="tab-overview">
-<!-- Editorial Intro Quote -->
-<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
-<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">The Mission</span>
-<p class="font-headline-sm text-headline-sm text-on-surface leading-snug">
-              Linear was founded on the belief that professional software should feel fast, purposeful, and artisanally crafted. As Staff Founding Engineer, you will shape the multi-tenant real-time sync fabric that powers millions of state updates across hundreds of thousands of hyper-productive developers worldwide.
-            </p>
-</div>
-<!-- Role Impact & Description -->
-<div class="flex flex-col gap-space-md">
-<h2 class="font-headline-md text-headline-md text-on-surface">The Role &amp; Structural Impact</h2>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-              We are expanding the foundational systems layer of Linear. This is not an average product feature delivery job; you will architect zero-latency state synchronization mechanisms, local SQLite cache hydration in browser WebAssembly workers, and resilient distributed conflict resolution engines.
-            </p>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-              You will partner directly with Karri Saarinen, Tuomas Artman, and our tight-knit core group of 14 systems engineers. Autonomy is absolute: you determine architecture, ship primitives daily, and obsess over sub-16ms render loops.
-            </p>
-</div>
-<!-- Studio Work Snapshot Image -->
-<div class="rounded-xl overflow-hidden shadow-sm relative group">
-<img class="w-full h-72 object-cover object-center group-hover:scale-[1.01] transition-transform duration-500" data-alt="A minimalist, modern engineering studio in San Francisco with warm wooden tables, clean dual-monitor setups displaying sleek code editors, ambient directional soft lighting, architectural plants, and a calm, hyper-focused collaborative atmosphere rendered in cinematic lighting with high editorial clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmm6mHWMnVRTQxWH7XHlGz56UKO-ulhM2R_AU-s1AB9xnqS1Z_aFQoeVe9qXQH4JsiapMsI060kdNAX0TAB9N48FleDnXL2N-LBjSb2mivTOYxS7NwgQ3qWeb3kMje5BN--ddhOLLa1vrA8haEnrK8X5-pXlRqgRoxaAs3YpkDutuIi4ToD19d4Ef7d3KVTE8SxkRh7NiFDi3FZ6-38ctVDPSqXj4FDX5_Eu5_-Xc"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-space-md">
-<span class="text-on-primary font-label-md text-label-md backdrop-blur-sm px-3 py-1 rounded-full bg-black/40">Studio &amp; Core Systems Lab, Mission District SF</span>
-</div>
-</div>
-<!-- Core Responsibilities (Icon Cards) -->
-<div class="flex flex-col gap-space-md">
-<h2 class="font-headline-md text-headline-md text-on-surface">Core Responsibilities</h2>
-<div class="grid grid-cols-1 gap-space-sm">
-<div class="p-space-md rounded-xl bg-card-bg-light backdrop-blur-md flex items-start gap-space-sm shadow-xs">
-<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0 mt-0.5">
-<span class="material-symbols-outlined text-[18px]">sync_alt</span>
-</div>
-<div class="flex flex-col">
-<h3 class="font-label-md text-label-md font-semibold text-on-surface">Offline-First Replication &amp; Local Graphs</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Design and implement differential sync protocols that propagate database deltas to client-side caches within 30 milliseconds over global edge networks.</p>
-</div>
-</div>
-<div class="p-space-md rounded-xl bg-card-bg-light backdrop-blur-md flex items-start gap-space-sm shadow-xs">
-<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0 mt-0.5">
-<span class="material-symbols-outlined text-[18px]">speed</span>
-</div>
-<div class="flex flex-col">
-<h3 class="font-label-md text-label-md font-semibold text-on-surface">Sub-16ms UI Performance Latencies</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Profile browser frame budgets, memory garbage collection churn, and React rendering cascades to ensure instantaneous perceived responsiveness.</p>
-</div>
-</div>
-<div class="p-space-md rounded-xl bg-card-bg-light backdrop-blur-md flex items-start gap-space-sm shadow-xs">
-<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0 mt-0.5">
-<span class="material-symbols-outlined text-[18px]">lan</span>
-</div>
-<div class="flex flex-col">
-<h3 class="font-label-md text-label-md font-semibold text-on-surface">WebSocket Mesh &amp; Event Infrastructure</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Scale horizontally distributed Node.js/Rust socket servers handling concurrent bidirectional connections and pub/sub message ordering at zero loss.</p>
-</div>
-</div>
-<div class="p-space-md rounded-xl bg-card-bg-light backdrop-blur-md flex items-start gap-space-sm shadow-xs">
-<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0 mt-0.5">
-<span class="material-symbols-outlined text-[18px]">verified_user</span>
-</div>
-<div class="flex flex-col">
-<h3 class="font-label-md text-label-md font-semibold text-on-surface">Enterprise-Grade Security &amp; Tenant Isolation</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Harden cryptographic audit logs, row-level PostgreSQL security abstractions, and zero-knowledge end-to-end sync capabilities for regulated customers.</p>
-</div>
-</div>
-<div class="p-space-md rounded-xl bg-card-bg-light backdrop-blur-md flex items-start gap-space-sm shadow-xs">
-<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0 mt-0.5">
-<span class="material-symbols-outlined text-[18px]">architecture</span>
-</div>
-<div class="flex flex-col">
-<h3 class="font-label-md text-label-md font-semibold text-on-surface">Engineering Standards &amp; Architectural Taste</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Uphold Linear’s legendary design-engineering cohesion. Write exhaustive RFCs, review code with surgical rigor, and mentor principal ICs across time zones.</p>
-</div>
-</div>
-</div>
-</div>
-<!-- Requirements & Qualifications (Two-Column Asymmetric Bento) -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Must-Have Mastery</h3>
-</div>
-<ul class="flex flex-col gap-2 font-body-sm text-body-sm text-on-surface-variant">
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">›</span>
-<span>7+ years architecting web applications of significant complexity and scale.</span>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">›</span>
-<span>Deep mastery of TypeScript, client-side state engines (Redux, MobX, or bespoke graph stores).</span>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">›</span>
-<span>Demonstrated production experience with distributed consensus, CRDTs, or transactional replication logs.</span>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">›</span>
-<span>Intuitive empathy for tool builders, developer ergonomics, and microsecond interactions.</span>
-</li>
-</ul>
-</div>
-<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[20px]">stars</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Exceptional Advantages</h3>
-</div>
-<ul class="flex flex-col gap-2 font-body-sm text-body-sm text-on-surface-variant">
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">›</span>
-<span>Rust / WebAssembly production systems compilation for edge or browser runtime.</span>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">›</span>
-<span>Prior tenure as an early/founding engineer at developer tools or high-velocity startups.</span>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">›</span>
-<span>Authorship of open-source frameworks or high-star developer utility libraries.</span>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">›</span>
-<span>Experience optimizing SQLite at the native VFS or query planner layer.</span>
-</li>
-</ul>
-</div>
-</div>
-<!-- Engineering Philosophy Bento Card -->
-<div class="p-space-xl rounded-xl bg-inverse-surface text-on-primary flex flex-col gap-space-md shadow-md">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed">Engineering Philosophy</span>
-<span class="font-label-sm text-label-sm text-surface-variant">Linear Systems Manifesto</span>
-</div>
-<h3 class="font-headline-lg text-headline-lg font-semibold tracking-tight">Zero-latency UI, offline-first, crafted for speed.</h3>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md pt-space-xs border-t border-white/10 font-body-sm text-body-sm text-surface-variant">
-<div>
-<p class="text-white font-medium mb-1">Optimistic First</p>
-<p class="text-surface-variant">Every interaction executes instantly on device. Network confirmation is an asynchronous background event.</p>
-</div>
-<div>
-<p class="text-white font-medium mb-1">Uncompromising Taste</p>
-<p class="text-surface-variant">We reject bloated abstractions. We write small, deterministic algorithms that are easily audited and profiled.</p>
-</div>
-<div>
-<p class="text-white font-medium mb-1">Autonomous Ownership</p>
-<p class="text-surface-variant">No product managers dictating roadmaps. Engineers discover problems, author specs, and ship solutions.</p>
-</div>
-</div>
-</div>
-<!-- Compensation & Benefits Glass Panel -->
-<div class="p-space-xl rounded-xl bg-card-bg-light backdrop-blur-xl flex flex-col gap-space-md shadow-sm">
-<h2 class="font-headline-md text-headline-md text-on-surface">Compensation &amp; Artisan Perks</h2>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
-<div class="flex flex-col gap-1 p-space-md rounded-lg bg-surface-container-low">
-<span class="material-symbols-outlined text-primary text-[24px]">favorite</span>
-<span class="font-label-md text-label-md font-semibold text-on-surface">100% Covered Health</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Top-tier medical, dental, and vision coverage for you and your dependents.</span>
-</div>
-<div class="flex flex-col gap-1 p-space-md rounded-lg bg-surface-container-low">
-<span class="material-symbols-outlined text-primary text-[24px]">devices</span>
-<span class="font-label-md text-label-md font-semibold text-on-surface">$5,000 Setup Budget</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Bespoke home office stipend: Herman Miller, Apple Pro displays, custom peripherals.</span>
-</div>
-<div class="flex flex-col gap-1 p-space-md rounded-lg bg-surface-container-low">
-<span class="material-symbols-outlined text-primary text-[24px]">flight_takeoff</span>
-<span class="font-label-md text-label-md font-semibold text-on-surface">Bi-annual Offsites</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">World-class retreats: Kyoto, Reykjavik, Lisbon, and the Finnish archipelago.</span>
-</div>
-</div>
-</div>
-</div>
-<!-- TAB CONTENT: Technical Stack (Hidden by default, toggleable via tab) -->
-<div class="job-tab-pane hidden flex-col gap-space-md" id="tab-stack">
-<div class="p-space-xl rounded-xl bg-card-bg-light backdrop-blur-md flex flex-col gap-space-md shadow-sm">
-<h2 class="font-headline-md text-headline-md text-on-surface">The Linear Architecture Matrix</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Our stack is purposefully selected for low memory footprints, high execution speeds, and type safety across all platform surfaces.</p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-space-xs">
-<div class="p-space-md rounded-lg bg-surface-container-low">
-<span class="font-label-sm text-label-sm text-primary font-semibold uppercase">Client-Side Runtime</span>
-<p class="font-label-md text-label-md font-bold text-on-surface mt-1">TypeScript 5.x, React 19, Custom Canvas Graph</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Web Workers with SQLite compiled to WebAssembly for local indexed persistence.</p>
-</div>
-<div class="p-space-md rounded-lg bg-surface-container-low">
-<span class="font-label-sm text-label-sm text-primary font-semibold uppercase">Replication Tier</span>
-<p class="font-label-md text-label-md font-bold text-on-surface mt-1">Rust Engine &amp; Node.js WebSocket Cluster</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Custom diffing algorithms synchronizing structured log records directly over TCP streams.</p>
-</div>
-<div class="p-space-md rounded-lg bg-surface-container-low">
-<span class="font-label-sm text-label-sm text-primary font-semibold uppercase">Database &amp; Storage</span>
-<p class="font-label-md text-label-md font-bold text-on-surface mt-1">PostgreSQL on RDS + Citus Distributed Partitioning</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">High-concurrency read replicas, Redis memory buffers, and tiered object archival on S3.</p>
-</div>
-<div class="p-space-md rounded-lg bg-surface-container-low">
-<span class="font-label-sm text-label-sm text-primary font-semibold uppercase">Infrastructure</span>
-<p class="font-label-md text-label-md font-bold text-on-surface mt-1">AWS Global Accelerator &amp; Cloudflare Workers</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Zero-downtime rolling deploys via GitHub Actions, Terraform declarative environments.</p>
-</div>
-</div>
-</div>
-</div>
-<!-- TAB CONTENT: Team & Culture -->
-<div class="job-tab-pane hidden flex-col gap-space-md" id="tab-team">
-<div class="p-space-xl rounded-xl bg-card-bg-light backdrop-blur-md flex flex-col gap-space-md shadow-sm">
-<h2 class="font-headline-md text-headline-md text-on-surface">Small Teams, Massive Leverage</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">We deliberately keep our engineering team under 30 people worldwide. We do not believe in bureaucratic scaling or bloated middle management. Every team member acts as an owner.</p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-<div class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-low">
-<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait photo of Karri Saarinen, co-founder of Linear, minimalist editorial lighting, Scandinavian aesthetic, calm confidence, wearing a modern black turtleneck." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0H6xSLLiS9s7-Om77IGYcQ2FaCyDRU1saUe0UQEtvFcOTTZToYxKStA1bR0fypPmWqo34aOIJo0Mdsm5ynPKPjN6dWvnLMUko_81Z6ijh2EprKL395KIrU16n4hu3_pW96BYN4CDyQJ9-mS_Va5-vjqbwGrcH1NqWU7blocJofPxFW3ZTXBBN6Cz4TR1wGWTERGUR9--rT1CYuARkoA8iWDQeqVG5lUJXe6b2McU"/>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-semibold text-on-surface">Karri Saarinen</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">CEO &amp; Co-Founder · Ex-Airbnb Design Lead</span>
-</div>
-</div>
-<div class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-low">
-<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait photo of Tuomas Artman, co-founder and systems architect at Linear, sleek modern portrait, thoughtful expression, ambient studio light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmYRctz8tjyALzK8IpjdpBKSQqLU_XGV3zLOyfr4QL6Qf57QRJSQ_1nPFjO2FBEQ54Oi5pkyYP0_-9UEp0pMS2_x1DYYXRUabrFx__SCG52dnLqGyAH0d6hj_dZmxV3NiB2OYHtSBjBkCyBsq0v1Yh7ZeEpCRdIaMIR6xK2QPumxtoa8rfPpREUmuH823NzMk3SZrXTLCflTVKA7wSn-CXILLExbUQCThLzGMAzdo"/>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-semibold text-on-surface">Tuomas Artman</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Co-Founder &amp; CTO · Ex-Uber Lead Systems Eng</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- TAB CONTENT: Hiring Process -->
-<div class="job-tab-pane hidden flex-col gap-space-md" id="tab-process">
-<div class="p-space-xl rounded-xl bg-card-bg-light backdrop-blur-md flex flex-col gap-space-md shadow-sm">
-<h2 class="font-headline-md text-headline-md text-on-surface">Our 4-Step Transparent Evaluation</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">We respect your time. No generic LeetCode puzzles; only realistic work simulations and deep technical discussions.</p>
-<div class="flex flex-col gap-space-sm">
-<div class="flex items-start gap-space-md p-space-md rounded-lg bg-surface-container-low">
-<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-label-md shrink-0">1</div>
-<div>
-<h4 class="font-label-md text-label-md font-semibold text-on-surface">Initial Discovery (30 mins)</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Discussion with Head of Talent &amp; Karri Saarinen on background, past high-impact architectures, and mutual alignment.</p>
-</div>
-</div>
-<div class="flex items-start gap-space-md p-space-md rounded-lg bg-surface-container-low">
-<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-label-md shrink-0">2</div>
-<div>
-<h4 class="font-label-md text-label-md font-semibold text-on-surface">Paid Architectural Work Trial (Take-home, 4-6 hours)</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Implement a small offline synchronization prototype in TypeScript. Fully compensated at $250/hour.</p>
-</div>
-</div>
-<div class="flex items-start gap-space-md p-space-md rounded-lg bg-surface-container-low">
-<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-label-md shrink-0">3</div>
-<div>
-<h4 class="font-label-md text-label-md font-semibold text-on-surface">Deep Systems Review &amp; Code Walkthrough (90 mins)</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Pair directly with Tuomas Artman to extend your take-home prototype, discuss edge cases, and test network drops.</p>
-</div>
-</div>
-<div class="flex items-start gap-space-md p-space-md rounded-lg bg-surface-container-low">
-<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-label-md shrink-0">4</div>
-<div>
-<h4 class="font-label-md text-label-md font-semibold text-on-surface">Founder Dialogue &amp; Same-Day Offer (45 mins)</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Alignment on compensation expectations, equity structure, and roadmap onboarding milestones.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- RIGHT COLUMN: AI Match Diagnostic Sidebar (~32%) -->
-<div class="lg:col-span-4 flex flex-col gap-space-lg lg:sticky lg:top-20">
-<!-- Sticky Glass Diagnostic Card -->
-<div class="bg-card-bg-light backdrop-blur-2xl rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
-<!-- Card Header & Badge -->
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-1.5 text-primary font-label-sm text-label-sm font-semibold tracking-wide uppercase">
-<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">insights</span>
-<span>New Gen Job Hub AI Match Engine</span>
-</div>
-<span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-medium">Verified</span>
-</div>
-<!-- Circular Radial Match Gauge (Apple Fitness inspired) -->
-<div class="flex flex-col items-center justify-center pt-space-xs pb-space-xs relative">
-<div class="relative w-44 h-44 flex items-center justify-center">
-<svg class="w-full h-full transform -rotate-90" viewbox="0 0 120 120">
-<!-- Background track -->
-<circle class="text-surface-container" cx="60" cy="60" fill="transparent" r="50" stroke="currentColor" stroke-width="8"></circle>
-<!-- Score Arc: 94% of circumference (2 * PI * 50 = 314.16). Offset = 314.16 * (1 - 0.94) = 18.85 -->
-<circle class="text-success transition-all duration-1000 ease-out" cx="60" cy="60" fill="transparent" id="match-score-circle" r="50" stroke="currentColor" stroke-dasharray="314.16" stroke-dashoffset="18.85" stroke-linecap="round" stroke-width="8"></circle>
-</svg>
-<div class="absolute flex flex-col items-center justify-center text-center">
-<span class="font-hero-display-mobile text-hero-display-mobile tracking-tighter text-on-surface font-bold leading-none" id="score-counter">94</span>
-<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant mt-1">% Match</span>
-</div>
-</div>
-<div class="text-center mt-2">
-<p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Exceptional Fit</p>
-<p class="font-body-sm text-body-sm text-success font-medium flex items-center justify-center gap-1 mt-0.5">
-<span class="material-symbols-outlined text-[16px]">trending_up</span>
-<span>Top 2% of calibrated applicants</span>
-</p>
-</div>
-</div>
-<!-- Dimension Breakdown Progress Meters -->
-<div class="flex flex-col gap-space-xs pt-space-xs border-t border-black/[0.04]">
-<div class="flex flex-col gap-1">
-<div class="flex justify-between font-label-sm text-label-sm">
-<span class="text-on-surface font-medium">Technical Architecture</span>
-<span class="text-primary font-semibold">96%</span>
-</div>
-<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
-<div class="h-full rounded-full bg-primary-container" style="width: 96%"></div>
-</div>
-</div>
-<div class="flex flex-col gap-1">
-<div class="flex justify-between font-label-sm text-label-sm">
-<span class="text-on-surface font-medium">Experience &amp; Seniority</span>
-<span class="text-primary font-semibold">92%</span>
-</div>
-<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
-<div class="h-full rounded-full bg-primary-container" style="width: 92%"></div>
-</div>
-</div>
-<div class="flex flex-col gap-1">
-<div class="flex justify-between font-label-sm text-label-sm">
-<span class="text-on-surface font-medium">Tooling &amp; Tech Stack</span>
-<span class="text-primary font-semibold">95%</span>
-</div>
-<div class="w-full h-1.5 rounded-full bg-primary-container" style="width: 95%"></div>
-</div>
-<div class="flex flex-col gap-1">
-<div class="flex justify-between font-label-sm text-label-sm">
-<span class="text-on-surface font-medium">Culture &amp; Velocity</span>
-<span class="text-primary font-semibold">91%</span>
-</div>
-<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
-<div class="h-full rounded-full bg-primary-container" style="width: 91%"></div>
-</div>
-</div>
-</div>
-<!-- Your Verified Skills -->
-<div class="flex flex-col gap-space-xs pt-space-xs border-t border-black/[0.04]">
-<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Your Verified Strengths</span>
-<div class="flex flex-col gap-1.5">
-<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-success" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="text-on-surface font-medium">TypeScript &amp; React</span>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Expert</span>
-</div>
-<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-success" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="text-on-surface font-medium">Distributed Systems &amp; Sync</span>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Advanced</span>
-</div>
-<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-success" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="text-on-surface font-medium">WebSockets &amp; State Replicas</span>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Proficient</span>
-</div>
-<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-success" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="text-on-surface font-medium">GraphQL &amp; PostgreSQL</span>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Advanced</span>
-</div>
-</div>
-</div>
-<!-- Missing or Growth Areas -->
-<div class="p-space-sm rounded-lg bg-warning/10 flex flex-col gap-1">
-<div class="flex items-center gap-1.5 text-warning font-label-sm text-label-sm font-semibold">
-<span class="material-symbols-outlined text-[16px]">change_history</span>
-<span>Potential Growth Note</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface">
-<span class="font-medium text-on-surface">Rust / WASM for local sync:</span> Not detected as primary stack on your profile. AI recommends emphasizing your C++ systems exposure or concurrency background in your tailored letter.
-            </p>
-</div>
-<!-- Recruiter Intelligence Pill -->
-<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-2 font-body-sm text-body-sm">
-<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">Recruiter Intelligence</span>
-<div class="flex items-center gap-2">
-<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-[12px]">KS</div>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm font-semibold text-on-surface">Karri Saarinen</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Hiring Manager · Co-founder &amp; CEO</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-1 border-t border-black/[0.04] text-on-surface-variant font-label-sm text-label-sm">
-<span>Avg. Response Time:</span>
-<span class="font-semibold text-on-surface">Under 24 hours</span>
-</div>
-<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
-<span>Notice Period Pref:</span>
-<span class="font-semibold text-on-surface">Immediate to 30 days</span>
-</div>
-</div>
-<!-- Sidebar Call to Actions -->
-<div class="flex flex-col gap-2 pt-space-xs">
-<button class="w-full inline-flex items-center justify-center gap-2 py-3 px-space-md rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-semibold transition-all shadow-md active:scale-98" onclick="document.getElementById('easy-apply-sheet').classList.remove('translate-x-full')">
-<span>Launch Easy Apply Sheet</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</button>
-<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all active:scale-98" data-path="resume" href="ai-tuner.html">
-<span class="material-symbols-outlined text-[18px] text-primary">auto_fix_high</span>
-<span>Tailor Resume with AI</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Easy Apply Slide-In Sheet (Section 12 EasyApplySheet Component) -->
-<div class="fixed inset-y-0 right-0 z-50 w-full sm:w-[480px] bg-white/95 backdrop-blur-3xl shadow-2xl p-space-xl flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out" id="easy-apply-sheet">
-<div class="flex flex-col gap-space-lg overflow-y-auto pr-1">
-<!-- Drawer Header -->
-<div class="flex items-center justify-between pb-space-xs border-b border-black/[0.06]">
-<div class="flex items-center gap-space-xs">
-<div class="w-8 h-8 rounded-lg bg-inverse-surface flex items-center justify-center text-on-primary">
-<svg class="w-4 h-4 fill-current" viewbox="0 0 100 100">
-<path d="M12.5 87.5h75v-12.5h-75zM12.5 56.25h50v-12.5h-50zM12.5 25h25v-12.5h-25z" transform="rotate(-45 50 50)"></path>
-</svg>
-</div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Linear Easy Apply</h3>
-<p class="font-label-sm text-label-sm text-on-surface-variant">Staff Founding Engineer</p>
-</div>
-</div>
-<button class="p-1 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="document.getElementById('easy-apply-sheet').classList.add('translate-x-full')">
-<span class="material-symbols-outlined">close</span>
-</button>
-</div>
-<!-- Step Indicator -->
-<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
-<span class="font-semibold text-primary">Step 1 of 2: Profile &amp; AI Pitch</span>
-<span>Estimated: 45 secs</span>
-</div>
-<!-- Select Resume -->
-<div class="flex flex-col gap-1.5">
-<label class="font-label-md text-label-md font-semibold text-on-surface">Select Optimized Resume</label>
-<div class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between">
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[24px]">description</span>
-<div>
-<p class="font-label-md text-label-md font-medium text-on-surface">Staff_Systems_Resume_2025.pdf</p>
-<p class="font-label-sm text-label-sm text-success">ATS Tuned for Linear (98% Score)</p>
-</div>
-</div>
-<span class="material-symbols-outlined text-on-surface-variant text-[20px]">check</span>
-</div>
-</div>
-<!-- AI Cover Letter Pitch -->
-<div class="flex flex-col gap-1.5">
-<div class="flex items-center justify-between">
-<label class="font-label-md text-label-md font-semibold text-on-surface">AI Generated Executive Intro</label>
-<button class="text-primary font-label-sm text-label-sm flex items-center gap-1 hover:underline" onclick="regeneratePitch()">
-<span class="material-symbols-outlined text-[14px]">autorenew</span>
-<span>Regenerate</span>
-</button>
-</div>
-<textarea class="w-full p-space-md rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm border-0 focus:ring-1 focus:ring-primary outline-none resize-none leading-relaxed" id="ai-pitch-textarea" rows="5">Hi Karri &amp; Tuomas,
-
-I’ve followed Linear’s relentless focus on craft and zero-latency interaction models from day one. In my recent work architecting distributed local caches and WebWorker replication loops, I reduced client-side sync times by 72% across 40,000 concurrent sockets. 
-
-I’d love to bring this systems depth to Linear’s next-generation sync primitives.</textarea>
-</div>
-<!-- Screener Questions -->
-<div class="flex flex-col gap-space-sm">
-<label class="font-label-md text-label-md font-semibold text-on-surface">Linear Fast-track Questions</label>
-<div class="flex flex-col gap-1">
-<span class="font-body-sm text-body-sm text-on-surface">Link to your best open source repo, PR, or architecture writing:</span>
-<input class="w-full px-space-md py-2 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm border-0 focus:ring-1 focus:ring-primary outline-none" type="text" value="https://github.com/alex-chen/sync-stream-engine"/>
-</div>
-<div class="flex flex-col gap-1">
-<span class="font-body-sm text-body-sm text-on-surface">Work location preference:</span>
-<select class="w-full px-space-md py-2 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm border-0 focus:ring-1 focus:ring-primary outline-none">
-<option>Remote (Global, Americas / EMEA timezones)</option>
-<option>San Francisco In-person Studio</option>
-<option>Hybrid</option>
-</select>
-</div>
-</div>
-</div>
-<!-- Sheet Action Footer -->
-<div class="pt-space-md border-t border-black/[0.06] flex items-center gap-space-sm bg-white/50">
-<button class="flex-1 py-3 rounded-full bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="document.getElementById('easy-apply-sheet').classList.add('translate-x-full')">Cancel</button>
-<button class="flex-1 py-3 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-semibold transition-all shadow-md active:scale-98" id="submit-app-btn" onclick="submitApplicationMock()">
-        Submit Application
-      </button>
-</div>
-</div>
-<!-- Inline Tab Switching & Micro-interaction Script -->
-<script>
-    function switchJobTab(button, tabId) {
-      document.querySelectorAll('.job-tab-btn').forEach(btn => {
-        btn.classList.remove('bg-surface-container', 'text-on-surface', 'font-semibold', 'shadow-xs');
-        btn.classList.add('text-on-surface-variant');
-      });
-      button.classList.add('bg-surface-container', 'text-on-surface', 'font-semibold', 'shadow-xs');
-      button.classList.remove('text-on-surface-variant');
-
-      document.querySelectorAll('.job-tab-pane').forEach(pane => {
-        pane.classList.add('hidden');
-        pane.classList.remove('flex');
-      });
-      const targetPane = document.getElementById(tabId);
-      if (targetPane) {
-        targetPane.classList.remove('hidden');
-        targetPane.classList.add('flex');
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" />
+  <title>New Gen Job Hub — Jobs Marketplace &amp; Smart Search</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#004ac6',
+            'primary-container': '#2563eb',
+            'on-surface': '#0f172a',
+            'on-surface-variant': '#475569',
+            success: '#16A34A'
+          }
+        }
       }
-    }
-
-    function triggerMatchRecalculation() {
-      const icon = document.getElementById('refresh-icon');
-      const text = document.getElementById('refresh-text');
-      const scoreCircle = document.getElementById('match-score-circle');
-      const scoreCounter = document.getElementById('score-counter');
-
-      icon.classList.add('animate-spin');
-      text.textContent = 'Recalculating...';
-
-      setTimeout(() => {
-        icon.classList.remove('animate-spin');
-        text.textContent = 'Match Updated';
-        scoreCounter.textContent = '96';
-        scoreCircle.setAttribute('stroke-dashoffset', '12.56'); // 96% offset
-        setTimeout(() => {
-          text.textContent = '1-Click Match Refresh';
-        }, 2500);
-      }, 900);
-    }
-
-    function regeneratePitch() {
-      const textarea = document.getElementById('ai-pitch-textarea');
-      textarea.value = "Hi Karri & Tuomas,\n\nI’ve spent the past 4 years optimizing low-latency state synchronizers in React and TypeScript. Linear sets the global benchmark for responsiveness; my work scaling WebSocket replicas and edge-cached conflict algorithms directly mirrors your distributed engine goals.\n\nExcited to explore how we can push 16ms boundaries together.";
-    }
-
-    function submitApplicationMock() {
-      const btn = document.getElementById('submit-app-btn');
-      btn.textContent = 'Transmitting...';
-      btn.classList.add('opacity-75');
-
-      setTimeout(() => {
-        btn.textContent = 'Application Delivered!';
-        btn.classList.remove('bg-primary-container', 'opacity-75');
-        btn.classList.add('bg-success');
-        setTimeout(() => {
-          document.getElementById('easy-apply-sheet').classList.add('translate-x-full');
-          btn.textContent = 'Submit Application';
-          btn.classList.remove('bg-success');
-          btn.classList.add('bg-primary-container');
-        }, 1200);
-      }, 800);
-    }
+    };
   </script>
-</div></main><footer class="w-full bg-surface-container-lowest mt-space-3xl border-t border-outline-variant/30"><div class="max-w-[1240px] mx-auto px-gutter-mobile md:px-gutter py-space-2xl"><div class="grid grid-cols-2 md:grid-cols-5 gap-space-xl"><div class="col-span-2 flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs"><img alt="New Gen Job Hub Logo" class="h-7 w-auto object-contain" src="images/newgen-logo.svg"/><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">New Gen Job Hub</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">The career operating system engineered with precision intelligence, seamless ATS optimization, and ambient discovery.</p><div class="flex items-center gap-space-sm text-on-surface-variant"><span class="font-label-sm text-label-sm">© 2025 New Gen Job Hub</span></div></div><div class="flex flex-col gap-space-sm"><p class="font-label-md text-label-md font-semibold text-on-surface">Product</p><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs" href="jobs.html">Job Discovery</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="resume" href="ai-tuner.html">Resume &amp; AI Tuner</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="roadmap" href="roadmap.html">Career Roadmap</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="applications" href="applications.html">Applications</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="profile" href="settings.html">Profile Settings</a></li></ul></div><div class="flex flex-col gap-space-sm"><p class="font-label-md text-label-md font-semibold text-on-surface">For Recruiters</p><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="recruiter" href="recruiter.html">Talent Suite</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="recruiter" href="post-job.html">Post Opportunities</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="recruiter" href="recruiter.html">Candidate Pipeline</a></li></ul></div><div class="flex flex-col gap-space-sm"><p class="font-label-md text-label-md font-semibold text-on-surface">Company</p><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="landing-page" href="index.html">About New Gen Job Hub</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="landing-page" href="index.html">Manifesto</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="landing-page" href="index.html">Privacy Policy</a></li></ul></div></div><div class="mt-space-xl pt-space-lg border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-space-sm"><p class="font-label-sm text-label-sm text-on-surface-variant">Designed with quiet modernist restraint and tactile glass architecture.</p><div class="flex items-center gap-space-md"><span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-success"></span>All Systems Operational</span></div></div></div></footer><script src="js/hireloop-api.js"></script>
-</body></html>
+  <link rel="stylesheet" href="css/hireloop-motion.css" />
+  <style>
+    /* Reference Picture Job Section Surface Cards */
+    .ng-slot-0 { background: #f2edfd; border: 1px solid #e6ddfa; }
+    .ng-slot-1 { background: #e3effc; border: 1px solid #cfe3fa; }
+    .ng-slot-2 { background: #e1f4e5; border: 1px solid #cbead1; }
+    .ng-slot-3 { background: #f9e1e2; border: 1px solid #f4caca; }
+    .ng-slot-4 { background: #ffffff; border: 1px solid #e5e7eb; }
+    .ng-slot-promo {
+      background: radial-gradient(circle at 22% 18%, rgba(167, 139, 250, 0.92), transparent 55%),
+                  radial-gradient(circle at 82% 76%, rgba(236, 72, 153, 0.95), transparent 58%),
+                  linear-gradient(135deg, #17153b 0%, #5b21b6 50%, #be185d 100%);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-[#f6f9ff] text-[#0f172a] min-h-screen flex flex-col antialiased">
+  <header></header>
+
+  <main id="ng-smart-marketplace" class="flex-1 w-full max-w-[1360px] mx-auto px-4 md:px-6 pt-20 pb-16">
+    <!-- Main Marketplace Shell matching reference picture -->
+    <div class="rounded-[2rem] bg-white shadow-[0_20px_60px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 p-4 sm:p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT SIDEBAR: Filters + Reset All + Work Schedule + Salary Histogram + Employment Type + Work Style -->
+        <aside id="ng-filter-sidebar" class="hidden lg:block lg:col-span-3 pr-2 space-y-5 border-r border-slate-100">
+          <div class="flex items-center justify-between pt-1">
+            <h2 class="text-base font-bold text-[#0f172a]">Filters</h2>
+            <button id="ng-reset-filters" type="button" class="text-xs font-semibold text-blue-600 hover:underline">Reset all</button>
+          </div>
+
+          <!-- Work schedule -->
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-slate-800">Work schedule</p>
+            <div class="space-y-1.5 text-xs text-slate-700">
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="ng-sched-chk accent-blue-600 rounded" value="Full-time" /> <span>Full-time</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="ng-sched-chk accent-blue-600 rounded" value="Part-time" /> <span>Part-time</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input id="ng-filter-intern" type="checkbox" class="accent-blue-600 rounded" value="Internship" /> <span>Internship</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="ng-sched-chk accent-blue-600 rounded" value="Contract" /> <span>Project work</span></label>
+            </div>
+          </div>
+
+          <!-- Salary range + Live Bar Histogram -->
+          <div class="space-y-2.5">
+            <p class="text-xs font-semibold text-slate-800">Salary range</p>
+            <div id="ng-salary-bars" class="h-14 flex items-end gap-1 pt-2 border-b border-slate-200"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="relative">
+                <input id="ng-sal-min" type="number" placeholder="10000" class="w-full pl-2.5 pr-6 py-1.5 rounded-lg bg-[#f6f9ff] ring-1 ring-slate-200 text-xs focus:outline-none focus:ring-blue-500" />
+                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400">₹</span>
+              </div>
+              <div class="relative">
+                <input id="ng-sal-max" type="number" placeholder="50000" class="w-full pl-2.5 pr-6 py-1.5 rounded-lg bg-[#f6f9ff] ring-1 ring-slate-200 text-xs focus:outline-none focus:ring-blue-500" />
+                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400">₹</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Employment type -->
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-slate-800">Employment type</p>
+            <div class="space-y-1.5 text-xs text-slate-700">
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="empType" value="" checked class="accent-blue-600" /> <span>All types</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="empType" value="Full-day" class="accent-blue-600" /> <span>Full-day</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="empType" value="Flexible schedule" class="accent-blue-600" /> <span>Flexible schedule</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="empType" value="Shift work" class="accent-blue-600" /> <span>Shift work</span></label>
+            </div>
+          </div>
+
+          <!-- Work style -->
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-slate-800">Work style</p>
+            <div class="space-y-1.5 text-xs text-slate-700">
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="workMode" value="" checked class="accent-blue-600" /> <span>All styles</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="workMode" value="Office" class="accent-blue-600" /> <span>Office</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="workMode" value="Hybrid" class="accent-blue-600" /> <span>Hybrid</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="workMode" value="Remote" class="accent-blue-600" /> <span>Remote</span></label>
+            </div>
+          </div>
+
+          <!-- Qualification, Experience, Category & Skills -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <p class="text-xs font-semibold text-slate-800">Qualification &amp; Skills</p>
+            <select id="ng-quick-qual" class="w-full px-2.5 py-2 rounded-xl bg-[#f6f9ff] ring-1 ring-slate-200 text-xs">
+              <option value="">Any Qualification</option>
+              <option value="B.Com">B.Com / M.Com</option>
+              <option value="BBA">BBA</option>
+              <option value="BCA">BCA / MCA</option>
+              <option value="B.Tech">B.Tech / B.E</option>
+              <option value="MBA">MBA</option>
+              <option value="Any Graduate">Any Graduate</option>
+            </select>
+            <select id="ng-filter-exp" class="w-full px-2.5 py-2 rounded-xl bg-[#f6f9ff] ring-1 ring-slate-200 text-xs">
+              <option value="">Any Experience</option>
+              <option value="0">Fresher (0 yrs)</option>
+              <option value="1">0 - 1 year</option>
+              <option value="3">Up to 3 years</option>
+            </select>
+            <select id="ng-filter-cat" class="w-full px-2.5 py-2 rounded-xl bg-[#f6f9ff] ring-1 ring-slate-200 text-xs">
+              <option value="">All Categories</option>
+              <option value="Finance & Accounting">Finance &amp; Accounting</option>
+              <option value="Software & IT">Software &amp; IT</option>
+              <option value="Operations & Management">Operations &amp; Management</option>
+              <option value="Data & Analytics">Data &amp; Analytics</option>
+              <option value="Design & Creative">Design &amp; Creative</option>
+              <option value="Customer Support">Customer Support</option>
+              <option value="Marketing & Content">Marketing &amp; Content</option>
+              <option value="HR & Operations">HR &amp; Operations</option>
+            </select>
+            <input id="ng-filter-skills" type="text" placeholder="Skills: Tally, GST, Excel, Java" class="w-full px-2.5 py-2 rounded-xl bg-[#f6f9ff] ring-1 ring-slate-200 text-xs" />
+            <input id="ng-filter-company" type="text" placeholder="Company name" class="w-full px-2.5 py-2 rounded-xl bg-[#f6f9ff] ring-1 ring-slate-200 text-xs" />
+            <select id="ng-filter-days" class="w-full px-2.5 py-2 rounded-xl bg-[#f6f9ff] ring-1 ring-slate-200 text-xs">
+              <option value="">Posted: Any time</option>
+              <option value="7">Last 7 days</option>
+              <option value="14">Last 14 days</option>
+              <option value="30">Last 30 days</option>
+            </select>
+          </div>
+
+          <button id="ng-apply-sidebar-btn" type="button" class="w-full hl-cta-3d py-2.5 rounded-xl text-xs font-bold">Apply Filters</button>
+        </aside>
+
+        <!-- RIGHT COLUMN: Top Smart Search + Removable Chips + 3-Col Card Grid -->
+        <section class="lg:col-span-9 space-y-4">
+          <!-- Top Bar matching screenshot: search input on left, active chips on right -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div class="relative flex-1 flex items-center gap-2">
+              <span class="material-symbols-outlined text-slate-500 text-[20px]">search</span>
+              <input id="ng-nl-query" type="text"
+                placeholder="B.Com fresher jobs in Chennai, Work-from-home without experience..."
+                class="w-full py-1.5 bg-transparent text-sm sm:text-base font-medium text-[#0f172a] placeholder:text-slate-400 focus:outline-none" />
+              <button id="ng-search-btn" type="button" class="hl-cta-3d px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0">Search</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <select id="ng-quick-loc" class="px-3 py-1.5 rounded-full bg-[#f6f9ff] ring-1 ring-slate-200 text-xs font-semibold text-[#0f172a] focus:outline-none">
+                <option value="">All India</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Pune">Pune</option>
+                <option value="Coimbatore">Coimbatore</option>
+                <option value="Remote">Remote / WFH</option>
+              </select>
+              <div id="ng-parsed-pills" class="flex flex-wrap items-center gap-1.5"></div>
+              <button id="ng-mobile-filter-toggle" type="button" class="lg:hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold ring-1 ring-blue-200">
+                <span class="material-symbols-outlined text-[16px]">tune</span> Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Natural Language Quick Examples + Count -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-sample="B.Com fresher jobs in Chennai" class="ng-sample-q px-2.5 py-1 rounded-full bg-[#f6f9ff] hover:bg-blue-100 text-blue-700 font-medium transition">B.Com fresher Chennai</button>
+              <button type="button" data-sample="Work-from-home jobs without experience" class="ng-sample-q px-2.5 py-1 rounded-full bg-[#f6f9ff] hover:bg-blue-100 text-blue-700 font-medium transition">WFH no experience</button>
+              <button type="button" data-sample="BBA jobs with ₹20,000 salary" class="ng-sample-q px-2.5 py-1 rounded-full bg-[#f6f9ff] hover:bg-blue-100 text-blue-700 font-medium transition">BBA ₹20,000 salary</button>
+              <button type="button" data-sample="Part-time jobs for college students" class="ng-sample-q px-2.5 py-1 rounded-full bg-[#f6f9ff] hover:bg-blue-100 text-blue-700 font-medium transition">Part-time college</button>
+              <button type="button" data-sample="Paid internships for BCA students" class="ng-sample-q px-2.5 py-1 rounded-full bg-[#f6f9ff] hover:bg-blue-100 text-blue-700 font-medium transition">Paid BCA intern</button>
+            </div>
+            <span id="ng-results-summary" class="text-slate-500 font-medium">Loading roles...</span>
+          </div>
+
+          <!-- 3-Column Reference Card Grid -->
+          <div id="ng-jobs-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- JOB DETAILS + CAREERFIT AI + LEARN BEFORE YOU APPLY MODAL -->
+  <div id="ng-job-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl ring-1 ring-blue-100 p-5 sm:p-7 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-blue-50 pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-blue-700 font-semibold mb-1">
+            <span id="m-company">Company</span>
+            <span id="m-verified" class="hidden px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">Verified Employer</span>
+            <span id="m-source" class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Direct</span>
+          </div>
+          <h2 id="m-title" class="text-xl sm:text-2xl font-bold text-[#0f172a]">Job Title</h2>
+          <p id="m-meta" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+        </div>
+        <button id="m-close" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 border-b border-blue-100 pb-3">
+        <button type="button" data-mtab="overview" class="m-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-blue-600 text-white">Overview &amp; Apply</button>
+        <button type="button" data-mtab="careerfit" class="m-tab-btn hidden px-4 py-2 rounded-full text-xs font-bold bg-blue-50 text-blue-800">CareerFit AI Breakdown</button>
+        <button type="button" data-mtab="learn" class="m-tab-btn hidden px-4 py-2 rounded-full text-xs font-bold bg-blue-50 text-blue-800">Learn Before You Apply</button>
+        <a id="m-login-unlock-link" href="auth.html" class="hidden ml-auto text-xs font-semibold text-blue-600 hover:underline">Sign in to unlock CareerFit AI &amp; Learning Videos →</a>
+      </div>
+
+      <div id="m-panel-overview" class="space-y-4">
+        <div id="m-jd-text" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
+        <div id="m-ai-explain-box" class="p-4 rounded-2xl bg-[#f6f9ff] ring-1 ring-blue-100 text-xs sm:text-sm text-slate-700">Loading Role Explainer...</div>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button id="m-apply-internal-btn" type="button" class="hl-cta-3d px-6 py-3 rounded-full text-sm font-bold">Apply Now</button>
+          <a id="m-apply-external-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-5 py-3 rounded-full bg-blue-50 text-blue-700 text-sm font-semibold ring-1 ring-blue-200 hover:bg-blue-100">External Apply Link ↗</a>
+          <button id="m-save-btn" type="button" class="px-5 py-3 rounded-full bg-white ring-1 ring-slate-200 text-sm font-semibold hover:bg-slate-50">Save Job</button>
+          <button id="m-report-btn" type="button" class="ml-auto text-xs font-semibold text-red-600 hover:underline">Report Listing</button>
+        </div>
+      </div>
+
+      <div id="m-panel-careerfit" class="hidden space-y-4">
+        <div id="m-careerfit-body" class="text-sm text-slate-700">Evaluating CareerFit...</div>
+      </div>
+
+      <div id="m-panel-learn" class="hidden space-y-4">
+        <div id="m-learn-body" class="text-sm text-slate-700">Loading educational videos...</div>
+      </div>
+    </div>
+  </div>
+
+  <footer></footer>
+
+  <script src="js/hireloop-api.js"></script>
+  <script>
+    (function () {
+      const { apiFetch, getToken, showToast, escapeHtml } = window.NewGenApi;
+      // Matches reference screenshot sequence across cards while slot 1 is Promo card:
+      // 0: soft lavender, [1: promo], 2: soft sky blue, 3: soft mint green, 4: soft blush pink, 5: clean white
+      const SLOT_STYLES = ['ng-slot-0', 'ng-slot-1', 'ng-slot-2', 'ng-slot-3', 'ng-slot-4'];
+      let currentJobs = [];
+      let selectedJob = null;
+
+      async function loadHistogram() {
+        try {
+          const buckets = await apiFetch('/api/jobs/salary-histogram');
+          const el = document.getElementById('ng-salary-bars');
+          if (!el || !Array.isArray(buckets)) return;
+          const maxCount = Math.max(1, ...buckets.map(b => b.count || 0));
+          el.innerHTML = buckets.map(b => {
+            const pct = Math.max(18, Math.round(((b.count || 0) / maxCount) * 100));
+            return `<button type="button" title="${escapeHtml(b.label)} (${b.count})" data-min="${b.min}" data-max="${b.max}"
+              class="ng-hist-bar flex-1 rounded-t-sm bg-slate-700/75 hover:bg-blue-600 transition" style="height:${pct}%"></button>`;
+          }).join('');
+          el.querySelectorAll('.ng-hist-bar').forEach(btn => {
+            btn.addEventListener('click', () => {
+              document.getElementById('ng-sal-min').value = btn.dataset.min;
+              document.getElementById('ng-sal-max').value = btn.dataset.max;
+              fetchAndRenderJobs();
+            });
+          });
+        } catch {}
+      }
+
+      function buildParams() {
+        const params = new URLSearchParams();
+        const q = (document.getElementById('ng-nl-query')?.value || '').trim();
+        const loc = document.getElementById('ng-quick-loc')?.value || '';
+        const qual = document.getElementById('ng-quick-qual')?.value || '';
+        const workMode = document.querySelector('input[name="workMode"]:checked')?.value || '';
+        const empType = document.querySelector('input[name="empType"]:checked')?.value || '';
+        const expMax = document.getElementById('ng-filter-exp')?.value || '';
+        const intern = document.getElementById('ng-filter-intern')?.checked;
+        const cat = document.getElementById('ng-filter-cat')?.value || '';
+        const skills = (document.getElementById('ng-filter-skills')?.value || '').trim();
+        const company = (document.getElementById('ng-filter-company')?.value || '').trim();
+        const salMin = (document.getElementById('ng-sal-min')?.value || '').trim();
+        const salMax = (document.getElementById('ng-sal-max')?.value || '').trim();
+        const days = document.getElementById('ng-filter-days')?.value || '';
+
+        const checkedSched = Array.from(document.querySelectorAll('.ng-sched-chk:checked')).map(c => c.value);
+        const effQuery = [q, checkedSched.join(' ')].filter(Boolean).join(' ');
+
+        if (effQuery) params.set('q', effQuery);
+        if (loc) params.set('location', loc);
+        if (qual) params.set('qualification', qual);
+        if (workMode) params.set('workMode', workMode);
+        if (empType) params.set('employmentType', empType);
+        if (expMax) params.set('experienceMax', expMax);
+        if (intern) params.set('internship', 'true');
+        if (cat) params.set('category', cat);
+        if (skills) params.set('skills', skills);
+        if (company) params.set('company', company);
+        if (salMin) params.set('salaryMin', salMin);
+        if (salMax) params.set('salaryMax', salMax);
+        if (days) params.set('postedWithinDays', days);
+        params.set('size', '24');
+        return { q, params };
+      }
+
+      async function renderParsedPills(q) {
+        const box = document.getElementById('ng-parsed-pills');
+        if (!box) return;
+        if (!q) { box.innerHTML = ''; return; }
+        try {
+          const parsed = await apiFetch('/api/jobs/search/parse?q=' + encodeURIComponent(q));
+          const entries = Object.entries(parsed || {});
+          box.innerHTML = entries.map(([k, v]) =>
+            `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white ring-1 ring-slate-200 text-xs font-medium text-[#0f172a]">
+              <span>${escapeHtml(String(v))}</span>
+              <span class="w-4 h-4 rounded-full bg-[#181622] text-white text-[10px] inline-flex items-center justify-center">✓</span>
+            </span>`).join('');
+        } catch { box.innerHTML = ''; }
+      }
+
+      async function fetchAndRenderJobs() {
+        const { q, params } = buildParams();
+        renderParsedPills(q);
+        const grid = document.getElementById('ng-jobs-grid');
+        const summary = document.getElementById('ng-results-summary');
+        grid.innerHTML = '<div class="col-span-full py-12 text-center text-sm text-slate-500">Searching verified Indian vacancies...</div>';
+
+        try {
+          const pageData = await apiFetch('/api/jobs?' + params.toString());
+          currentJobs = Array.isArray(pageData) ? pageData : (pageData?.content || []);
+          summary.textContent = `${currentJobs.length} roles found`;
+
+          if (currentJobs.length === 0) {
+            grid.innerHTML = `<div class="col-span-full rounded-3xl bg-[#f6f9ff] p-10 text-center ring-1 ring-blue-100"><p class="font-bold text-lg">No matching roles found</p><p class="text-xs text-slate-600 mt-1">Click Reset all filters or try another query.</p></div>`;
+            return;
+          }
+
+          const cardsHtml = [];
+          currentJobs.forEach((job, idx) => {
+            if (idx === 1) {
+              cardsHtml.push(`
+                <div class="ng-slot-promo rounded-3xl p-6 flex flex-col justify-between shadow-lg min-h-[300px]">
+                  <div>
+                    <h3 class="text-2xl font-extrabold leading-tight">Find your dream job</h3>
+                    <p class="text-sm text-white/90 mt-2.5 leading-relaxed">Get hired faster with Career Pro AI &amp; boost your visibility to verified Indian employers!</p>
+                  </div>
+                  <div class="mt-6">
+                    <a href="pricing.html" class="block w-full text-center py-2.5 rounded-full bg-white text-[#181622] font-bold text-xs sm:text-sm hover:bg-slate-100 transition shadow">Get PRO for ₹99 per month</a>
+                  </div>
+                </div>`);
+            }
+
+            const slotClass = SLOT_STYLES[idx % SLOT_STYLES.length];
+            const company = job.companyName || job.employer?.fullName || 'Verified Employer';
+            const initials = company.split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'NG';
+            const skills = (job.skillsRequired || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 2);
+            const posted = job.createdAt ? String(job.createdAt).slice(0, 10) : 'Recent';
+            const applicants = job.applicantCount != null ? job.applicantCount : 0;
+
+            cardsHtml.push(`
+              <article class="${slotClass} rounded-3xl p-5 flex flex-col justify-between transition hover:-translate-y-1 hover:shadow-lg min-h-[300px]">
+                <div>
+                  <div class="text-xl font-extrabold text-[#14121f]">${escapeHtml(job.salary || 'Competitive')}</div>
+
+                  <div class="mt-3 flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-base font-bold text-[#14121f] leading-snug">${escapeHtml(job.title)}</h3>
+                      <div class="flex items-center gap-1 text-xs text-slate-600 font-medium mt-0.5">
+                        <span>${escapeHtml(company)}</span>
+                        ${job.verifiedEmployer ? '<span class="material-symbols-outlined text-[14px] text-blue-600">verified</span>' : ''}
+                      </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-[#14121f] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">${escapeHtml(initials)}</div>
+                  </div>
+
+                  <div class="mt-3.5 space-y-1.5 text-xs text-slate-700">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-slate-500">location_on</span><span>${escapeHtml(job.location)}</span></div>
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-slate-500">schedule</span><span>${escapeHtml(posted)} · ${applicants} applicants</span></div>
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-slate-500">school</span><span>${escapeHtml(job.qualification || 'Any Graduate')} · Deadline ${escapeHtml(job.applicationDeadline || 'Open')}</span></div>
+                  </div>
+
+                  <div class="mt-3.5 flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full bg-white/80 text-[11px] font-medium text-slate-800">${escapeHtml(job.employmentType || job.jobType)}</span>
+                    <span class="px-2.5 py-1 rounded-full bg-white/80 text-[11px] font-medium text-slate-800">${escapeHtml(job.workMode || 'Office')}</span>
+                    <span class="px-2.5 py-1 rounded-full bg-white/80 text-[11px] font-medium text-slate-800">${escapeHtml(job.experienceRequired || '0-1 yrs')}</span>
+                    ${skills.map(s => `<span class="px-2.5 py-1 rounded-full bg-white/60 text-[11px] text-slate-700">${escapeHtml(s)}</span>`).join('')}
+                  </div>
+                </div>
+
+                <div class="mt-4 space-y-2">
+                  ${getToken() ? `
+                  <div class="flex items-center justify-between text-[11px] font-semibold text-blue-700">
+                    <button type="button" data-open-fit="${job.id}" class="hover:underline inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">auto_awesome</span> CareerFit</button>
+                    <button type="button" data-open-learn="${job.id}" class="hover:underline inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">play_circle</span> Learn Before Apply</button>
+                  </div>` : ''}
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-open-job="${job.id}" class="flex-1 py-2.5 rounded-full bg-[#181622] hover:bg-blue-700 text-white text-xs font-semibold transition">Apply now</button>
+                    <button type="button" data-save-job="${job.id}" title="Save Job" class="w-9 h-9 rounded-xl bg-white/90 ring-1 ring-slate-300/80 hover:bg-white flex items-center justify-center text-[#181622] transition shrink-0">
+                      <span class="material-symbols-outlined text-[18px]">favorite_border</span>
+                    </button>
+                  </div>
+                </div>
+              </article>`);
+          });
+          grid.innerHTML = cardsHtml.join('');
+
+          grid.querySelectorAll('[data-open-job]').forEach(b => b.addEventListener('click', () => openJobModal(Number(b.dataset.openJob), 'overview')));
+          grid.querySelectorAll('[data-open-fit]').forEach(b => b.addEventListener('click', () => openJobModal(Number(b.dataset.openFit), 'careerfit')));
+          grid.querySelectorAll('[data-open-learn]').forEach(b => b.addEventListener('click', () => openJobModal(Number(b.dataset.openLearn), 'learn')));
+          grid.querySelectorAll('[data-save-job]').forEach(b => b.addEventListener('click', () => saveJob(Number(b.dataset.saveJob), b)));
+        } catch (err) {
+          summary.textContent = 'Error loading roles.';
+          grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-red-50 text-red-700 text-sm">${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      async function saveJob(jobId, btn) {
+        if (!getToken()) {
+          showToast('Sign in as a Student to save jobs.', 'info');
+          setTimeout(() => location.href = 'auth.html', 600);
+          return;
+        }
+        try {
+          await apiFetch('/api/saved-jobs/job/' + jobId, { method: 'POST' });
+          if (btn) btn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-blue-600" style="font-variation-settings:\'FILL\' 1">favorite</span>';
+          showToast('Saved to Saved Jobs!', 'success');
+        } catch (err) { showToast(err.message, 'info'); }
+      }
+
+      async function openJobModal(jobId, initialTab) {
+        selectedJob = currentJobs.find(j => j.id === jobId) || await apiFetch('/api/jobs/' + jobId);
+        if (!selectedJob) return;
+        const modal = document.getElementById('ng-job-modal');
+        document.getElementById('m-company').textContent = selectedJob.companyName || 'Employer';
+        document.getElementById('m-verified').classList.toggle('hidden', !selectedJob.verifiedEmployer);
+        document.getElementById('m-source').textContent = selectedJob.sourceName || 'Direct Employer';
+        document.getElementById('m-title').textContent = selectedJob.title;
+        document.getElementById('m-meta').textContent = `${selectedJob.location} · ${selectedJob.salary || ''} · ${selectedJob.qualification || ''} · ${selectedJob.workMode || ''} · ${selectedJob.experienceRequired || ''}`;
+        document.getElementById('m-jd-text').textContent = selectedJob.description || '';
+
+        const extLink = document.getElementById('m-apply-external-link');
+        if (selectedJob.applyUrl && selectedJob.applyUrl.startsWith('http')) {
+          extLink.href = selectedJob.applyUrl;
+          extLink.classList.remove('hidden');
+        } else {
+          extLink.classList.add('hidden');
+        }
+
+        const loggedIn = Boolean(getToken());
+        const fitTabBtn = document.querySelector('[data-mtab="careerfit"]');
+        const learnTabBtn = document.querySelector('[data-mtab="learn"]');
+        const unlockLink = document.getElementById('m-login-unlock-link');
+        if (fitTabBtn) fitTabBtn.classList.toggle('hidden', !loggedIn);
+        if (learnTabBtn) learnTabBtn.classList.toggle('hidden', !loggedIn);
+        if (unlockLink) {
+          unlockLink.classList.toggle('hidden', loggedIn);
+          unlockLink.href = 'auth.html?redirect=' + encodeURIComponent('jobs.html');
+        }
+
+        modal.classList.remove('hidden');
+        switchModalTab(loggedIn ? (initialTab || 'overview') : 'overview');
+
+        apiFetch('/api/ai/jd-explain', {
+          method: 'POST',
+          body: JSON.stringify({ title: selectedJob.title, description: selectedJob.description, skills: selectedJob.skillsRequired })
+        }).then(ex => {
+          document.getElementById('m-ai-explain-box').innerHTML = `<div class="font-bold text-blue-800 mb-1">Role Explainer · ${escapeHtml(ex.fresherReadiness || '')}</div><p>${escapeHtml(ex.plainEnglishSummary || '')}</p>`;
+        }).catch(() => {});
+
+        if (loggedIn) {
+          apiFetch('/api/careerfit/' + selectedJob.id).then(fit => {
+          document.getElementById('m-careerfit-body').innerHTML = `
+            <div class="p-4 rounded-2xl bg-[#f6f9ff] ring-1 ring-blue-100 flex flex-wrap items-center justify-between gap-4 mb-4">
+              <div><div class="text-xs font-bold uppercase text-blue-700">CareerFit Match</div><div class="text-3xl font-extrabold">${fit.overallScore}% <span class="text-sm font-semibold text-blue-600">(${escapeHtml(fit.fitLabel)})</span></div></div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
+                <div class="p-2 rounded-xl bg-white ring-1 ring-blue-100"><div class="font-bold">${fit.qualificationScore}%</div><div>Degree</div></div>
+                <div class="p-2 rounded-xl bg-white ring-1 ring-blue-100"><div class="font-bold">${fit.skillsScore}%</div><div>Skills</div></div>
+                <div class="p-2 rounded-xl bg-white ring-1 ring-blue-100"><div class="font-bold">${fit.experienceScore}%</div><div>Experience</div></div>
+                <div class="p-2 rounded-xl bg-white ring-1 ring-blue-100"><div class="font-bold">${fit.locationScore}%</div><div>Location</div></div>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-emerald-50/70 ring-1 ring-emerald-200"><h4 class="font-bold text-emerald-900 mb-2">Your strengths</h4><ul class="list-disc pl-4 space-y-1 text-xs">${(fit.strengths || []).map(s => `<li>${escapeHtml(s)}</li>`).join('') || '<li>Update Student Profile for custom strengths.</li>'}</ul></div>
+              <div class="p-4 rounded-2xl bg-blue-50/70 ring-1 ring-blue-200"><h4 class="font-bold text-blue-900 mb-2">Skills to improve</h4><ul class="list-disc pl-4 space-y-1 text-xs">${(fit.recommendedImprovements || []).map(s => `<li>${escapeHtml(s)}</li>`).join('') || '<li>Great fit across core skills!</li>'}</ul></div>
+            </div>`;
+          }).catch(() => {});
+
+          apiFetch('/api/learning/job/' + selectedJob.id).then(learn => {
+            const vids = [...(learn.learnMissingSkills || []), ...(learn.prepareForInterview || [])];
+            document.getElementById('m-learn-body').innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold text-blue-700">Required Skills: ${escapeHtml((learn.requiredSkills || []).join(', '))}</span>
+                <a href="learn.html?jobId=${selectedJob.id}" class="text-xs font-bold text-blue-600 hover:underline">Open Full Learning Centre →</a>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${vids.map(v => `
+                  <div class="rounded-2xl bg-[#f6f9ff] ring-1 ring-blue-100 overflow-hidden">
+                    <img src="${escapeHtml(v.thumbnailUrl)}" alt="${escapeHtml(v.title)}" class="w-full h-36 object-cover" />
+                    <div class="p-3">
+                      <span class="px-2 py-0.5 rounded-full bg-white text-[10px] font-bold text-blue-700">${escapeHtml(v.skill)}</span>
+                      <div class="font-bold text-xs mt-1 text-[#0f172a]">${escapeHtml(v.title)}</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(v.channelTitle)} · ${escapeHtml(v.verifiedSource)}</div>
+                      <a href="${escapeHtml(v.watchUrl)}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline">Watch on YouTube ↗</a>
+                    </div>
+                  </div>`).join('')}
+              </div>`;
+          }).catch(() => {});
+        }
+      }
+
+      function switchModalTab(name) {
+        ['overview', 'careerfit', 'learn'].forEach(t => document.getElementById('m-panel-' + t).classList.toggle('hidden', t !== name));
+        document.querySelectorAll('.m-tab-btn').forEach(btn => {
+          const active = btn.dataset.mtab === name;
+          btn.className = 'm-tab-btn px-4 py-2 rounded-full text-xs font-bold ' + (active ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-800');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadHistogram();
+        fetchAndRenderJobs();
+
+        document.getElementById('ng-search-btn')?.addEventListener('click', fetchAndRenderJobs);
+        document.getElementById('ng-apply-sidebar-btn')?.addEventListener('click', fetchAndRenderJobs);
+        document.getElementById('ng-nl-query')?.addEventListener('keydown', e => { if (e.key === 'Enter') fetchAndRenderJobs(); });
+        document.getElementById('ng-quick-loc')?.addEventListener('change', fetchAndRenderJobs);
+        document.getElementById('ng-quick-qual')?.addEventListener('change', fetchAndRenderJobs);
+        document.querySelectorAll('input[name="workMode"], input[name="empType"], .ng-sched-chk, #ng-filter-intern').forEach(el => el.addEventListener('change', fetchAndRenderJobs));
+
+        document.querySelectorAll('.ng-sample-q').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('ng-nl-query').value = btn.dataset.sample;
+            fetchAndRenderJobs();
+          });
+        });
+
+        document.getElementById('ng-reset-filters')?.addEventListener('click', () => {
+          document.getElementById('ng-nl-query').value = '';
+          document.getElementById('ng-quick-loc').value = '';
+          document.getElementById('ng-quick-qual').value = '';
+          document.getElementById('ng-sal-min').value = '';
+          document.getElementById('ng-sal-max').value = '';
+          document.getElementById('ng-filter-exp').value = '';
+          document.getElementById('ng-filter-intern').checked = false;
+          document.getElementById('ng-filter-cat').value = '';
+          document.getElementById('ng-filter-skills').value = '';
+          document.getElementById('ng-filter-company').value = '';
+          document.getElementById('ng-filter-days').value = '';
+          document.querySelectorAll('.ng-sched-chk').forEach(c => { c.checked = false; });
+          document.querySelector('input[name="workMode"][value=""]').checked = true;
+          document.querySelector('input[name="empType"][value=""]').checked = true;
+          fetchAndRenderJobs();
+        });
+
+        document.getElementById('ng-mobile-filter-toggle')?.addEventListener('click', () => {
+          document.getElementById('ng-filter-sidebar').classList.toggle('hidden');
+        });
+        document.getElementById('m-close')?.addEventListener('click', () => document.getElementById('ng-job-modal').classList.add('hidden'));
+        document.querySelectorAll('.m-tab-btn').forEach(b => b.addEventListener('click', () => switchModalTab(b.dataset.mtab)));
+
+        document.getElementById('m-apply-internal-btn')?.addEventListener('click', async () => {
+          if (!selectedJob) return;
+          if (!getToken()) { showToast('Sign in as a Student to apply!', 'info'); setTimeout(() => location.href = 'auth.html', 600); return; }
+          try {
+            await apiFetch('/api/applications/job/' + selectedJob.id, { method: 'POST', body: JSON.stringify({ coverLetter: 'Applied via New Gen Job Hub' }) });
+            showToast('Application submitted to MySQL tracker!', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+        });
+
+        document.getElementById('m-save-btn')?.addEventListener('click', () => { if (selectedJob) saveJob(selectedJob.id); });
+        document.getElementById('m-report-btn')?.addEventListener('click', async () => {
+          if (!selectedJob) return;
+          const reason = prompt('Reason for reporting this listing?', 'Suspicious or expired listing');
+          if (!reason) return;
+          await apiFetch('/api/jobs/' + selectedJob.id + '/report', { method: 'POST', body: JSON.stringify({ reason }) });
+          showToast('Report submitted to Admin moderation queue.', 'success');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

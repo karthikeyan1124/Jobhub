@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" />
+  <title>New Gen Job Hub — Admin Moderation &amp; Platform Console</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/hireloop-motion.css" />
+</head>
+<body class="bg-[#f6f9ff] text-[#0f172a] min-h-screen flex flex-col antialiased">
+  <header></header>
+
+  <main class="flex-1 w-full max-w-[1280px] mx-auto px-4 md:px-6 pt-24 pb-16 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">Admin Platform Governance</h1>
+        <p class="text-sm text-slate-600">Approve jobs, manage students &amp; employers, review reports, monitor subscriptions, and sync authorized feeds.</p>
+      </div>
+      <button id="a-sync-btn" type="button" class="hl-cta-3d px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold">Sync Permitted Job Feeds</button>
+    </div>
+
+    <div id="a-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+
+    <section class="rounded-3xl bg-white ring-1 ring-blue-100 p-5 shadow-sm space-y-4">
+      <h2 class="font-bold text-lg text-[#0f172a]">Job Moderation Queue</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead><tr class="border-b border-blue-100 text-slate-500"><th class="py-2">ID</th><th>Role &amp; Company</th><th>Source</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="a-jobs-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <section class="rounded-3xl bg-white ring-1 ring-blue-100 p-5 shadow-sm space-y-3">
+        <h2 class="font-bold text-lg text-[#0f172a]">Users &amp; Employers</h2>
+        <div id="a-users-list" class="space-y-2 text-xs"></div>
+      </section>
+      <section class="rounded-3xl bg-white ring-1 ring-blue-100 p-5 shadow-sm space-y-3">
+        <h2 class="font-bold text-lg text-[#0f172a]">Reported Listings &amp; Subscriptions</h2>
+        <div id="a-reports-list" class="space-y-2 text-xs"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer></footer>
+  <script src="js/hireloop-api.js"></script>
+  <script>
+    (function () {
+      const { apiFetch, getUser, showToast, escapeHtml } = window.NewGenApi;
+
+      async function loadAdmin() {
+        const user = getUser();
+        if (!user || String(user.role).toUpperCase() !== 'ADMIN') {
+          document.getElementById('a-stats').innerHTML = '<div class="col-span-full p-6 rounded-2xl bg-blue-50 ring-1 ring-blue-200 text-sm">Admin role required. Please sign in with an <b>ADMIN</b> account on <a class="underline font-bold" href="auth.html">Sign In</a>.</div>';
+          return;
+        }
+        try {
+          const [ov, jobs, users, reports] = await Promise.all([
+            apiFetch('/api/admin/overview'),
+            apiFetch('/api/admin/jobs'),
+            apiFetch('/api/admin/users'),
+            apiFetch('/api/admin/reports')
+          ]);
+          document.getElementById('a-stats').innerHTML = [
+            ['Total Users', ov.totalUsers],
+            ['Active Jobs', ov.activeJobs + ' / ' + ov.totalJobs],
+            ['Applications', ov.totalApplications],
+            ['Open Reports', ov.openReports]
+          ].map(([k, v]) => `<div class="p-4 rounded-2xl bg-white ring-1 ring-blue-100"><div class="text-xs text-slate-500">${k}</div><div class="text-2xl font-extrabold text-[#0f172a] mt-1">${v}</div></div>`).join('');
+
+          document.getElementById('a-jobs-body').innerHTML = jobs.map(j => `
+            <tr class="border-b border-blue-50">
+              <td class="py-2.5 font-mono">#${j.id}</td>
+              <td><b>${escapeHtml(j.title)}</b><div class="text-slate-500">${escapeHtml(j.companyName || '')}</div></td>
+              <td>${escapeHtml(j.sourceName || 'Direct')}</td>
+              <td><span class="px-2 py-0.5 rounded-full ${j.approved ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${j.approved ? 'Approved' : 'Pending'}</span></td>
+              <td class="space-x-2">
+                ${!j.approved ? `<button data-approve="${j.id}" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold">Approve</button>` : ''}
+                <button data-toggle="${j.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold">${j.active ? 'Suspend' : 'Activate'}</button>
+              </td>
+            </tr>`).join('');
+
+          document.querySelectorAll('[data-approve]').forEach(b => b.addEventListener('click', async () => {
+            await apiFetch('/api/admin/jobs/' + b.dataset.approve + '/approve', { method: 'PUT' });
+            showToast('Job approved!', 'success'); loadAdmin();
+          }));
+          document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', async () => {
+            await apiFetch('/api/admin/jobs/' + b.dataset.toggle + '/toggle-active', { method: 'PUT' });
+            showToast('Job status toggled', 'success'); loadAdmin();
+          }));
+
+          document.getElementById('a-users-list').innerHTML = users.map(u => {
+            const isEmployer = ['HR', 'EMPLOYER', 'RECRUITER'].includes(String(u.role || '').toUpperCase());
+            const isPending = String(u.accountStatus || '').toUpperCase() === 'PENDING_VERIFICATION';
+            return `
+            <div class="p-3 rounded-xl bg-[#f6f9ff] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <b>${escapeHtml(u.fullName)}</b> (${escapeHtml(u.role)})
+                ${isEmployer ? `<span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${isPending ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${escapeHtml(u.accountStatus || 'ACTIVE')}</span>` : ''}
+                <div class="text-slate-500">${escapeHtml(u.email)}</div>
+              </div>
+              <div class="flex items-center gap-2">
+                ${isEmployer && isPending ? `<button data-emp-approve="${u.id}" class="px-3 py-1 rounded-full bg-blue-600 text-white font-bold hover:bg-blue-700">Approve Employer</button>` : ''}
+                <button data-user-toggle="${u.id}" class="px-3 py-1 rounded-full ${u.enabled ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'} font-bold">${u.enabled ? 'Enabled' : 'Disabled'}</button>
+              </div>
+            </div>`;
+          }).join('');
+
+          document.querySelectorAll('[data-emp-approve]').forEach(b => b.addEventListener('click', async () => {
+            await apiFetch('/api/admin/employers/' + b.dataset.empApprove + '/approve', { method: 'PATCH' });
+            showToast('Employer approved & company verified!', 'success'); loadAdmin();
+          }));
+
+          document.querySelectorAll('[data-user-toggle]').forEach(b => b.addEventListener('click', async () => {
+            const msg = await apiFetch('/api/admin/users/' + b.dataset.userToggle + '/toggle-status', { method: 'PUT' });
+            showToast(msg, 'success'); loadAdmin();
+          }));
+
+          document.getElementById('a-reports-list').innerHTML = reports.length === 0
+            ? '<p class="text-slate-500">No job reports pending review.</p>'
+            : reports.map(r => `
+              <div class="p-3 rounded-xl bg-red-50/50 ring-1 ring-red-100 flex items-center justify-between gap-2">
+                <div><b>${escapeHtml(r.reason)}</b> · Job #${r.job?.id || ''}<div class="text-slate-500">${escapeHtml(r.reporterEmail || '')}</div></div>
+                <button data-resolve="${r.id}" class="px-3 py-1 rounded-full bg-white ring-1 ring-red-200 font-semibold">${r.status}</button>
+              </div>`).join('');
+        } catch (err) { showToast(err.message, 'error'); }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadAdmin();
+        document.getElementById('a-sync-btn')?.addEventListener('click', async () => {
+          try {
+            const res = await apiFetch('/api/admin/sync-feeds', { method: 'POST' });
+            showToast(`Feed sync finished: ${res.importedCount} imported, ${res.duplicatesSkipped} deduped`, 'success');
+            loadAdmin();
+          } catch (e) { showToast(e.message, 'error'); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

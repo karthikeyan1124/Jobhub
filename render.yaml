@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: newgen-jobhub-api
+    runtime: docker
+    rootDir: NEWGEN-jobhub
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/public/jobs
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: PAYMENT_MODE
+        value: QR_DEMO
+      - key: MERCHANT_UPI_ID
+        value: karthikeyan1152005@oksbi
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

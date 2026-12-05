@@ -1,61 +1,143 @@
 <!DOCTYPE html>
-<html class="h-full" lang="en">
-<head><link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" />
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="images/newgen-logo.svg" />
+  <title>New Gen Job Hub — Free Job Discovery &amp; Career Pro</title>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>New Gen Job Hub — Simple Pricing · Free Forever</title>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <link rel="stylesheet" href="css/hireloop-motion.css" />
 </head>
-<body class="bg-[#fcf9f8] text-[#1c1b1b] min-h-screen flex flex-col font-sans antialiased">
-  <main class="flex-1 w-full max-w-[1140px] mx-auto px-4 md:px-6 pt-28 pb-16">
-    <section class="text-center max-w-2xl mx-auto mb-12">
-      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0b1324] text-white text-xs font-semibold mb-5">
-        <span class="px-2 py-0.5 rounded-full bg-blue-600 text-[10px]">100% FREE</span>
-        <span>All Student &amp; Recruiter Tools Included</span>
+<body class="bg-[#f6f9ff] text-[#0f172a] min-h-screen flex flex-col antialiased">
+  <header></header>
+
+  <main class="flex-1 w-full max-w-[1220px] mx-auto px-4 md:px-6 pt-24 pb-16 space-y-10">
+    <section class="text-center max-w-2xl mx-auto">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0b1324] text-white text-xs font-semibold mb-4">
+        <span class="px-2 py-0.5 rounded-full bg-blue-600 text-[10px]">FAIR ACCESS</span>
+        <span>Applying for Jobs Is Always 100% Free</span>
       </span>
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-[#1c1b1b]">Simple pricing. Free forever.</h1>
-      <p class="text-base text-[#5e5e63] mt-3">Build ATS-friendly resumes, generate AI cover letters, discover matched roles, and run full-funnel recruiting pipelines with zero watermarks and no card required.</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0f172a]">Free Job Search. Optional AI Depth.</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-3">Search, CareerFit basic scores, Learn Before You Apply tutorials, and applying for vacancies are always ₹0. Upgrade only if you want deep AI career acceleration.</p>
     </section>
 
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-      <div class="hl-3d-card rounded-3xl bg-white p-8 shadow-md ring-1 ring-black/5 flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-blue-700">Student &amp; Job Seeker</span>
-          <div class="flex items-baseline gap-2 mt-3">
-            <span class="text-5xl font-bold text-[#1c1b1b]">₹0</span>
-            <span class="text-sm text-[#5e5e63]">/ forever</span>
-          </div>
-          <ul class="mt-6 space-y-3 text-sm text-[#434655]">
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span> Unlimited ATS Resume Builder &amp; PDF exports</li>
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span> AI Cover Letter Studio &amp; Redline Tuner</li>
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span> Real-Time Job Matching &amp; 1-Click Easy Apply</li>
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span> Career Roadmap &amp; Stealth Privacy Radar</li>
-          </ul>
-        </div>
-        <a href="auth.html" class="hl-cta-3d mt-8 inline-flex items-center justify-center px-6 py-3 rounded-full text-white text-sm font-semibold">Get started free →</a>
-      </div>
+    <div id="p-active-banner" class="hidden rounded-2xl bg-emerald-50 ring-1 ring-emerald-200 p-4 text-sm text-emerald-900 flex flex-wrap items-center justify-between gap-2"></div>
 
-      <div class="hl-3d-card rounded-3xl bg-white p-8 shadow-md ring-2 ring-blue-600/30 flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-sky-700">Recruiter &amp; Agency ATS</span>
-          <div class="flex items-baseline gap-2 mt-3">
-            <span class="text-5xl font-bold text-[#1c1b1b]">₹0</span>
-            <span class="text-sm text-[#5e5e63]">/ forever</span>
-          </div>
-          <ul class="mt-6 space-y-3 text-sm text-[#434655]">
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span> All 7 Recruiting Tools &amp; Real-Time Pipeline</li>
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span> AI JD Writer &amp; Batch CSV / Resume Parser</li>
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span> Client Portal, Scorecards &amp; Duplicate Guard</li>
-            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span> Live Analytics &amp; Interview Slot Scheduling</li>
-          </ul>
-        </div>
-        <a href="recruiter-home.html" class="mt-8 inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#0b1324] text-white text-sm font-semibold hover:opacity-95">Launch Recruit ATS →</a>
-      </div>
-    </section>
+    <!-- Plans Grid hydrated from GET /api/subscriptions/plans -->
+    <section id="p-plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
   </main>
+
+  <footer></footer>
   <script src="js/hireloop-api.js"></script>
+  <script>
+    (function () {
+      const { apiFetch, getToken, showToast, escapeHtml } = window.NewGenApi;
+
+      async function loadPlans() {
+        const grid = document.getElementById('p-plans-grid');
+        try {
+          const plans = await apiFetch('/api/subscriptions/plans');
+          let activePlans = ['FREE'];
+          if (getToken()) {
+            try {
+              const st = await apiFetch('/api/subscriptions/me');
+              activePlans = st.activePlans || ['FREE'];
+              if (st.isCareerPro || activePlans.length > 1) {
+                const b = document.getElementById('p-active-banner');
+                b.classList.remove('hidden');
+                b.innerHTML = `<span><b>Active Entitlements:</b> ${escapeHtml(activePlans.join(', '))}</span><span class="text-xs font-semibold">Server-verified subscription</span>`;
+              }
+            } catch {}
+          }
+
+          grid.innerHTML = (plans || []).map(p => {
+            const isFree = p.amountInr === 0;
+            const isPro = p.code === 'CAREER_PRO_MONTHLY';
+            const owned = activePlans.includes(p.code);
+            return `
+              <div class="rounded-3xl ${isPro ? 'bg-[#0b1324] text-white shadow-xl' : 'bg-white text-[#0f172a] ring-1 ring-blue-100 shadow-sm'} p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider ${isPro ? 'text-sky-300' : 'text-blue-700'}">${escapeHtml(p.billing)}</span>
+                    ${owned ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">ACTIVE</span>' : ''}
+                  </div>
+                  <h2 class="text-xl font-bold mt-2">${escapeHtml(p.name)}</h2>
+                  <div class="flex items-baseline gap-1 mt-3">
+                    <span class="text-4xl font-extrabold">₹${p.amountInr}</span>
+                    <span class="text-xs ${isPro ? 'text-slate-300' : 'text-slate-500'}">${isFree ? '/ forever' : (p.billing === 'monthly' ? '/ month' : '/ 30-day pass')}</span>
+                  </div>
+                  <p class="text-xs ${isPro ? 'text-slate-300' : 'text-slate-600'} mt-2">${escapeHtml(p.description)}</p>
+                  <ul class="mt-5 space-y-2 text-xs">
+                    ${(p.features || []).map(f => `<li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] ${isPro ? 'text-sky-400' : 'text-emerald-600'}">check_circle</span><span>${escapeHtml(f)}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <div class="mt-6">
+                  ${isFree
+                    ? '<a href="jobs.html" class="block w-full text-center py-3 rounded-full bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 transition">Start Free Job Search →</a>'
+                    : `<button type="button" data-buy-plan="${escapeHtml(p.code)}" class="w-full py-3 rounded-full ${isPro ? 'bg-blue-600 hover:bg-blue-500 text-white' : 'hl-cta-3d'} text-xs font-bold transition">${owned ? 'Active ✓' : 'Unlock via pay · ₹' + p.amountInr}</button>`}
+                </div>
+              </div>`;
+          }).join('');
+
+          grid.querySelectorAll('[data-buy-plan]').forEach(btn => {
+            btn.addEventListener('click', () => startCheckout(btn.dataset.buyPlan));
+          });
+        } catch (err) {
+          grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-red-50 text-red-700 text-sm">${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      async function startCheckout(planCode) {
+        if (!getToken()) {
+          showToast('Please sign in first to purchase or activate a plan.', 'info');
+          setTimeout(() => location.href = 'auth.html', 650);
+          return;
+        }
+        try {
+          const order = await apiFetch('/api/subscriptions/create-order', {
+            method: 'POST',
+            body: JSON.stringify({ planCode })
+          });
+          if (!order.gatewayConfigured) {
+            showToast(order.message || 'Razorpay server keys not configured yet. Paid features stay locked until verified.', 'info');
+            return;
+          }
+          if (typeof Razorpay === 'undefined') {
+            showToast('Razorpay SDK unavailable offline.', 'error');
+            return;
+          }
+          const rzp = new Razorpay({
+            key: order.keyId,
+            amount: order.amountPaise,
+            currency: order.currency,
+            name: 'New Gen Job Hub',
+            description: order.planName,
+            order_id: order.orderId,
+            handler: async function (response) {
+              try {
+                await apiFetch('/api/subscriptions/verify', {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    razorpayOrderId: response.razorpay_order_id,
+                    razorpayPaymentId: response.razorpay_payment_id,
+                    razorpaySignature: response.razorpay_signature
+                  })
+                });
+                showToast('Payment verified & plan activated!', 'success');
+                loadPlans();
+              } catch (err) {
+                showToast('Verification failed: ' + err.message, 'error');
+              }
+            }
+          });
+          rzp.open();
+        } catch (err) { showToast(err.message, 'error'); }
+      }
+
+      document.addEventListener('DOMContentLoaded', loadPlans);
+    })();
+  </script>
 </body>
 </html>

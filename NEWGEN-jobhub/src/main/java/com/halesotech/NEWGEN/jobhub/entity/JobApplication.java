@@ -29,6 +29,7 @@ public class JobApplication {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "student_id", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "password", "authorities"})
     private User student;
 
     @Enumerated(EnumType.STRING)
@@ -37,6 +38,9 @@ public class JobApplication {
 
     private String coverLetter;
     private String resumeUrl; // Snapshot of the resume at the time of application
+
+    @Column(name = "employer_notes", columnDefinition = "TEXT")
+    private String employerNotes;
 
     @Column(name = "applied_at", updatable = false)
     private LocalDateTime appliedAt;
@@ -52,6 +56,8 @@ public class JobApplication {
     public enum ApplicationStatus {
         APPLIED,
         SHORTLISTED,
+        INTERVIEW,
+        OFFERED,
         REJECTED
     }
 

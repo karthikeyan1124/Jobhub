@@ -1,7 +1,7 @@
 # HireLoop Publishing & 1 Lakh (100,000) Concurrent Users Architecture Plan
 
 ## 1. What Is Already Built in This Repo
-- **Java 21 Virtual Threads (`spring.threads.virtual.enabled=true`)**: Replaces fixed 200-thread blocking pools so each node handles thousands of concurrent HTTP & SSE connections with minimal RAM.
+- **Java 25 Virtual Threads (`spring.threads.virtual.enabled=true`)**: Replaces fixed 200-thread blocking pools so each node handles thousands of concurrent HTTP & SSE connections with minimal RAM.
 - **Non-Blocking Async SSE (`RealtimeEventService`)**: Broadcasts updates off request threads via `Executors.newVirtualThreadPerTaskExecutor()`.
 - **HTTP GZIP Compression & HTTP/2 + Cache Headers**: Minimizes payload size and repeats.
 - **Indexed JPA Entities**: Composite indexes on `user_accounts(email, slug, role, match_score)`, `job_listings(status, match_score)`, and `application_records(candidate_email, updated_at, stage)`.
@@ -28,7 +28,7 @@
 ### Capacity Math (Realistic Sizing)
 1. **Static Offloading**: Serving `*.html` and `/js/hireloop-api.js` from Netlify/Cloudflare CDN removes ~85–90% of bandwidth and requests from Spring Boot.
 2. **Spring Boot API Tier**:
-   - With Java 21 virtual threads, a single `2 vCPU / 4 GB` container comfortably handles **5,000–10,000 concurrent keep-alive SSE/API connections**.
+   - With Java 25 virtual threads, a single `2 vCPU / 4 GB` container comfortably handles **5,000–10,000 concurrent keep-alive SSE/API connections**.
    - To absorb **100,000 concurrent users** (assuming ~15–20% active simultaneous API/SSE connections + burst headroom), run **6–12 autoscaled Spring Boot containers** behind an HTTP/2 Load Balancer.
 3. **Database Tier (Replace Embedded H2 in Production)**:
    - H2 file mode is single-node only; for 1 lakh users, run **Managed PostgreSQL** (`SPRING_PROFILES_ACTIVE=prod`) with **PgBouncer** transaction pooling + **1–2 Read Replicas** for `GET /api/jobs` and `GET /api/recruiter/candidates`.

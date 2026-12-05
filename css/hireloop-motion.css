@@ -5,7 +5,9 @@
 [data-hl-theme="cobalt"] {
   --hl-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --hl-bg: #f6f9ff;
+  --hl-surface: #ffffff;
   --hl-ink: #0f172a;
+  --hl-muted: #475569;
   --hl-accent: #2563eb;
   --hl-accent-deep: #004ac6;
   --hl-sky: #0ea5e9;
@@ -15,6 +17,10 @@
   --hl-glow-2: rgba(56, 189, 248, 0.28);
   --hl-glow-3: rgba(14, 165, 233, 0.20);
   --hl-coral: #2563eb;
+  --ng-pastel-lavender: #eef2ff;
+  --ng-pastel-blue: #e0f2fe;
+  --ng-pastel-green: #dcfce7;
+  --ng-pastel-pink: #f0f9ff;
 }
 
 [data-hl-theme="ocean"] {
@@ -456,6 +462,64 @@ button:hover .hl-useanim-download .hl-dl-tray,
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* Marketplace Cards, Cobalt Promo Gradient, Mobile Bottom Nav & Scrollbar */
+.ng-card-lavender { background: #eff6ff; border: 1px solid #dbeafe; }
+.ng-card-blue     { background: #e0f2fe; border: 1px solid #bae6fd; }
+.ng-card-green    { background: #ecfdf5; border: 1px solid #a7f3d0; }
+.ng-card-pink     { background: #f8fafc; border: 1px solid #cbd5e1; }
+.ng-card-amber    { background: #eff6ff; border: 1px solid #bfdbfe; }
+
+.ng-job-card {
+  border-radius: 1.5rem;
+  transition: transform 0.24s var(--hl-ease), box-shadow 0.24s var(--hl-ease);
+}
+.ng-job-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 36px -14px rgba(37, 99, 235, 0.22);
+}
+
+.ng-promo-card {
+  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.35), transparent 55%),
+              linear-gradient(135deg, #0b1324 0%, #004ac6 55%, #2563eb 100%);
+  border-radius: 1.5rem;
+  color: #ffffff;
+}
+
+.ng-gradient-text {
+  background: linear-gradient(135deg, #004ac6 0%, #2563eb 55%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ng-btn-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #004ac6 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -8px rgba(37, 99, 235, 0.45);
+}
+.ng-btn-gradient:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.ng-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid #dbeafe;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-width: 767px) {
+  body.hl-unified-body {
+    padding-bottom: 4.5rem;
   }
 }
 

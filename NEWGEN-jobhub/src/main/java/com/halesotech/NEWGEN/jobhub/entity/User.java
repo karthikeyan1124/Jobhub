@@ -44,6 +44,10 @@ public class User implements UserDetails {
     @Builder.Default
     private boolean enabled = true;
 
+    @Builder.Default
+    @Column(name = "account_status", nullable = false, length = 40)
+    private String accountStatus = "ACTIVE";
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
@@ -56,7 +60,18 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(role.name()));
+        if (role == Role.HR) {
+            return List.of(
+                    new SimpleGrantedAuthority("HR"),
+                    new SimpleGrantedAuthority("EMPLOYER"),
+                    new SimpleGrantedAuthority("ROLE_HR"),
+                    new SimpleGrantedAuthority("ROLE_EMPLOYER")
+            );
+        }
+        return List.of(
+                new SimpleGrantedAuthority(role.name()),
+                new SimpleGrantedAuthority("ROLE_" + role.name())
+        );
     }
 
     @Override

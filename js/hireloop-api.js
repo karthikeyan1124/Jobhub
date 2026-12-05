@@ -8,7 +8,9 @@
 
   function getApiBase() {
     if (window.HIRELOOP_API_BASE) return window.HIRELOOP_API_BASE;
-    if (location.protocol === 'file:') return 'http://localhost:8080';
+    if (location.protocol === 'file:' || ['5500', '5501'].includes(location.port)) {
+      return 'http://localhost:8080';
+    }
     return '';
   }
 
@@ -84,7 +86,7 @@
       data = text;
     }
     if (!res.ok) {
-      const msg = (data && data.error) ? data.error : ('Request failed (' + res.status + ')');
+      const msg = (data && (data.message || data.error)) ? (data.message || data.error) : ('Request failed (' + res.status + ')');
       throw new Error(msg);
     }
     const method = (options.method || 'GET').toUpperCase();
@@ -123,25 +125,81 @@
     return p.toLowerCase();
   }
 
+  function normRole(role) {
+    const r = String(role || '').toUpperCase();
+    if (r === 'HR' || r === 'RECRUITER' || r === 'EMPLOYER') return 'EMPLOYER';
+    if (r === 'ADMIN') return 'ADMIN';
+    if (r === 'STUDENT' || r === 'CANDIDATE') return 'STUDENT';
+    return '';
+  }
+
+  const STUDENT_PAGES = ['jobs.html', 'easy-apply.html', 'applications.html', 'learn.html', 'resume-builder.html', 'ai-tuner.html', 'cover-letter.html', 'roadmap.html', 'profile.html', 'settings.html'];
+  const EMPLOYER_PAGES = ['recruiter-home.html', 'recruiter.html', 'post-job.html', 'sourcing.html', 'dossier.html'];
+  const ADMIN_PAGES = ['admin.html'];
+  const BLOCKED_EMPLOYER_DOMAINS = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'rediffmail.com'];
+
+  function enforceRoleGuard() {
+    const page = currentPage() || 'index.html';
+    const token = getToken();
+    const user = getUser();
+    const role = user ? normRole(user.role) : '';
+
+    if (!token || !user) {
+      if (STUDENT_PAGES.includes(page) || EMPLOYER_PAGES.includes(page) || ADMIN_PAGES.includes(page)) {
+        location.replace('auth.html?redirect=' + encodeURIComponent(page + location.search));
+        return false;
+      }
+      return true;
+    }
+
+    if (role === 'STUDENT' && (EMPLOYER_PAGES.includes(page) || ADMIN_PAGES.includes(page))) {
+      location.replace('jobs.html');
+      return false;
+    }
+    if (role === 'EMPLOYER' && (STUDENT_PAGES.includes(page) || ADMIN_PAGES.includes(page))) {
+      location.replace('recruiter.html');
+      return false;
+    }
+    if (role === 'ADMIN' && (STUDENT_PAGES.includes(page) || EMPLOYER_PAGES.includes(page))) {
+      location.replace('admin.html');
+      return false;
+    }
+    return true;
+  }
+
   function hydrateHeaderSession() {
     const user = getUser();
     const signInLinks = document.querySelectorAll('a[data-path="sign-in"], a[data-path="get-started"]');
     if (user && signInLinks.length > 0) {
+      const r = normRole(user.role);
       signInLinks.forEach((el) => {
         if (el.getAttribute('data-path') === 'sign-in') {
           el.textContent = user.fullName || user.email;
-          el.href = user.role === 'RECRUITER' ? 'recruiter.html' : 'profile.html';
+          el.href = r === 'ADMIN' ? 'admin.html' : (r === 'EMPLOYER' ? 'recruiter.html' : 'profile.html');
         } else if (el.getAttribute('data-path') === 'get-started') {
           el.textContent = 'Sign Out';
           el.href = '#';
           el.addEventListener('click', (e) => {
             e.preventDefault();
             clearSession();
-            showToast('Signed out');
+            showToast('Signed out cleanly');
             setTimeout(() => location.href = 'auth.html', 400);
           });
         }
       });
+    }
+    const adminLink = document.getElementById('ng-admin-nav-link');
+    if (adminLink && user && normRole(user.role) === 'ADMIN') {
+      adminLink.classList.remove('hidden');
+    }
+    if (user && getToken()) {
+      apiFetch('/api/notifications/unread-count').then((res) => {
+        const badge = document.getElementById('ng-notif-badge');
+        if (badge && res && typeof res.count === 'number' && res.count > 0) {
+          badge.textContent = res.count > 9 ? '9+' : String(res.count);
+          badge.classList.remove('hidden');
+        }
+      }).catch(() => {});
     }
   }
 
@@ -150,11 +208,18 @@
     const form = document.getElementById('authForm');
     if (!form) return;
 
-    const urlRole = new URLSearchParams(location.search).get('role');
+    const searchParams = new URLSearchParams(location.search);
+    const urlRole = searchParams.get('role');
     if (urlRole && urlRole.toLowerCase() === 'recruiter') {
       const recBtn = document.getElementById('roleRecruiter');
       if (recBtn) recBtn.click();
     }
+    const urlMode = searchParams.get('mode');
+    if (urlMode && urlMode.toLowerCase() === 'signup') {
+      setTimeout(() => document.getElementById('tabSignUp')?.click(), 30);
+    }
+    const rawRedirect = searchParams.get('redirect') || '';
+    const safeRedirect = /^[a-zA-Z0-9_-]+\.html(\?[a-zA-Z0-9_=&%-]*)?$/.test(rawRedirect) ? rawRedirect : '';
 
     // Intercept form submission in capture phase to execute real API call
     form.addEventListener('submit', async (e) => {
@@ -164,10 +229,22 @@
       const email = (document.getElementById('emailInput')?.value || '').trim();
       const password = document.getElementById('passwordInput')?.value || '';
       const fullName = (document.getElementById('fullNameInput')?.value || '').trim();
-      const isSignup = typeof window.currentAuthMode !== 'undefined'
-        ? window.currentAuthMode === 'signup'
-        : !document.getElementById('fieldFullNameContainer')?.classList.contains('hidden');
-      const role = (typeof window.currentRole !== 'undefined' ? window.currentRole : 'candidate').toUpperCase();
+      const fullNameWrap = document.getElementById('fieldFullNameContainer');
+      const fullNameLegacy = document.getElementById('fieldFullName');
+      const isSignup = fullNameWrap
+        ? fullNameWrap.classList.contains('opacity-100')
+        : (fullNameLegacy ? !fullNameLegacy.classList.contains('hidden') : false);
+      const isRecruiterRole = document.getElementById('roleRecruiter')?.className.includes('ring-primary-container')
+        || (document.getElementById('btnText')?.textContent || '').toLowerCase().includes('hiring');
+      const role = isRecruiterRole ? 'HR' : 'STUDENT';
+
+      if (isSignup && isRecruiterRole) {
+        const domain = email.includes('@') ? email.split('@')[1].toLowerCase() : '';
+        if (!domain || BLOCKED_EMPLOYER_DOMAINS.includes(domain)) {
+          showToast('Employers must use an official Google Workspace corporate email (@gmail, @yahoo, @outlook, @hotmail, @rediffmail are blocked).', 'error');
+          return;
+        }
+      }
 
       const btn = document.getElementById('submitAuthBtn');
       const origHtml = btn ? btn.innerHTML : '';
@@ -180,6 +257,15 @@
         const endpoint = isSignup ? '/api/auth/register' : '/api/auth/login';
         const payload = isSignup ? { fullName, email, password, role } : { email, password };
         const data = await apiFetch(endpoint, { method: 'POST', body: JSON.stringify(payload) });
+        const userRole = normRole(data?.user?.role);
+        if (!isSignup) {
+          if (isRecruiterRole && userRole === 'STUDENT') {
+            throw new Error('This is a Student account. Please switch to the Student tab to sign in.');
+          }
+          if (!isRecruiterRole && userRole === 'EMPLOYER') {
+            throw new Error('This is an Employer account. Please switch to the Employer tab to sign in.');
+          }
+        }
         setSession(data.token, data.user);
         showToast('Welcome, ' + (data.user.fullName || email) + '!', 'success');
         if (btn) {
@@ -191,35 +277,117 @@
           btn.classList.remove('hl-btn-trace', 'hl-cta-3d');
           btn.classList.add('bg-emerald-600');
         }
-        const dest = data.user.role === 'RECRUITER' ? 'recruiter-home.html' : 'jobs.html';
+        const dest = userRole === 'ADMIN' ? 'admin.html'
+          : (userRole === 'EMPLOYER' ? 'recruiter.html' : (safeRedirect || 'jobs.html'));
         setTimeout(() => { location.href = dest; }, 650);
       } catch (err) {
-        // Fallback if opened purely statically without backend
-        if (err.message.includes('Failed to fetch')) {
-          const fallbackUser = { fullName: fullName || email.split('@')[0] || 'Alex Chen', email, role };
-          setSession('static-demo-token', fallbackUser);
-          showToast('Signed in (offline demo mode)', 'success');
-          setTimeout(() => { location.href = role === 'RECRUITER' ? 'recruiter-home.html' : 'jobs.html'; }, 500);
-          return;
-        }
-        showToast(err.message, 'error');
+        showToast(err.message || 'Unable to connect to authentication server.', 'error');
         if (btn) {
           btn.disabled = false;
           btn.innerHTML = origHtml;
         }
       }
     }, true);
+
+    // Wire Forgot Password link on auth.html
+    const forgotLink = document.getElementById('forgotPasswordLink');
+    if (forgotLink) {
+      forgotLink.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        let modal = document.getElementById('ng-forgot-modal');
+        if (modal) modal.remove();
+        modal = document.createElement('div');
+        modal.id = 'ng-forgot-modal';
+        modal.className = 'fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4';
+        modal.innerHTML = `
+          <div class="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-blue-100 text-[#0f172a] relative space-y-4">
+            <button type="button" id="ng-fp-close" class="absolute right-4 top-4 w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+            <h3 class="text-lg font-extrabold text-[#0f172a]">Reset Your Password</h3>
+            <p class="text-xs text-slate-600">Enter your registered email address. If an account exists, we will send password reset instructions.</p>
+            <form id="ng-fp-form" class="space-y-3">
+              <input id="ng-fp-email" type="email" required placeholder="you@example.com" value="${escapeHtml((document.getElementById('emailInput')?.value || '').trim())}"
+                class="w-full px-3.5 py-2.5 rounded-xl ring-1 ring-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+              <div id="ng-fp-msg" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
+              <button type="submit" id="ng-fp-submit" class="hl-cta-3d w-full py-2.5 rounded-full text-sm font-bold">Send Reset Link</button>
+            </form>
+          </div>`;
+        document.body.appendChild(modal);
+        document.getElementById('ng-fp-close')?.addEventListener('click', () => modal.remove());
+        document.getElementById('ng-fp-form')?.addEventListener('submit', async (e2) => {
+          e2.preventDefault();
+          const fpEmail = (document.getElementById('ng-fp-email')?.value || '').trim();
+          const msgBox = document.getElementById('ng-fp-msg');
+          const subBtn = document.getElementById('ng-fp-submit');
+          if (subBtn) subBtn.disabled = true;
+          try {
+            const res = await apiFetch('/api/auth/forgot-password', {
+              method: 'POST',
+              body: JSON.stringify({ email: fpEmail })
+            });
+            msgBox.className = 'rounded-xl p-3 text-xs font-semibold bg-emerald-50 text-emerald-800';
+            msgBox.textContent = res.message || 'If an account with that email exists, password reset instructions have been sent.';
+          } catch (err) {
+            msgBox.className = 'rounded-xl p-3 text-xs font-semibold bg-red-50 text-red-700';
+            msgBox.textContent = err.message;
+          } finally {
+            if (subBtn) subBtn.disabled = false;
+          }
+        });
+      });
+    }
+
+    // Wire Google Workspace button on auth.html for Employer verification
+    const googleBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === 'Google');
+    if (googleBtn) {
+      googleBtn.addEventListener('click', async () => {
+        const isRecruiterRole = document.getElementById('roleRecruiter')?.className.includes('ring-primary-container')
+          || (document.getElementById('btnText')?.textContent || '').toLowerCase().includes('hiring');
+        if (!isRecruiterRole) {
+          showToast('Enter your Student email & password or click Demo Student to sign in.', 'info');
+          return;
+        }
+        const corpEmail = prompt('Enter your official Google Workspace corporate email (e.g., hr@yourcompany.com):');
+        if (!corpEmail) return;
+        const domain = corpEmail.includes('@') ? corpEmail.split('@')[1].trim().toLowerCase() : '';
+        if (!domain || BLOCKED_EMPLOYER_DOMAINS.includes(domain)) {
+          showToast('Rejected: Personal domains (@gmail, @yahoo, @outlook, @hotmail, @rediffmail) are blocked for Employers.', 'error');
+          return;
+        }
+        const companyName = prompt('Company Name:', domain.split('.')[0].toUpperCase()) || domain;
+        try {
+          const data = await apiFetch('/api/auth/google-employer', {
+            method: 'POST',
+            body: JSON.stringify({
+              email: corpEmail.trim(),
+              fullName: corpEmail.split('@')[0],
+              companyName,
+              hostedDomain: domain,
+              emailVerified: true
+            })
+          });
+          setSession(data.token, data.user);
+          showToast('Corporate Google Workspace verified! Account status: ' + (data.user.accountStatus || 'PENDING_VERIFICATION'), 'success');
+          setTimeout(() => { location.href = 'recruiter.html'; }, 700);
+        } catch (err) {
+          showToast(err.message || 'Google Workspace verification failed.', 'error');
+        }
+      });
+    }
   }
 
   // 2. JOBS & EASY APPLY (jobs.html / easy-apply.html)
   async function initJobsPage() {
+    if (document.getElementById('ng-smart-marketplace')) return;
     let jobs = [];
     let activeJobId = 1;
 
     try {
-      jobs = await apiFetch('/api/jobs');
+      const resp = await apiFetch('/api/jobs?size=20');
+      jobs = Array.isArray(resp) ? resp : (resp?.content || []);
     } catch {
-      jobs = JSON.parse(localStorage.getItem(LOCAL_JOBS_KEY) || '[]');
+      jobs = [];
     }
 
     if (jobs.length > 0) {
@@ -349,10 +517,12 @@
 
   // 3. APPLICATION TRACKER (applications.html)
   async function initApplicationsPage() {
+    if (document.getElementById('ng-applications-workspace')) return;
     const listContainer = document.getElementById('applicationListContainer');
     let apps = [];
     try {
-      apps = await apiFetch('/api/applications');
+      const resp = await apiFetch('/api/applications/my-applications');
+      apps = Array.isArray(resp) ? resp : [];
     } catch {
       apps = JSON.parse(localStorage.getItem(LOCAL_APPS_KEY) || '[]');
     }
@@ -494,17 +664,21 @@
 
   // 5. AI TUNER (ai-tuner.html)
   function initAiTunerPage() {
+    if (document.getElementById('ng-ai-tuner-app')) return;
     const syncBtn = document.getElementById('syncProfileBtn');
     const applyAllBtn = document.getElementById('applyAllBtn');
     const pdfBtn = document.getElementById('downloadPdfBtn');
 
     const syncFixes = async (fixesCount) => {
       try {
-        const res = await apiFetch('/api/resume/apply-tuner', {
+        const res = await apiFetch('/api/ai/resume-analyze', {
           method: 'POST',
-          body: JSON.stringify({ fixesCount })
+          body: JSON.stringify({
+            resumeText: document.body.innerText.slice(0, 2000),
+            targetRole: 'Graduate Associate'
+          })
         });
-        showToast(`Master Resume synced! ATS Score boosted to ${res.atsScore}%`, 'success');
+        showToast(`ATS Score evaluated: ${res.atsScore}%`, 'success');
       } catch {
         showToast('Changes applied to local master profile', 'success');
       }
@@ -833,25 +1007,46 @@
 
   // 7. POST JOB (post-job.html)
   function initPostJobPage() {
-    const titleInput = document.getElementById('job-title-input');
-    const descInput = document.querySelector('textarea');
+    const user = getUser();
     const publishBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Publish Role'));
     const draftBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Save Draft'));
+    if (user && String(user.accountStatus || '').toUpperCase() === 'PENDING_VERIFICATION') {
+      const main = document.querySelector('main');
+      if (main && !document.getElementById('ng-pending-employer-banner')) {
+        const banner = document.createElement('div');
+        banner.id = 'ng-pending-employer-banner';
+        banner.className = 'mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-sm font-semibold';
+        banner.textContent = 'Your Employer account is PENDING_VERIFICATION. An Admin must approve your company in the Admin Console before you can post jobs.';
+        main.prepend(banner);
+      }
+      if (publishBtn) { publishBtn.disabled = true; publishBtn.classList.add('opacity-50', 'cursor-not-allowed'); }
+      if (draftBtn) { draftBtn.disabled = true; draftBtn.classList.add('opacity-50', 'cursor-not-allowed'); }
+    }
+    if (document.getElementById('ng-post-job-form')) return;
+    const titleInput = document.getElementById('job-title-input');
+    const descInput = document.querySelector('textarea');
 
     const submitJob = async (status) => {
-      const title = (titleInput?.value || '').trim() || 'Senior Full-Stack Engineer';
-      const description = (descInput?.value || '').trim() || 'Build high-velocity web systems with Spring Boot and modern frontend tooling.';
-      const company = prompt('Company name for this requisition:', 'Acme Corp') || 'Acme Corp';
-      const salaryRange = prompt('Compensation range:', '$185k - $245k') || '$185k - $245k';
+      const title = (titleInput?.value || '').trim() || 'Junior Analyst';
+      const description = (descInput?.value || '').trim() || 'Collaborate across cross-functional deliverables.';
+      const companyName = prompt('Company name:', 'TechNova India') || 'TechNova India';
+      const salary = prompt('Monthly salary (INR):', '₹28,000/month') || '₹28,000/month';
 
       try {
         const created = await apiFetch('/api/jobs', {
           method: 'POST',
-          body: JSON.stringify({ title, company, description, salaryRange, status, skills: 'Java,Spring Boot,TypeScript,PostgreSQL' })
+          body: JSON.stringify({
+            title, companyName, description, salary,
+            location: 'Bengaluru, Karnataka',
+            jobType: 'Full-time',
+            workMode: 'Hybrid',
+            qualification: 'Any Graduate',
+            skillsRequired: 'Excel, SQL, Communication'
+          })
         });
-        showToast(`${status === 'DRAFT' ? 'Draft saved' : 'Role published'}: ${created.title} @ ${created.company}`, 'success');
+        showToast(`Role submitted for approval: ${created.title} @ ${created.companyName}`, 'success');
         if (status === 'OPEN') {
-          setTimeout(() => { location.href = 'jobs.html'; }, 900);
+          setTimeout(() => { location.href = 'recruiter.html'; }, 900);
         }
       } catch (err) {
         showToast(err.message, 'error');
@@ -1886,65 +2081,314 @@
     }[s]));
   }
 
+  const I18N_KEY = 'newgen_lang';
+  const I18N_MAP = {
+    en: {
+      'Home': 'Home', 'Browse Jobs': 'Browse Jobs', 'Jobs': 'Jobs', 'Learn Centre': 'Learn Centre',
+      'Career Tools': 'Career Tools', 'Saved & Applied': 'Saved & Applied', 'Career Pro': 'Career Pro',
+      'Help': 'Help', 'For Employers': 'For Employers', 'Sign in': 'Sign in', 'Get started': 'Get started',
+      'Overview': 'Overview', 'Pipeline': 'Pipeline', 'Sourcing': 'Sourcing', 'Dossiers': 'Dossiers', 'Post Role': 'Post Role',
+      'Post a Job': 'Post a Job', 'Admin Console': 'Admin Console', 'Sign Out': 'Sign Out'
+    },
+    ta: {
+      'Home': 'முகப்பு', 'Browse Jobs': 'வேலைகள்', 'Jobs': 'வேலைகள்', 'Learn Centre': 'கற்றல் மையம்',
+      'Career Tools': 'தொழில் கருவிகள்', 'Saved & Applied': 'விண்ணப்பங்கள்', 'Career Pro': 'கேரியர் ப்ரோ',
+      'Help': 'உதவி', 'For Employers': 'நிறுவனங்களுக்கு', 'Sign in': 'உள்நுழை', 'Get started': 'தொடங்கு',
+      'Overview': 'மேலோட்டம்', 'Pipeline': 'வழிமுறை', 'Sourcing': 'தேடல்', 'Dossiers': 'சுயவிவரம்', 'Post Role': 'வேலை பதிவிடு',
+      'Post a Job': 'வேலை பதிவிடு', 'Admin Console': 'நிர்வாகம்', 'Sign Out': 'வெளியேறு', 'Roadmap': 'வழிகாட்டி', 'Profile': 'சுயவிவரம்'
+    },
+    hi: {
+      'Home': 'होम', 'Browse Jobs': 'नौकरियां खोजें', 'Jobs': 'नौकरियां', 'Learn Centre': 'लर्न सेंटर',
+      'Career Tools': 'करियर टूल्स', 'Saved & Applied': 'आवेदन', 'Career Pro': 'करियर प्रो',
+      'Help': 'मदद', 'For Employers': 'नियोक्ताओं के लिए', 'Sign in': 'साइन इन', 'Get started': 'शुरू करें',
+      'Overview': 'ओवरव्यू', 'Pipeline': 'पाइपलाइन', 'Sourcing': 'सोर्सिंग', 'Dossiers': 'डोजियर', 'Post Role': 'नौकरी पोस्ट करें',
+      'Post a Job': 'नौकरी पोस्ट करें', 'Admin Console': 'एडमिन', 'Sign Out': 'लॉग आउट', 'Roadmap': 'रोडमैप', 'Profile': 'प्रोफ़ाइल'
+    }
+  };
+
+  const STATIC_UI_PHRASES = {
+    ta: {
+      'Filters': 'வடிகட்டிகள்', 'Reset all': 'அனைத்தையும் மீட்டமை', 'Work schedule': 'வேலை அட்டவணை',
+      'Full-time': 'முழு நேரம்', 'Part-time': 'பகுதி நேரம்', 'Internship': 'பயிற்சி (Internship)',
+      'Project work': 'திட்டப் பணி', 'Salary range': 'சம்பள வரம்பு', 'Employment type': 'வேலை வகை',
+      'All types': 'அனைத்து வகைகளும்', 'Full-day': 'முழு நாள்', 'Flexible schedule': 'நெகிழ்வான நேரம்', 'Shift work': 'ஷிப்ட் பணி',
+      'Work style': 'வேலை முறை', 'All styles': 'அனைத்து முறைகளும்', 'Office': 'அலுவலகம்', 'Hybrid': 'கலப்பு (Hybrid)', 'Remote': 'தொலைநிலை (Remote)',
+      'Qualification & Skills': 'கல்வி & திறன்கள்', 'Any Qualification': 'எந்தக் கல்வித் தகுதியும்', 'Any Graduate': 'எந்தப் பட்டதாரியும்',
+      'Any Experience': 'எந்த அனுபவமும்', 'Fresher (0 yrs)': 'புதியவர் (0 ஆண்டு)', '0 - 1 year': '0 - 1 ஆண்டு', 'Up to 3 years': '3 ஆண்டுகள் வரை',
+      'All Categories': 'அனைத்து பிரிவுகளும்', 'Finance & Accounting': 'நிதி & கணக்கியல்', 'Software & IT': 'மென்பொருள் & IT',
+      'Operations & Management': 'செயல்பாடு & மேலாண்மை', 'Data & Analytics': 'தரவு & பகுப்பாய்வு', 'Design & Creative': 'வடிவமைப்பு & படைப்பாற்றல்',
+      'Customer Support': 'வாடிக்கையாளர் சேவை', 'Marketing & Content': 'சந்தைப்படுத்தல் & உள்ளடக்கம்', 'HR & Operations': 'HR & செயல்பாடுகள்',
+      'Posted: Any time': 'பதிவிட்டது: எப்போதும்', 'Last 7 days': 'கடந்த 7 நாட்கள்', 'Last 14 days': 'கடந்த 14 நாட்கள்', 'Last 30 days': 'கடந்த 30 நாட்கள்',
+      'Apply Filters': 'வடிகட்டிகளைப் பயன்படுத்து', 'Search': 'தேடு', 'All India': 'அனைத்து இந்தியா',
+      'Chennai': 'சென்னை', 'Coimbatore': 'கோயம்புத்தூர்', 'Madurai': 'மதுரை', 'Trichy': 'திருச்சி',
+      'Salem': 'சேலம்', 'Hosur': 'ஓசூர்', 'Bengaluru': 'பெங்களூரு', 'Hyderabad': 'ஹைதராபாத்', 'Mumbai': 'மும்பை', 'Pune': 'பூனே',
+      'Remote / WFH': 'தொலைநிலை / WFH',
+      'B.Com fresher Chennai': 'B.Com புதியவர் சென்னை', 'WFH no experience': 'அனுபவமற்ற WFH',
+      'BBA ₹20,000 salary': 'BBA ₹20,000 சம்பளம்', 'Part-time college': 'கல்லூரி பகுதி நேரம்', 'Paid BCA intern': 'சம்பள BCA பயிற்சி',
+      'Loading roles...': 'வேலைகள் ஏற்றப்படுகின்றன...', 'Searching verified Indian vacancies...': 'சரிபார்க்கப்பட்ட வேலைகள் தேடப்படுகின்றன...',
+      'No matching roles found': 'பொருத்தமான வேலைகள் இல்லை', 'Click Reset all filters or try another query.': 'வடிகட்டிகளை மீட்டமைத்து மீண்டும் தேடுங்கள்.',
+      'Error loading roles.': 'வேலைகளை ஏற்றுவதில் பிழை.',
+      'Find your dream job': 'உங்கள் கனவு வேலையைக் கண்டறியுங்கள்',
+      'Get hired faster with Career Pro AI & boost your visibility to verified Indian employers!': 'Career Pro AI மூலம் விரைவாக வேலை பெறுங்கள் & சரிபார்க்கப்பட்ட நிறுவனங்களுக்குத் தெரியுங்கள்!',
+      'Get PRO for ₹99 per month': 'மாதம் ₹99-க்கு PRO பெறுங்கள்',
+      'Verified Employer': 'சரிபார்க்கப்பட்ட நிறுவனம்', 'Direct Employer': 'நேரடி நிறுவனம்', 'Direct': 'நேரடி',
+      'Overview & Apply': 'மேலோட்டம் & விண்ணப்பி', 'CareerFit AI Breakdown': 'CareerFit AI பகுப்பாய்வு', 'Learn Before You Apply': 'விண்ணப்பிக்கும் முன் கற்க',
+      'Sign in to unlock CareerFit AI & Learning Videos →': 'CareerFit AI & கற்றல் வீடியோக்களைத் திறக்க உள்நுழையவும் →',
+      'Loading Role Explainer...': 'பதவி விளக்கம் ஏற்றப்படுகிறது...', 'Apply Now': 'உடனே விண்ணப்பி', 'Apply now': 'உடனே விண்ணப்பி',
+      'External Apply Link ↗': 'வெளிப்புற விண்ணப்ப இணைப்பு ↗', 'Save Job': 'வேலையைச் சேமி', 'Report Listing': 'புகார் செய்',
+      'Evaluating CareerFit...': 'CareerFit மதிப்பிடப்படுகிறது...', 'Loading educational videos...': 'கற்றல் வீடியோக்கள் ஏற்றப்படுகின்றன...',
+      'CareerFit': 'பொருத்த மதிப்பெண்', 'CareerFit Match': 'CareerFit பொருத்தம்',
+      'Degree': 'பட்டம்', 'Skills': 'திறன்கள்', 'Experience': 'அனுபவம்', 'Location': 'இடம்',
+      'Your strengths': 'உங்கள் பலங்கள்', 'Skills to improve': 'மேம்படுத்த வேண்டிய திறன்கள்',
+      'Open Full Learning Centre →': 'முழு கற்றல் மையத்தைத் திற →', 'Watch on YouTube ↗': 'YouTube-ல் பார் ↗',
+      'View Details': 'விவரம் பார்', 'Mark Completed': 'முடிந்தது எனக் குறி',
+      'Unlock Video via UPI — ₹1': 'UPI மூலம் திற — ₹1', 'Apply to Job First': 'முதலில் வேலைக்கு விண்ணப்பி',
+      'B.Com fresher jobs in Chennai, Work-from-home without experience...': 'சென்னையில் B.Com வேலைகள், அனுபவமற்ற WFH...',
+      'Skills: Tally, GST, Excel, Java': 'திறன்கள்: Tally, GST, Excel, Java', 'Company name': 'நிறுவனத்தின் பெயர்',
+      'Notifications': 'அறிவிப்புகள்', 'Mark all read': 'அனைத்தையும் படித்ததாகக் குறி',
+      'Sign in to view live job & application alerts.': 'நேரடி வேலை அறிவிப்புகளைக் காண உள்நுழையவும்.',
+      'Qualification': 'கல்வித் தகுதி', 'Salary range': 'சம்பள வரம்பு'
+    },
+    hi: {
+      'Filters': 'फ़िल्टर', 'Reset all': 'सभी रीसेट करें', 'Work schedule': 'कार्य समय',
+      'Full-time': 'पूर्णकालिक', 'Part-time': 'अंशकालिक', 'Internship': 'इंटर्नशिप',
+      'Project work': 'प्रोजेक्ट कार्य', 'Salary range': 'वेतन सीमा', 'Employment type': 'रोज़गार प्रकार',
+      'All types': 'सभी प्रकार', 'Full-day': 'पूरा दिन', 'Flexible schedule': 'लचीला समय', 'Shift work': 'शिफ्ट कार्य',
+      'Work style': 'कार्य शैली', 'All styles': 'सभी शैलियाँ', 'Office': 'कार्यालय', 'Hybrid': 'हाइब्रिड', 'Remote': 'रिमोट',
+      'Qualification & Skills': 'योग्यता और कौशल', 'Any Qualification': 'कोई भी योग्यता', 'Any Graduate': 'कोई भी स्नातक',
+      'Any Experience': 'कोई भी अनुभव', 'Fresher (0 yrs)': 'फ्रेशर (0 वर्ष)', '0 - 1 year': '0 - 1 वर्ष', 'Up to 3 years': '3 वर्ष तक',
+      'All Categories': 'सभी श्रेणियाँ', 'Finance & Accounting': 'वित्त और लेखा', 'Software & IT': 'सॉफ्टवेयर और IT',
+      'Operations & Management': 'संचालन और प्रबंधन', 'Data & Analytics': 'डेटा और एनालिटिक्स', 'Design & Creative': 'डिज़ाइन और क्रिएटिव',
+      'Customer Support': 'ग्राहक सहायता', 'Marketing & Content': 'मार्केटिंग और कंटेंट', 'HR & Operations': 'HR और संचालन',
+      'Posted: Any time': 'पोस्ट: कभी भी', 'Last 7 days': 'पिछले 7 दिन', 'Last 14 days': 'पिछले 14 दिन', 'Last 30 days': 'पिछले 30 दिन',
+      'Apply Filters': 'फ़िल्टर लागू करें', 'Search': 'खोजें', 'All India': 'पूरा भारत',
+      'Chennai': 'चेन्नई', 'Coimbatore': 'कोयंबटूर', 'Madurai': 'मदुरै', 'Trichy': 'तिरुचि',
+      'Salem': 'सेलम', 'Hosur': 'होसुर', 'Bengaluru': 'बेंगलुरु', 'Hyderabad': 'हैदराबाद', 'Mumbai': 'मुंबई', 'Pune': 'पुणे',
+      'Remote / WFH': 'रिमोट / WFH',
+      'B.Com fresher Chennai': 'B.Com फ्रेशर चेन्नई', 'WFH no experience': 'बिना अनुभव WFH',
+      'BBA ₹20,000 salary': 'BBA ₹20,000 वेतन', 'Part-time college': 'पार्ट-टाइम कॉलेज', 'Paid BCA intern': 'पेड BCA इंटर्न',
+      'Loading roles...': 'नौकरियां लोड हो रही हैं...', 'Searching verified Indian vacancies...': 'सत्यापित नौकरियां खोजी जा रही हैं...',
+      'No matching roles found': 'कोई मेल खाने वाली नौकरी नहीं मिली', 'Click Reset all filters or try another query.': 'फ़िल्टर रीसेट करें या दूसरी खोज आज़माएं।',
+      'Error loading roles.': 'नौकरियां लोड करने में त्रुटि।',
+      'Find your dream job': 'अपने सपनों की नौकरी पाएं',
+      'Get hired faster with Career Pro AI & boost your visibility to verified Indian employers!': 'Career Pro AI के साथ तेज़ी से नौकरी पाएं और सत्यापित नियोक्ताओं तक पहुंचें!',
+      'Get PRO for ₹99 per month': '₹99 प्रति माह में PRO पाएं',
+      'Verified Employer': 'सत्यापित नियोक्ता', 'Direct Employer': 'प्रत्यक्ष नियोक्ता', 'Direct': 'प्रत्यक्ष',
+      'Overview & Apply': 'विवरण और आवेदन', 'CareerFit AI Breakdown': 'CareerFit AI विश्लेषण', 'Learn Before You Apply': 'आवेदन से पहले सीखें',
+      'Sign in to unlock CareerFit AI & Learning Videos →': 'CareerFit AI और लर्निंग वीडियो अनलॉक करने के लिए साइन इन करें →',
+      'Loading Role Explainer...': 'भूमिका विवरण लोड हो रहा है...', 'Apply Now': 'तुरंत आवेदन करें', 'Apply now': 'तुरंत आवेदन करें',
+      'External Apply Link ↗': 'बाहरी आवेदन लिंक ↗', 'Save Job': 'नौकरी सहेजें', 'Report Listing': 'लिस्टिंग रिपोर्ट करें',
+      'Evaluating CareerFit...': 'CareerFit का मूल्यांकन हो रहा है...', 'Loading educational videos...': 'शैक्षिक वीडियो लोड हो रहे हैं...',
+      'CareerFit': 'करियरफ़िट', 'CareerFit Match': 'CareerFit मिलान',
+      'Degree': 'डिग्री', 'Skills': 'कौशल', 'Experience': 'अनुभव', 'Location': 'स्थान',
+      'Your strengths': 'आपकी ताकत', 'Skills to improve': 'सुधारने योग्य कौशल',
+      'Open Full Learning Centre →': 'पूर्ण लर्निंग सेंटर खोलें →', 'Watch on YouTube ↗': 'YouTube पर देखें ↗',
+      'View Details': 'विवरण देखें', 'Mark Completed': 'पूर्ण चिह्नित करें',
+      'Unlock Video via UPI — ₹1': 'UPI से अनलॉक करें — ₹1', 'Apply to Job First': 'पहले नौकरी के लिए आवेदन करें',
+      'B.Com fresher jobs in Chennai, Work-from-home without experience...': 'चेन्नई में B.Com फ्रेशर नौकरियां, बिना अनुभव WFH...',
+      'Skills: Tally, GST, Excel, Java': 'कौशल: Tally, GST, Excel, Java', 'Company name': 'कंपनी का नाम',
+      'Notifications': 'सूचनाएं', 'Mark all read': 'सभी पठित चिह्नित करें',
+      'Sign in to view live job & application alerts.': 'लाइव नौकरी अलर्ट देखने के लिए साइन इन करें।',
+      'Qualification': 'योग्यता', 'Salary range': 'वेतन सीमा'
+    }
+  };
+
+  const NG_ORIG_TEXT = new WeakMap();
+
+  function translateDynamicText(orig, lang) {
+    if (lang === 'en') return orig;
+    const dict = STATIC_UI_PHRASES[lang] || {};
+    const trimmed = orig.trim();
+    if (!trimmed) return orig;
+    if (dict[trimmed]) return orig.replace(trimmed, dict[trimmed]);
+
+    if (lang === 'ta') {
+      if (/^\d+\s+roles found$/i.test(trimmed)) return trimmed.replace(/roles found/i, 'வேலைகள் கிடைத்தன');
+      if (/·\s*\d+\s+applicants$/i.test(trimmed)) return trimmed.replace(/applicants$/i, 'விண்ணப்பதாரர்கள்');
+      if (/·\s*Deadline\s+/i.test(trimmed)) return trimmed.replace(/·\s*Deadline\s+/i, '· கடைசி தேதி ').replace(/\bOpen\b/i, 'திறந்துள்ளது');
+      if (/^Required Skills:/i.test(trimmed)) return trimmed.replace(/^Required Skills:/i, 'தேவையான திறன்கள்:');
+      if (/^Role Explainer\s*·/i.test(trimmed)) return trimmed.replace(/^Role Explainer/i, 'பதவி விளக்கம்');
+    } else if (lang === 'hi') {
+      if (/^\d+\s+roles found$/i.test(trimmed)) return trimmed.replace(/roles found/i, 'नौकरियां मिलीं');
+      if (/·\s*\d+\s+applicants$/i.test(trimmed)) return trimmed.replace(/applicants$/i, 'आवेदक');
+      if (/·\s*Deadline\s+/i.test(trimmed)) return trimmed.replace(/·\s*Deadline\s+/i, '· अंतिम तिथि ').replace(/\bOpen\b/i, 'खुला');
+      if (/^Required Skills:/i.test(trimmed)) return trimmed.replace(/^Required Skills:/i, 'आवश्यक कौशल:');
+      if (/^Role Explainer\s*·/i.test(trimmed)) return trimmed.replace(/^Role Explainer/i, 'भूमिका विवरण');
+    }
+    return orig;
+  }
+
+  function applyStaticUiTranslations(lang) {
+    const rootEl = document.body;
+    if (!rootEl) return;
+    const translateTree = (root) => {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parentTag = node.parentElement ? node.parentElement.tagName : '';
+        if (['SCRIPT', 'STYLE', 'CODE', 'PRE'].includes(parentTag)) continue;
+        if (node.parentElement && node.parentElement.closest('#ng-lang-switcher')) continue;
+        if (!NG_ORIG_TEXT.has(node)) {
+          NG_ORIG_TEXT.set(node, node.nodeValue || '');
+        }
+        const orig = NG_ORIG_TEXT.get(node);
+        const translated = translateDynamicText(orig, lang);
+        if (node.nodeValue !== translated) {
+          node.nodeValue = translated;
+        }
+      }
+      root.querySelectorAll('input[placeholder]').forEach((inp) => {
+        if (!inp.dataset.ngOrigPlaceholder) {
+          inp.dataset.ngOrigPlaceholder = inp.getAttribute('placeholder') || '';
+        }
+        const origPh = inp.dataset.ngOrigPlaceholder;
+        const nextPh = lang === 'en' ? origPh : ((STATIC_UI_PHRASES[lang] && STATIC_UI_PHRASES[lang][origPh]) || origPh);
+        if (inp.getAttribute('placeholder') !== nextPh) {
+          inp.setAttribute('placeholder', nextPh);
+        }
+      });
+    };
+
+    if (window.__ngI18nObserver) {
+      window.__ngI18nObserver.disconnect();
+    }
+    translateTree(rootEl);
+    window.__ngI18nCurrentLang = lang;
+    window.__ngI18nObserver = new MutationObserver(() => {
+      if (window.__ngI18nApplying) return;
+      window.__ngI18nApplying = true;
+      try {
+        translateTree(rootEl);
+      } finally {
+        window.__ngI18nApplying = false;
+      }
+    });
+    window.__ngI18nObserver.observe(rootEl, { childList: true, subtree: true });
+  }
+
+  function getLang(user, page) {
+    if ((user && normRole(user.role) === 'ADMIN') || page === 'admin.html') {
+      localStorage.setItem(I18N_KEY, 'en');
+      return 'en';
+    }
+    const saved = localStorage.getItem(I18N_KEY) || 'en';
+    return ['en', 'ta', 'hi'].includes(saved) ? saved : 'en';
+  }
+
+  function tLabel(key, lang) {
+    return (I18N_MAP[lang] && I18N_MAP[lang][key]) || key;
+  }
+
+  function ensureIndicFonts() {
+    if (document.getElementById('ng-indic-fonts')) return;
+    const link = document.createElement('link');
+    link.id = 'ng-indic-fonts';
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap';
+    document.head.appendChild(link);
+  }
+
   function initUnifiedShellAndMotion() {
+    ensureIndicFonts();
     document.documentElement.classList.remove('h-full');
     document.body.classList.add('hl-unified-body');
     const page = currentPage() || 'index.html';
-    const isRecruiterPage = ['recruiter-home.html', 'recruiter.html', 'sourcing.html', 'dossier.html', 'post-job.html'].includes(page);
+    const user = getUser();
+    const role = user ? normRole(user.role) : '';
+    const isLoggedIn = !!(getToken() && user);
+    const isAdmin = role === 'ADMIN' || page === 'admin.html';
+    const lang = getLang(user, page);
+    const isRecruiterPage = isLoggedIn ? (role === 'EMPLOYER') : EMPLOYER_PAGES.includes(page);
 
-    // 1. Ensure consistent floating glass header across ALL 19 pages (CareerCtrl mega-menu style)
-    const navItems = isRecruiterPage
-      ? [
-          { href: 'recruiter-home.html', label: 'All Tools' },
-          { href: 'recruiter.html', label: 'Pipeline' },
-          { href: 'sourcing.html', label: 'Sourcing' },
-          { href: 'dossier.html', label: 'Dossiers' },
-          { href: 'post-job.html', label: 'Post Role' }
-        ]
-      : [
-          { href: 'index.html#platform-hub', label: 'Features', menu: 'features' },
-          { href: 'resume-builder.html', label: 'Resume', menu: 'resume' },
-          { href: 'cover-letter.html', label: 'Cover Letter', menu: 'cover-letter' },
-          { href: 'jobs.html', label: 'Jobs' },
-          { href: 'pricing.html', label: 'Pricing' }
-        ];
+    let navItems;
+    if (!isLoggedIn) {
+      navItems = [
+        { href: 'index.html', label: tLabel('Browse Jobs', lang) },
+        { href: 'auth.html?role=recruiter', label: tLabel('For Employers', lang) },
+        { href: 'help.html', label: tLabel('Help', lang) }
+      ];
+    } else if (role === 'ADMIN') {
+      navItems = [{ href: 'admin.html', label: 'Admin Console' }];
+    } else if (role === 'EMPLOYER') {
+      navItems = [
+        { href: 'recruiter-home.html', label: tLabel('Overview', lang) },
+        { href: 'recruiter.html', label: tLabel('Pipeline', lang) },
+        { href: 'sourcing.html', label: tLabel('Sourcing', lang) },
+        { href: 'dossier.html', label: tLabel('Dossiers', lang) },
+        { href: 'post-job.html', label: tLabel('Post Role', lang) }
+      ];
+    } else {
+      navItems = [
+        { href: 'jobs.html', label: tLabel('Jobs', lang) },
+        { href: 'learn.html', label: tLabel('Learn Centre', lang) },
+        { href: 'resume-builder.html', label: tLabel('Career Tools', lang), menu: 'features' },
+        { href: 'applications.html', label: tLabel('Saved & Applied', lang) },
+        { href: 'roadmap.html', label: tLabel('Roadmap', lang) },
+        { href: 'profile.html', label: tLabel('Profile', lang) }
+      ];
+    }
 
-    const switchLink = isRecruiterPage
-      ? { href: 'index.html', label: 'For job seekers' }
-      : { href: 'recruiter-home.html', label: 'For recruiters' };
+    const switchLink = !isLoggedIn
+      ? { href: 'auth.html?role=recruiter', label: tLabel('For Employers', lang) }
+      : null;
 
-    const primaryCta = isRecruiterPage
-      ? { href: 'post-job.html', label: 'Post a Job' }
-      : { href: 'auth.html', label: 'Get started' };
+    const primaryCta = isLoggedIn && role === 'EMPLOYER'
+      ? { href: 'post-job.html', label: tLabel('Post a Job', lang) }
+      : { href: 'auth.html', label: tLabel('Get started', lang) };
+
+    const langPillHtml = isAdmin ? '' : `
+      <div id="ng-lang-switcher" class="hidden sm:inline-flex items-center rounded-full bg-blue-50/80 p-0.5 ring-1 ring-blue-200 text-[11px] font-bold">
+        ${[['en', 'EN'], ['ta', 'தமிழ்'], ['hi', 'हिन्दी']].map(([code, lbl]) => `
+          <button type="button" data-ng-lang="${code}" class="px-2 py-1 rounded-full transition ${lang === code ? 'bg-[#004ac6] text-white shadow-sm' : 'text-slate-600 hover:text-blue-700'}">${lbl}</button>
+        `).join('')}
+      </div>`;
 
     const headerHtml = `
-      <div class="relative w-full max-w-[1200px] mx-auto px-4 md:px-6 pointer-events-auto">
-        <div class="hl-header-animate w-full h-16 flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <a class="flex items-center gap-2 hover:opacity-85 transition-opacity" href="${isRecruiterPage ? 'recruiter-home.html' : 'index.html'}">
+      <div class="relative w-full max-w-[1280px] mx-auto px-4 md:px-6 pointer-events-auto">
+        <div class="hl-header-animate w-full h-16 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <a class="flex items-center gap-2 hover:opacity-85 transition-opacity" href="${isLoggedIn ? (role === 'ADMIN' ? 'admin.html' : (role === 'EMPLOYER' ? 'recruiter.html' : 'jobs.html')) : 'index.html'}">
               <img alt="New Gen Job Hub Logo" class="h-8 w-8 rounded-xl object-contain shadow-sm" src="images/newgen-logo.svg" />
               <span class="font-bold text-base sm:text-lg tracking-tight bg-gradient-to-r from-[#004ac6] via-[#2563eb] to-[#0ea5e9] bg-clip-text text-transparent">New Gen<span class="hidden sm:inline"> Job Hub</span></span>
-              ${isRecruiterPage ? '<span class="px-2 py-0.5 rounded-full bg-sky-50 text-blue-700 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">Recruit</span>' : ''}
+              ${isRecruiterPage ? '<span class="px-2 py-0.5 rounded-full bg-sky-50 text-blue-700 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">Employer</span>' : ''}
+              ${role === 'ADMIN' ? '<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">Admin</span>' : ''}
             </a>
           </div>
-          <nav class="hidden lg:flex items-center gap-1 p-1">
+          <nav class="hidden lg:flex items-center gap-0.5 p-1">
             ${navItems.map(item => `
-              <a href="${item.href}" ${item.menu ? `data-mega-trigger="${item.menu}"` : ''} class="relative px-3.5 py-1.5 rounded-xl text-sm font-medium text-[#0f172a] hover:bg-blue-50/80 transition-all inline-flex items-center gap-1 ${page === item.href ? 'hl-nav-active bg-blue-50/90' : ''}">
+              <a href="${item.href}" ${item.menu ? `data-mega-trigger="${item.menu}"` : ''} class="relative px-3 py-1.5 rounded-full text-[13px] font-medium text-[#0f172a] hover:bg-blue-50/80 transition-all inline-flex items-center gap-1 ${page === item.href ? 'hl-nav-active bg-blue-50/90 text-blue-700 font-semibold ring-1 ring-blue-200' : ''}">
                 <span>${item.label}</span>
               </a>
             `).join('')}
+            <a id="ng-admin-nav-link" href="admin.html" class="hidden relative px-3 py-1.5 rounded-full text-[13px] font-semibold text-blue-700 bg-blue-50 ring-1 ring-blue-200 hover:bg-blue-100 transition-all">Admin</a>
           </nav>
-          <div class="flex items-center gap-2 sm:gap-2.5">
-            <a href="${switchLink.href}" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white ring-1 ring-blue-200 text-[#0f172a] hover:bg-blue-50 transition-all">
+          <div class="flex items-center gap-2 shrink-0">
+            ${langPillHtml}
+            <div class="relative">
+              <button type="button" id="ng-notif-btn" aria-label="Notifications" class="relative w-9 h-9 rounded-full bg-white ring-1 ring-blue-200 text-[#0f172a] hover:bg-blue-50 inline-flex items-center justify-center transition">
+                <span class="material-symbols-outlined text-[18px] text-blue-600">notifications</span>
+                <span id="ng-notif-badge" class="hidden absolute -top-1 -right-1 px-1.5 min-w-[18px] h-[18px] rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+              </button>
+              <div id="ng-notif-popover" class="hidden absolute right-0 mt-2 w-80 max-w-[90vw] rounded-2xl bg-white shadow-2xl ring-1 ring-blue-100 p-3.5 z-50 text-[#0f172a]">
+                <div class="flex items-center justify-between pb-2 mb-2 border-b border-blue-50">
+                  <span class="text-xs font-bold uppercase tracking-wider text-blue-800">Notifications</span>
+                  <button type="button" id="ng-notif-read-all" class="text-[11px] font-semibold text-blue-600 hover:underline">Mark all read</button>
+                </div>
+                <div id="ng-notif-list" class="max-h-60 overflow-y-auto space-y-2 text-xs text-slate-600">
+                  <p class="py-3 text-center">Sign in to view live job &amp; application alerts.</p>
+                </div>
+              </div>
+            </div>
+            ${switchLink ? `
+            <a href="${switchLink.href}" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white ring-1 ring-blue-200 text-[#0f172a] hover:bg-blue-50 transition-all">
               <span class="material-symbols-outlined text-[15px] text-blue-600">apartment</span>
               <span>${switchLink.label}</span>
-              <span class="material-symbols-outlined text-[13px]">north_east</span>
-            </a>
-            <span class="hidden lg:inline-block h-4 w-px bg-black/10"></span>
-            <a data-path="sign-in" href="auth.html${isRecruiterPage ? '?role=recruiter' : ''}" class="hl-btn-trace-light hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium text-[#0f172a]">Sign in</a>
-            <a data-path="get-started" href="${primaryCta.href}" class="hl-btn-trace hl-btn-glass-sweep hl-cta-3d inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold group"><span class="hl-sheen" aria-hidden="true"></span><span class="relative z-10 whitespace-nowrap">${primaryCta.label}</span><span class="relative z-10 material-symbols-outlined text-[15px] transition-transform group-hover:translate-x-0.5">arrow_forward</span></a>
-            <button type="button" id="hl-mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white ring-1 ring-blue-200 text-[#0f172a] hover:bg-blue-50 transition-all">
-              <span class="material-symbols-outlined text-[21px]" id="hl-mobile-menu-icon">menu</span>
+            </a>` : ''}
+            <a data-path="sign-in" href="auth.html${isRecruiterPage ? '?role=recruiter' : ''}" class="hl-btn-trace-light hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#0f172a]">${tLabel('Sign in', lang)}</a>
+            <a data-path="get-started" href="${primaryCta.href}" class="hl-btn-trace hl-btn-glass-sweep hl-cta-3d inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition group"><span class="hl-sheen" aria-hidden="true"></span><span class="relative z-10 whitespace-nowrap">${primaryCta.label}</span><span class="relative z-10 material-symbols-outlined text-[15px]">arrow_forward</span></a>
+            <button type="button" id="hl-mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-white ring-1 ring-blue-200 text-[#0f172a] hover:bg-blue-50 transition-all">
+              <span class="material-symbols-outlined text-[20px]" id="hl-mobile-menu-icon">menu</span>
             </button>
           </div>
         </div>
@@ -1957,32 +2401,17 @@
                 <span class="material-symbols-outlined text-[17px] text-blue-600">chevron_right</span>
               </a>
             `).join('')}
-            <a href="ai-tuner.html" class="flex items-center justify-between px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-medium text-[#0f172a] hover:bg-blue-50/70 transition">
-              <span>AI ATS Tuner</span>
-              <span class="material-symbols-outlined text-[17px] text-blue-600">chevron_right</span>
-            </a>
-            <a href="roadmap.html" class="flex items-center justify-between px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-medium text-[#0f172a] hover:bg-blue-50/70 transition">
-              <span>Career Roadmap</span>
-              <span class="material-symbols-outlined text-[17px] text-blue-600">chevron_right</span>
-            </a>
-            <a href="applications.html" class="flex items-center justify-between px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-medium text-[#0f172a] hover:bg-blue-50/70 transition">
-              <span>Applications</span>
-              <span class="material-symbols-outlined text-[17px] text-blue-600">chevron_right</span>
-            </a>
-            <a href="settings.html" class="flex items-center justify-between px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-medium text-[#0f172a] hover:bg-blue-50/70 transition">
-              <span>Settings &amp; Privacy</span>
-              <span class="material-symbols-outlined text-[17px] text-blue-600">chevron_right</span>
-            </a>
           </div>
+          ${switchLink ? `
           <div class="mt-3 pt-3 border-t border-blue-100 flex flex-wrap items-center justify-between gap-2">
             <a href="${switchLink.href}" class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold bg-blue-50 text-blue-700">
               <span class="material-symbols-outlined text-[15px]">apartment</span>
               <span>${switchLink.label}</span>
             </a>
-            <a href="auth.html${isRecruiterPage ? '?role=recruiter' : ''}" class="sm:hidden inline-flex items-center px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold ring-1 ring-blue-200 text-[#0f172a]">Sign in</a>
-          </div>
+            <a href="auth.html${isRecruiterPage ? '?role=recruiter' : ''}" class="sm:hidden inline-flex items-center px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold ring-1 ring-blue-200 text-[#0f172a]">${tLabel('Sign in', lang)}</a>
+          </div>` : ''}
         </div>
-        <!-- Shared 3D Blue Mega-Menu Dropdown Panel -->
+        <!-- Shared Cobalt Blue Mega-Menu Dropdown Panel -->
         <div id="hl-mega-panel" class="hidden hl-mega-menu absolute left-4 right-4 top-full mt-1 mx-auto max-w-[980px] rounded-2xl bg-white shadow-2xl ring-1 ring-blue-100 overflow-hidden text-[#0f172a]">
           <div id="hl-mega-body" class="grid md:grid-cols-12 gap-6 p-6 md:p-7 items-stretch"></div>
           <div class="px-6 md:px-7 py-3.5 bg-[#f8fbff] border-t border-blue-100/70 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -2002,6 +2431,75 @@
     }
     header.className = 'fixed top-0 left-0 right-0 z-50 w-full bg-white/82 backdrop-blur-2xl border-b border-black/[0.06] pointer-events-none';
     header.innerHTML = headerHtml;
+
+    // Language switcher click handler (in-place without page reload so filters & modals persist)
+    document.querySelectorAll('[data-ng-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.dataset.ngLang;
+        localStorage.setItem(I18N_KEY, nextLang);
+        localStorage.setItem('i18nextLng', nextLang);
+        document.querySelectorAll('[data-ng-lang]').forEach((b) => {
+          const active = b.dataset.ngLang === nextLang;
+          b.className = 'px-2 py-1 rounded-full transition ' + (active ? 'bg-[#004ac6] text-white shadow-sm' : 'text-slate-600 hover:text-blue-700');
+        });
+        applyStaticUiTranslations(nextLang);
+      });
+    });
+    if (!isAdmin) applyStaticUiTranslations(lang);
+
+    // Notification bell popover wiring
+    const notifBtn = document.getElementById('ng-notif-btn');
+    const notifPopover = document.getElementById('ng-notif-popover');
+    const notifList = document.getElementById('ng-notif-list');
+    const notifReadAll = document.getElementById('ng-notif-read-all');
+    if (notifBtn && notifPopover) {
+      notifBtn.addEventListener('click', async () => {
+        notifPopover.classList.toggle('hidden');
+        if (!notifPopover.classList.contains('hidden') && getToken() && notifList) {
+          try {
+            const items = await apiFetch('/api/notifications');
+            if (!items || items.length === 0) {
+              notifList.innerHTML = '<p class="py-3 text-center text-slate-500">All caught up — no alerts yet.</p>';
+            } else {
+              notifList.innerHTML = items.slice(0, 8).map(n => `
+                <a href="${escapeHtml(n.linkUrl || 'jobs.html')}" class="block p-2.5 rounded-xl ${n.read ? 'bg-slate-50' : 'bg-purple-50/90 ring-1 ring-purple-100'} hover:bg-purple-100/60 transition">
+                  <div class="font-semibold text-[#14121f]">${escapeHtml(n.title)}</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(n.message)}</div>
+                </a>`).join('');
+            }
+          } catch {
+            notifList.innerHTML = '<p class="py-3 text-center text-slate-500">Sign in to view notifications.</p>';
+          }
+        }
+      });
+      notifReadAll?.addEventListener('click', async () => {
+        try {
+          await apiFetch('/api/notifications/read-all', { method: 'PUT' });
+          document.getElementById('ng-notif-badge')?.classList.add('hidden');
+          showToast('All notifications marked read', 'success');
+        } catch {}
+      });
+    }
+
+    // Mobile Sticky Bottom Navigation Bar (phones & compact viewports)
+    if (!['auth.html', 'signin.html'].includes(page) && !document.getElementById('ng-bottom-nav')) {
+      const bnav = document.createElement('nav');
+      bnav.id = 'ng-bottom-nav';
+      bnav.className = 'ng-bottom-nav md:hidden grid grid-cols-5 text-[11px] font-medium text-slate-600';
+      const bItems = [
+        { href: 'index.html', icon: 'home', label: 'Home' },
+        { href: 'jobs.html', icon: 'search', label: 'Jobs' },
+        { href: 'learn.html', icon: 'play_circle', label: 'Learn' },
+        { href: 'applications.html', icon: 'bookmark', label: 'Saved' },
+        { href: 'profile.html', icon: 'person', label: 'Profile' }
+      ];
+      bnav.innerHTML = bItems.map(it => `
+        <a href="${it.href}" class="flex flex-col items-center justify-center py-2 ${page === it.href ? 'text-blue-600 font-bold' : ''}">
+          <span class="material-symbols-outlined text-[20px]">${it.icon}</span>
+          <span>${it.label}</span>
+        </a>`).join('');
+      document.body.appendChild(bnav);
+    }
 
     const mobBtn = document.getElementById('hl-mobile-menu-btn');
     const mobDrawer = document.getElementById('hl-mobile-drawer');
@@ -2183,12 +2681,13 @@
           <div>
             <p class="text-sm font-semibold text-white mb-4">New Gen Job Hub</p>
             <ul class="space-y-3 text-sm text-slate-300/85">
-              <li><a class="hover:text-white transition-colors" href="index.html">For job seekers</a></li>
-              <li><a class="hover:text-white transition-colors" href="cover-letter.html">Cover letter studio</a></li>
-              <li><a class="hover:text-white transition-colors" href="resume-builder.html">AI resume builder</a></li>
-              <li><a class="hover:text-white transition-colors" href="pricing.html">Pricing · Free forever</a></li>
-              <li><a class="hover:text-white transition-colors" href="recruiter-home.html">Recruit ATS suite</a></li>
-              <li><a class="hover:text-white transition-colors" href="auth.html">Sign in</a></li>
+              <li><a class="hover:text-white transition-colors" href="index.html">Home</a></li>
+              <li><a class="hover:text-white transition-colors" href="jobs.html">Smart Job Search</a></li>
+              <li><a class="hover:text-white transition-colors" href="learn.html">Learn Before You Apply</a></li>
+              <li><a class="hover:text-white transition-colors" href="resume-builder.html">AI Resume Builder</a></li>
+              <li><a class="hover:text-white transition-colors" href="pricing.html">Free &amp; Career Pro</a></li>
+              <li><a class="hover:text-white transition-colors" href="help.html">About, Contact &amp; Help Centre</a></li>
+              <li><a class="hover:text-white transition-colors" href="auth.html">Sign in / Register</a></li>
             </ul>
           </div>
         </div>
@@ -2475,8 +2974,8 @@
           <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-[19px]">auto_awesome</span>
             <div>
-              <div class="text-sm font-semibold">New Gen Job Hub AI Assistant</div>
-              <div class="text-[11px] text-sky-100">Real-Time Guidance · Free Forever</div>
+              <div class="text-sm font-semibold">New Gen Career AI Guide</div>
+              <div class="text-[11px] text-sky-100">Indian Jobs · CareerFit · Prep</div>
             </div>
           </div>
           <button type="button" id="hl-assistant-close" class="p-1 rounded-full hover:bg-white/15 transition">
@@ -2484,22 +2983,21 @@
           </button>
         </div>
         <div id="hl-assistant-messages" class="p-4 max-h-[260px] overflow-y-auto space-y-2.5 text-xs text-[#0f172a]">
-          <div class="p-3 rounded-xl bg-blue-50 text-blue-950">Ask anything about tailored resumes, cover letters, live roles, or the Recruit ATS suite.</div>
+          <div class="p-3 rounded-xl bg-blue-50 text-blue-950">Ask anything about B.Com / B.Tech fresher jobs, CareerFit scores, ATS resumes, or interview prep.</div>
         </div>
         <div class="px-3 pb-2 flex flex-wrap gap-1.5" id="hl-assistant-chips">
-          <button type="button" data-q="Write cover letter" class="px-2.5 py-1 rounded-full bg-blue-50/70 hover:bg-blue-100 text-[11px] font-medium text-blue-900">Cover letter</button>
-          <button type="button" data-q="Check ATS score" class="px-2.5 py-1 rounded-full bg-blue-50/70 hover:bg-blue-100 text-[11px] font-medium text-blue-900">ATS score</button>
-          <button type="button" data-q="Show live jobs" class="px-2.5 py-1 rounded-full bg-blue-50/70 hover:bg-blue-100 text-[11px] font-medium text-blue-900">Live jobs</button>
-          <button type="button" data-q="Recruiter ATS tools" class="px-2.5 py-1 rounded-full bg-blue-50/70 hover:bg-blue-100 text-[11px] font-medium text-blue-900">Recruit suite</button>
+          <button type="button" data-q="B.Com accounting skills needed for freshers" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-[11px] font-medium text-blue-900">B.Com skills</button>
+          <button type="button" data-q="How to improve ATS resume score" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-[11px] font-medium text-blue-900">ATS resume</button>
+          <button type="button" data-q="Interview tips for fresh graduates" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-[11px] font-medium text-blue-900">Interview tips</button>
         </div>
         <form id="hl-assistant-form" class="p-3 border-t border-black/5 flex items-center gap-2">
-          <input id="hl-assistant-input" type="text" placeholder="Ask New Gen Job Hub AI..." class="flex-1 px-3 py-2 rounded-xl bg-[#f1f5f9] text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="hl-assistant-input" type="text" placeholder="Ask New Gen Career AI..." class="flex-1 px-3 py-2 rounded-xl bg-[#f1f5f9] text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <button type="submit" class="hl-cta-3d px-3 py-2 rounded-xl text-xs font-semibold">Send</button>
         </form>
       </div>
-      <button type="button" id="hl-assistant-toggle" title="Open New Gen Job Hub AI Assistant" class="hl-cta-3d w-13 h-13 px-4 py-3 rounded-full shadow-xl flex items-center gap-2 font-semibold text-sm">
+      <button type="button" id="hl-assistant-toggle" title="Open New Gen Career AI" class="hl-cta-3d px-4 py-3 rounded-full shadow-xl flex items-center gap-2 font-semibold text-sm">
         <span class="material-symbols-outlined text-[20px]">smart_toy</span>
-        <span class="hidden sm:inline">Ask AI</span>
+        <span class="hidden sm:inline">Career AI</span>
       </button>`;
 
     document.body.appendChild(wrap);
@@ -2517,17 +3015,14 @@
     const askAssistant = async (text) => {
       const msg = String(text || '').trim();
       if (!msg || !log) return;
-      log.innerHTML += `<div class="p-2.5 rounded-xl bg-[#f6f3f2] text-right ml-6">${escapeHtml(msg)}</div>`;
+      log.innerHTML += `<div class="p-2.5 rounded-xl bg-[#f1f5f9] text-right ml-6">${escapeHtml(msg)}</div>`;
       log.scrollTop = log.scrollHeight;
       try {
-        const res = await apiFetch('/api/assistant/chat', {
+        const res = await apiFetch('/api/ai/chat', {
           method: 'POST',
-          body: JSON.stringify({ message: msg })
+          body: JSON.stringify({ prompt: msg })
         });
-        const link = res?.suggestedHref
-          ? `<div class="mt-1.5"><a href="${escapeHtml(res.suggestedHref)}" class="inline-flex items-center gap-1 text-blue-700 font-semibold hover:underline">${escapeHtml(res.suggestedLabel || 'Open tool')} →</a></div>`
-          : '';
-        log.innerHTML += `<div class="p-3 rounded-xl bg-blue-50 text-blue-950 mr-4">${escapeHtml(res?.reply || 'Ready to help!')}${link}</div>`;
+        log.innerHTML += `<div class="p-3 rounded-xl bg-blue-50 text-blue-950 mr-4">${escapeHtml(res?.reply || 'Ready to help!')}</div>`;
       } catch {
         log.innerHTML += `<div class="p-3 rounded-xl bg-red-50 text-red-700 mr-4">Assistant temporarily offline.</div>`;
       }
@@ -2622,7 +3117,127 @@
     });
   }
 
+  async function openUpiQrModal({ purpose, referenceId, title, onSuccess }) {
+    let modal = document.getElementById('ng-upi-qr-modal');
+    if (modal) modal.remove();
+
+    modal = document.createElement('div');
+    modal.id = 'ng-upi-qr-modal';
+    modal.className = 'fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4';
+    modal.innerHTML = `
+      <div class="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-blue-100 text-[#0f172a] relative space-y-4">
+        <button type="button" id="ng-upi-close" class="absolute right-4 top-4 w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+          <span>Direct UPI QR Checkout</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-[#0f172a]">${escapeHtml(title || 'Unlock Feature')}</h3>
+        <div id="ng-upi-body" class="py-8 text-center text-sm text-slate-500">Generating UPI QR order...</div>
+      </div>`;
+    document.body.appendChild(modal);
+
+    let pollTimer = null;
+    const cleanup = () => {
+      if (pollTimer) clearInterval(pollTimer);
+      modal.remove();
+    };
+    document.getElementById('ng-upi-close')?.addEventListener('click', cleanup);
+
+    try {
+      const order = await apiFetch('/api/payments/create-order', {
+        method: 'POST',
+        body: JSON.stringify({ purpose, referenceId: referenceId || purpose })
+      });
+      const qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(order.upiUri);
+      document.getElementById('ng-upi-body').innerHTML = `
+        <form id="ng-upi-form" class="space-y-4 text-left">
+          <div class="flex items-center justify-between rounded-2xl bg-[#f6f9ff] px-4 py-3 ring-1 ring-blue-100">
+            <div>
+              <div class="text-[11px] text-slate-500">Order ID</div>
+              <div class="font-mono text-xs font-bold">${escapeHtml(order.orderId)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="ng-upi-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">PENDING</span>
+              <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-extrabold">₹${order.amountInr}</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-center rounded-2xl bg-white p-4 ring-1 ring-slate-200">
+            <img src="${qrImgUrl}" alt="UPI QR Code" class="w-44 h-44 rounded-xl" />
+            <div class="mt-2 text-xs font-semibold text-slate-700">Scan with GPay, PhonePe, Paytm or BHIM</div>
+            <div class="text-[11px] font-mono text-slate-500">${escapeHtml(order.merchantUpiId || 'karthikeyan1152005@oksbi')}</div>
+          </div>
+          ${order.mode === 'RAZORPAY_LIVE' ? `
+            <div id="ng-upi-status" class="rounded-xl bg-blue-50 px-3 py-2.5 text-xs font-semibold text-blue-700 text-center">
+              Waiting for server-side Razorpay signature verification...
+            </div>
+          ` : `
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">UPI Reference / UTR (min 6 chars)</label>
+              <input id="ng-upi-utr" type="text" required minlength="6" maxlength="24" placeholder="Enter 12-digit UPI UTR after payment"
+                class="w-full px-3.5 py-2.5 rounded-xl ring-1 ring-slate-300 text-sm font-mono focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+            </div>
+            <button type="submit" id="ng-upi-verify-btn" class="hl-cta-3d w-full py-3 rounded-full text-sm font-bold flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[18px]">verified</span>
+              <span>Verify UPI Payment &amp; Unlock</span>
+            </button>
+          `}
+        </form>`;
+
+      const handleVerified = (res) => {
+        cleanup();
+        showToast('Payment ₹' + order.amountInr + ' verified! Unlocked.', 'success');
+        if (typeof onSuccess === 'function') onSuccess(res);
+      };
+
+      pollTimer = setInterval(async () => {
+        try {
+          const st = await apiFetch('/api/payments/status/' + encodeURIComponent(order.orderId));
+          const badge = document.getElementById('ng-upi-badge');
+          if (badge) {
+            badge.textContent = st.status || 'PENDING';
+            badge.className = st.status === 'SUCCESS'
+              ? 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold'
+              : st.status === 'FAILED'
+                ? 'px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[11px] font-bold'
+                : 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold';
+          }
+          if (st.verified && st.status === 'SUCCESS') {
+            handleVerified(st);
+          }
+        } catch {}
+      }, 3000);
+
+      document.getElementById('ng-upi-form')?.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const utr = (document.getElementById('ng-upi-utr')?.value || '').trim();
+        const btn = document.getElementById('ng-upi-verify-btn');
+        if (btn) btn.disabled = true;
+        try {
+          const res = await apiFetch('/api/payments/verify-qr-demo', {
+            method: 'POST',
+            body: JSON.stringify({ orderId: order.orderId, utrReference: utr })
+          });
+          if (res.verified) handleVerified(res);
+        } catch (err) {
+          const badge = document.getElementById('ng-upi-badge');
+          if (badge) {
+            badge.textContent = 'FAILED';
+            badge.className = 'px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[11px] font-bold';
+          }
+          showToast(err.message, 'error');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      });
+    } catch (err) {
+      document.getElementById('ng-upi-body').innerHTML = `<div class="p-4 rounded-xl bg-red-50 text-red-700 text-xs font-semibold">${escapeHtml(err.message)}</div>`;
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    if (!enforceRoleGuard()) return;
     initUnifiedShellAndMotion();
     initThemeSwitcher();
     initAnimatedDownloadButtons();
@@ -2644,4 +3259,16 @@
     else if (page === 'dossier.html') initDossierPage();
     else if (page === 'roadmap.html') initRoadmapPage();
   });
+
+  window.NewGenApi = {
+    apiFetch,
+    getToken,
+    getUser,
+    setSession,
+    clearSession,
+    showToast,
+    escapeHtml,
+    getApiBase,
+    openUpiQrModal
+  };
 })();
